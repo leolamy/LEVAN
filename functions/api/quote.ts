@@ -101,7 +101,8 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
-      console.error("quote: Resend returned", response.status);
+      // Resend's reason (e.g. domain not verified), for the Cloudflare logs only: never shown to the visitor
+      console.error("quote: Resend returned", response.status, (await response.text().catch(() => "")).slice(0, 300));
       return reply(request, 502, NOT_SENT);
     }
   } catch (error) {
