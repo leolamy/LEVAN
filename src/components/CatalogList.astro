@@ -1,0 +1,11 @@
+---
+import ProductCards from "./ProductCards.astro";
+import { FAMILIES } from "../data/site";
+
+const items = FAMILIES.map((family) => ({
+  name: family.name,
+  text: family.description ?? "Specifications on request",
+  href: `/products/${family.slug}`,
+}));
+---
+<ProductCards items={items} />

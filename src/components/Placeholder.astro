@@ -1,0 +1,21 @@
+---
+// The one place for photos and the logo. Until a file exists it draws a labelled blank box
+// at the final size. To drop in a real file: put it in public/images/ and pass src="/images/…".
+interface Props {
+  label: string;
+  width: number;
+  height: number;
+  src?: string;
+  logo?: boolean;
+}
+const { label, width, height, src, logo } = Astro.props;
+---
+{src ? (
+  <img class={logo ? undefined : "media"} src={src} alt={label} width={width} height={height} />
+) : logo ? (
+  <span class="logo">LEVAN</span>
+) : (
+  <div class="media placeholder" role="img" aria-label={`Image to come: ${label}`} style={`aspect-ratio:${width}/${height}`}>
+    <span aria-hidden="true">{label}<br />{width} × {height} px</span>
+  </div>
+)}

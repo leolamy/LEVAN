@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+import ProductCards from "../components/ProductCards.astro";
+import CatalogList from "../components/CatalogList.astro";
+import Setup from "../components/Setup.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+import { CBARS } from "../data/site";
+
+const reasons = [
+  "LED CRI > 90",
+  "Embedded current drivers",
+  "Lifetime warranty*",
+  "Up to 300% overdrive strobe",
+  "Programmable lighting",
+  "External control",
+  "Temperature feedback loop",
+];
+---
+<Base title="Vision & Machine Lighting Solutions" description="LEVAN is an American company in Texas making vision and machine lighting and custom hardware. Request a quote.">
+  <div class="hero">
+    <div class="wrap duo center">
+      <div>
+        <h1>Engineered to Enlighten, Built to Last</h1>
+        <p class="lead">Vision &amp; Machine Lighting Solutions</p>
+        <p>LEVAN is an American lighting and custom design company. We are dedicated to understanding and meeting the unique needs of each client.</p>
+        <p class="actions">
+          <a class="button" href="/contact">Request a quote</a>
+          <a class="button secondary" href="/products">View products</a>
+        </p>
+      </div>
+      <Placeholder label="Hero photo: LEVAN light in use" width={1200} height={900} />
+    </div>
+  </div>
+
+  <section aria-labelledby="best">
+    <div class="wrap">
+      <h2 id="best">Best-sellers</h2>
+      <ProductCards items={CBARS.map((bar) => ({ name: `Barlight ${bar.name}`, text: `${bar.summary} Available with different configurations.`, href: `/products/c-bar-${bar.variant}` }))} />
+    </div>
+  </section>
+
+  <section aria-labelledby="who">
+    <div class="wrap split">
+      <h2 id="who">Who we are</h2>
+      <div class="prose">
+        <p>LEVANCORP is an American company with extensive expertise in vision &amp; machine lighting. Based in Texas, we offer the latest LED technology coupled with high-quality aluminum enclosures to make the most advanced and compact lighting products. Our lighting products are designed in the USA and backed by French manufacturing know-how since 2005.</p>
+        <p>51+ countries. 1200+ clients.</p>
+        <p><a href="/about">About LEVAN</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="catalog">
+    <div class="wrap">
+      <h2 id="catalog">Catalog</h2>
+      <CatalogList />
+    </div>
+  </section>
+
+  <section aria-labelledby="why">
+    <div class="wrap split">
+      <h2 id="why">Why choose us</h2>
+      <div>
+        <ul class="ruled">{reasons.map((reason) => <li>{reason}</li>)}</ul>
+        <p class="note">*Within LED lifespan (~50,000 h, depending on wavelength).</p>
+      </div>
+    </div>
+  </section>
+
+  <Setup />
+
+  <section aria-labelledby="solutions">
+    <div class="wrap">
+      <h2 id="solutions">Our solutions</h2>
+      <div class="duo">
+        <div>
+          <h3>Lighting products</h3>
+          <ul class="ruled">
+            <li>High-end lighting solutions: industrial and medical grade, built to perform where it matters most.</li>
+            <li>Robust and reliable designs: engineered for demanding environments, built to last.</li>
+            <li>Product selection support: expert guidance to match the right solution to your application.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><a href="/custom">Custom designs</a></h3>
+          <ul class="ruled">
+            <li>Custom lighting solutions: fully tailored designs built around your exact requirements.</li>
+            <li>Bespoke hardware design: engineered from the ground up, from concept to production.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>

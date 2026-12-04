@@ -1,0 +1,156 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL, HONEYPOT, LIMITS, PRODUCTS, WAVELENGTHS } from "../data/quote";
+import { PHONE, PHONE_HREF } from "../data/site";
+---
+<Base title="Contact & Quote Request" description="Request a quote for LEVAN vision lighting or a custom hardware project. Email, phone and mailing address.">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Request a quote</h1>
+      <p class="lead">Fill out the form and we will be in touch.</p>
+    </div>
+  </div>
+
+  <section aria-label="Quote form and contact details">
+    <div class="wrap split">
+      <div>
+        <h2>Contact</h2>
+        <dl>
+          <dt><strong>Email</strong></dt>
+          <dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
+          <dt><strong>Phone</strong></dt>
+          <dd><a href={PHONE_HREF}>{PHONE}</a></dd>
+          <dt><strong>Location</strong></dt>
+          <dd>The Woodlands, Texas</dd>
+          <dt><strong>Mailing address</strong></dt>
+          <dd>9450 Pinecroft Drive #8124<br />Spring, TX 77387</dd>
+        </dl>
+      </div>
+
+      <div>
+        <div id="sent" class="status" role="status" tabindex="-1" hidden>
+          <h2>Request sent</h2>
+          <p>We will reply to the email address you gave.</p>
+          <p><button type="button" class="button secondary" id="again">Send another request</button></p>
+        </div>
+
+        <form id="quote" method="post" action="/api/quote">
+          <p>Fields marked * are required.</p>
+          <div class="fields">
+            <div>
+              <label for="name">Name *</label>
+              <input id="name" name="name" autocomplete="name" required maxlength={LIMITS.name} />
+            </div>
+            <div>
+              <label for="email">Work email *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength={LIMITS.email} />
+            </div>
+            <div>
+              <label for="company">Company *</label>
+              <input id="company" name="company" autocomplete="organization" required maxlength={LIMITS.company} />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength={LIMITS.phone} />
+            </div>
+            <div>
+              <label for="product">Product family</label>
+              <select id="product" name="product">
+                <option value="">Not sure yet</option>
+                {Object.entries(PRODUCTS).map(([value, text]) => <option value={value}>{text}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="wavelength">Wavelength</label>
+              <select id="wavelength" name="wavelength">
+                <option value="">Select a wavelength</option>
+                {WAVELENGTHS.map((value) => <option value={value}>{value}</option>)}
+              </select>
+            </div>
+            <div class="full">
+              <label for="quantity">Quantity</label>
+              <input id="quantity" name="quantity" maxlength={LIMITS.quantity} />
+            </div>
+            <div class="full">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="6" required maxlength={LIMITS.message}></textarea>
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for={HONEYPOT}>Leave this field empty</label>
+            <input id={HONEYPOT} name={HONEYPOT} tabindex="-1" autocomplete="off" />
+          </div>
+          <div id="failed" class="status" role="alert" tabindex="-1" hidden>
+            <p><strong>Not sent.</strong> <span id="failed-text"></span></p>
+            <p>Your text is still in the form, so you can try again. Direct email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+          </div>
+          <p class="note">See how we use this information on the <a href="/privacy">privacy page</a>.</p>
+          <button class="button" type="submit">Send request</button>
+          <p id="sending" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Progressive enhancement: without this script the form posts normally and the function answers with a page.
+  const form = document.querySelector<HTMLFormElement>("#quote")!;
+  const button = form.querySelector<HTMLButtonElement>("[type=submit]")!;
+  const sent = document.querySelector<HTMLElement>("#sent")!;
+  const failed = document.querySelector<HTMLElement>("#failed")!;
+  const failedText = document.querySelector<HTMLElement>("#failed-text")!;
+  const sending = document.querySelector<HTMLElement>("#sending")!;
+  const product = document.querySelector<HTMLSelectElement>("#product")!;
+
+  const wanted = new URLSearchParams(location.search).get("product");
+  if (wanted && [...product.options].some((option) => option.value === wanted)) product.value = wanted;
+
+  function busy(on: boolean) {
+    button.disabled = on;
+    button.textContent = on ? "Sending…" : "Send request";
+    form.setAttribute("aria-busy", String(on));
+    sending.textContent = on ? "Sending your request." : "";
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    failed.hidden = true;
+    const body = new URLSearchParams();
+    for (const [key, value] of new FormData(form)) body.append(key, String(value));
+    busy(true);
+    let error = "Your request could not be sent. Check your connection.";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { accept: "application/json" },
+        body,
+        signal: AbortSignal.timeout(15_000),
+      });
+      const result = await response.json();
+      if (response.ok && result.ok) {
+        form.reset();
+        form.hidden = true;
+        sent.hidden = false;
+        sent.focus();
+        error = "";
+      } else if (result.error) {
+        error = result.error;
+      }
+    } catch {
+      // network error, timeout or a non-JSON answer: keep the default message
+    }
+    busy(false);
+    if (error) {
+      failedText.textContent = error;
+      failed.hidden = false;
+      failed.focus();
+    }
+  });
+
+  document.querySelector("#again")!.addEventListener("click", () => {
+    sent.hidden = true;
+    form.hidden = false;
+    form.querySelector("input")!.focus();
+  });
+</script>

@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT_EMAIL } from "../data/quote";
+---
+<Base title="Privacy" description="What the LEVAN quote form collects, where it goes, and how to ask for deletion.">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Privacy</h1>
+    </div>
+  </div>
+  <section aria-label="Privacy notice">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What the quote form collects</h2>
+        <p>Your name, work email, company and message, plus the phone number, product family, wavelength and quantity if you choose to give them.</p>
+        <h2>Where it goes</h2>
+        <p>The form is processed by a function hosted on Cloudflare and sent as an email to {CONTACT_EMAIL} through Resend, an email delivery service. Cloudflare and Resend process this data to host the site and deliver the message. The website does not store your request in a database of its own.</p>
+        <h2>What it is used for</h2>
+        <p>To answer your request and follow up on it.</p>
+        <h2>Cookies and tracking</h2>
+        <p>This website's code sets no cookies and includes no analytics or advertising trackers. As the hosting provider, Cloudflare may process technical data such as your IP address to deliver and protect the site.</p>
+        <h2>Your choices</h2>
+        <p>To see, correct or delete what you sent us, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

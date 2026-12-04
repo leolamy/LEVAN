@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+
+const applications = [
+  ["Bar lights", "Compact and powerful vision lighting, available with different configurations.", "/products/bar"],
+  ["Ring lights", "Bright, uniform, and shadow-free illumination centered on a target.", "/products/ring"],
+  ["Backlights", "Measure outer dimensions, find edges, check holes, and inspect transparent parts like glass or films.", "/products/backlight"],
+  ["Custom design", "Whether you need purpose-built industrial lighting or a custom machine vision system, we engineer solutions that perform reliably in demanding environments.", "/custom"],
+];
+---
+<Base title="Industrial & Vision Lighting Applications" description="Where LEVAN industrial and machine vision lighting is used: bar lights, ring lights, backlights and custom designs.">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Applications</h1>
+      <p class="lead">Our industrial and vision lighting.</p>
+    </div>
+  </div>
+  {applications.map(([title, text, href], i) => (
+    <section aria-labelledby={`app-${i}`}>
+      <div class="wrap duo center">
+        <div>
+          <h2 id={`app-${i}`}>{title}</h2>
+          <p>{text}</p>
+          <p><a href={href}>See {title.toLowerCase()}</a></p>
+        </div>
+        <Placeholder label={`${title} application photo`} width={1200} height={750} />
+      </div>
+    </section>
+  ))}
+  <QuoteBand />
+</Base>

@@ -1,0 +1,16 @@
+---
+import { CONTACT_EMAIL } from "../data/quote";
+import { PHONE, PHONE_HREF } from "../data/site";
+interface Props {
+  product?: string;
+  title?: string;
+}
+const { product, title = "Request a quote" } = Astro.props;
+---
+<section class="band" aria-labelledby="quote-band">
+  <div class="wrap">
+    <h2 id="quote-band">{title}</h2>
+    <p>Tell us the application, size and wavelength you need. Or reach us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, <a href={PHONE_HREF}>{PHONE}</a>.</p>
+    <a class="button inverse" href={product ? `/contact?product=${product}` : "/contact"}>Request a quote</a>
+  </div>
+</section>

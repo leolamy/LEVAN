@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+---
+<Base title="About" description="LEVAN is a Texas engineering company in vision and machine lighting, with products designed in the USA and backed by French manufacturing know-how since 2005.">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Who we are</h1>
+      <p class="lead">LEVANCORP is an American company with extensive expertise in vision &amp; machine lighting.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="team">
+    <div class="wrap duo">
+      <div>
+        <h2 id="team">Our team</h2>
+        <p>Based in Texas, we offer the latest LED technology coupled with high-quality aluminum enclosures to make the most advanced and compact lighting products. Our lighting products are designed in the USA and backed by French manufacturing know-how since 2005.</p>
+        <p>Our firm consists of motivated and determined engineers with more than 25 years of combined R&amp;D engineering experience at leading companies such as Baker Hughes and Weatherford.</p>
+        <p>Educated at The University of Texas and Illinois Institute of Technology, Chicago, each member holds a Master's in Electronics or Electronics for Biomedical Devices, ensuring a strong foundation in advanced technology and applied science.</p>
+        <p>Our team demonstrates a culture of continuous learning and innovative problem-solving, bringing fresh perspectives to every challenge. Clients are considered partners, and every project is approached as an opportunity to create a single team with the client, fostering trust and seamless collaboration.</p>
+        <p>A commitment to safety, rigorous assessment, thorough validation, and lasting success defines every stage of work from initial concept to final implementation.</p>
+      </div>
+      <Placeholder label="Team or workshop photo" width={800} height={900} />
+    </div>
+  </section>
+
+  <section aria-labelledby="review">
+    <div class="wrap split">
+      <h2 id="review">Client review</h2>
+      <figure>
+        <blockquote class="lead">
+          <p>"I finally found the partner I've been looking for, for many years. Levan helps me a lot in developing my products. They have lots of ideas and deliver projects very quickly. Levan has become an essential partner for me, in just a short time. And what's more, it's all done with a smile and good humor: a joy. I highly recommend them and wish them a great future."</p>
+        </blockquote>
+        <figcaption>S. Todesco, CEO, JRLEDS SAS</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="partner">
+    <div class="wrap split">
+      <h2 id="partner">Trusted partner</h2>
+      <div style="max-width:18rem">
+        <Placeholder label="JRLEDS logo" width={600} height={300} />
+        <p>JRLEDS</p>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>

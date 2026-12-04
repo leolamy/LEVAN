@@ -1,0 +1,19 @@
+---
+// Large rounded product tiles. Pass `image` once a photo exists in public/images/.
+import Placeholder from "./Placeholder.astro";
+interface Props {
+  items: { name: string; text: string; href: string; image?: string }[];
+}
+const { items } = Astro.props;
+---
+<ul class="cards">
+  {items.map((item) => (
+    <li>
+      <a class="card" href={item.href}>
+        <Placeholder label={`${item.name} photo`} width={1200} height={900} src={item.image} />
+        <h3>{item.name}</h3>
+        <p>{item.text}</p>
+      </a>
+    </li>
+  ))}
+</ul>
