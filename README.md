@@ -39,11 +39,12 @@ A real `RESEND_API_KEY` in `.dev.vars` sends real email.
 1. Push this folder to a Git repository.
 2. Cloudflare dashboard, Workers & Pages, Create, Pages, connect the repository.
 3. Framework preset **Astro**, build command `npm run build`, output directory `dist`.
-   `functions/` is picked up automatically from the repository root. `.node-version` sets Node.
+   `functions/` is picked up automatically from the repository root. Add the variable
+   `NODE_VERSION` = `22.18.0` (same as `.node-version`).
 4. Settings, Variables and Secrets (Production, and Preview if you want it to send):
-   - `RESEND_API_KEY` (as a secret)
+   - `RESEND_API_KEY` (as a secret; locally it lives in the git-ignored `.dev.vars`)
    - `QUOTE_TO` = `contact@levancorp.com`
-   - `QUOTE_FROM` = an address on the domain verified in Resend
+   - `QUOTE_FROM` = `LEVAN website <contact@levancorp.com>` (an address on the domain verified in Resend)
 5. Redeploy, then send one test request from the preview URL.
 6. Custom domains: add `www.levancorp.com` once the preview is approved. Redirect the apex
    `levancorp.com` to `www` (canonical URLs and the sitemap use `www`). Before changing nameservers
@@ -51,12 +52,14 @@ A real `RESEND_API_KEY` in `.dev.vars` sends real email.
 
 ## Resend domain verification
 
-1. Create the Resend account and add a sending domain. A subdomain such as `send.levancorp.com` is the safest choice.
+1. In Resend, Domains, add `levancorp.com` (the site sends from contact@levancorp.com). Until it shows as
+   verified, Resend answers 403 "domain is not verified" and the form shows its error message; the reason
+   appears in the Cloudflare Functions logs.
 2. Add the DNS records Resend shows (DKIM, SPF, and the MX for its return path) exactly on the names it gives.
 3. **Keep the existing MX records of `levancorp.com`.** They deliver the company mail. Resend's records are
    added next to them, never in place of them. Do not create a second SPF record on the same name.
-4. When the domain shows as verified, create an API key limited to sending and set `QUOTE_FROM`, for example
-   `LEVAN website <quotes@send.levancorp.com>`.
+4. When the domain shows as verified, send one test request (locally: `npx wrangler pages dev dist`).
+   Use an API key limited to sending.
 
 ## Spam
 
