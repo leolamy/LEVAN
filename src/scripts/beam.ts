@@ -40,11 +40,15 @@ function build() {
   const start = box(logo);
   const sy = start.bottom + 10;
 
-  // Start: just below the right end of the logo, then left and down into the margin. On narrow screens
-  // the menu wraps under the logo, so the line simply starts in the margin.
+  // Start: on pages that open with the navy hero (home, applications), the line comes out of the bottom of
+  // the hero. Elsewhere it starts just below the right end of the logo, then goes left and down into the
+  // margin. On narrow screens the menu wraps under the logo, so the line simply starts in the margin.
   let d: string;
   let y: number;
-  if (margin < 48) {
+  if (blocks[0].matches(".hero")) {
+    y = box(blocks[0]).bottom;
+    d = `M ${xs[0]} ${y}`;
+  } else if (margin < 48) {
     d = `M ${xs[0]} ${start.top}`;
     y = start.top;
   } else {
