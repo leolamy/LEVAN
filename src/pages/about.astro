@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Placeholder from "../components/Placeholder.astro";
 import QuoteBand from "../components/QuoteBand.astro";
 ---
 <Base title="About" description="LEVAN is a Texas engineering company in vision and machine lighting, with products designed in the USA and backed by French manufacturing know-how since 2005.">
@@ -21,7 +20,7 @@ import QuoteBand from "../components/QuoteBand.astro";
         <p>Our team demonstrates a culture of continuous learning and innovative problem-solving, bringing fresh perspectives to every challenge. Clients are considered partners, and every project is approached as an opportunity to create a single team with the client, fostering trust and seamless collaboration.</p>
         <p>A commitment to safety, rigorous assessment, thorough validation, and lasting success defines every stage of work from initial concept to final implementation.</p>
       </div>
-      <Placeholder label="LEVAN logo" src="/images/logo-3d.webp" width={1254} height={1254} />
+      <img class="brand-logo" src="/images/levan-large.png" alt="LEVAN" width="889" height="127" />
     </div>
   </section>
 
@@ -40,10 +39,7 @@ import QuoteBand from "../components/QuoteBand.astro";
   <section aria-labelledby="partner">
     <div class="wrap split">
       <h2 id="partner">Trusted partner</h2>
-      <div style="max-width:18rem">
-        <Placeholder label="JRLEDS logo" width={600} height={300} />
-        <p>JRLEDS</p>
-      </div>
+      <img class="partner-logo" src="/images/jrleds.png" alt="JRLEDS" width="1000" height="195" loading="lazy" />
     </div>
   </section>
 

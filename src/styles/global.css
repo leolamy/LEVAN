@@ -259,3 +259,7 @@ img.logo { display: block; width: 140px; height: auto; }
 /* Light line (scripts/beam.ts) */
 body { position: relative; }
 .beam { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; }
+
+/* About: LEVAN word mark beside the text, partner logo */
+.brand-logo { align-self: center; justify-self: center; width: 100%; max-width: 26rem; height: auto; }
+.partner-logo { width: 100%; max-width: 20rem; height: auto; }

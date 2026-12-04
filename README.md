@@ -71,7 +71,7 @@ Each box on the site shows its label and size. Put the file in `public/images/` 
 `src="/images/file.jpg"` to the matching `<Placeholder>` (resize and compress first).
 
 Logo, product photos, the software screenshot and the C-Bar frames now come from the owner's `assets/`
-folder (optimized to WebP in `public/images/`). The 3D logo stands in for the team photo on `/about`.
+folder (optimized to WebP in `public/images/`).
 Still missing:
 
 | Asset | Size (px) | Page |
@@ -79,7 +79,6 @@ Still missing:
 | C-Bar E and C-Bar S drawing with pinout | 1200 x 800 | model pages |
 | Custom lighting (industrial PCB, pipe inspection) | 800 x 600 | `/products/custom` |
 | RF tracking board, Active PoE board | 800 x 600 | `/products/custom` |
-| JRLEDS logo (with permission) | 600 x 300 | `/about` |
 | AKENA main photo | 800 x 800 | hidden page (`_akena.astro`) |
 | AKENA worn, pods, charger and case | 800 x 600 | hidden page (`_akena.astro`) |
 
