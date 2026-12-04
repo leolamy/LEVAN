@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import ProductCards from "../../components/ProductCards.astro";
+import QuoteBand from "../../components/QuoteBand.astro";
+import { CBARS, FAMILIES, type Family } from "../../data/site";
+
+export function getStaticPaths() {
+  return FAMILIES.map((family) => ({ params: { family: family.slug }, props: { family } }));
+}
+const { family } = Astro.props as { family: Family };
+---
+<Base title={family.title} description={`${family.title} for machine vision by LEVAN. ${family.description ?? "Specifications on request."}`}>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/products">All products</a></p>
+      <h1>{family.title}</h1>
+      <p class="lead">{family.description ?? "Specifications on request."}</p>
+    </div>
+  </div>
+
+  {family.slug === "bar" ? (
+    <section aria-labelledby="models">
+      <div class="wrap">
+        <h2 id="models">Models</h2>
+        <ProductCards items={[
+          ...CBARS.map((bar) => ({ name: bar.name, text: `${bar.summary} Available with different configurations.`, href: `/products/c-bar-${bar.variant}`, image: `/images/c-bar-${bar.variant}.webp` })),
+          { name: "C-Bar I", text: "The most compact and controllable bar light in the vision lighting industry. Datasheet (PDF).", href: "/datasheets/c-bar-i.pdf", image: "/images/c-bar-i.webp" },
+          { name: "N-Bar", text: "Industry standard profile. Available with different configurations.", href: "/contact?product=bar", image: "/images/n-bar.webp" },
+        ]} />
+        <p class="actions"><a class="button" href="/products/c-bar">Configure your C-Bar</a></p>
+      </div>
+    </section>
+  ) : (
+    <section aria-labelledby="details">
+      <div class="wrap duo">
+        <Placeholder label={`LEVAN ${family.title.toLowerCase()}`} src={`/images/${family.slug}.webp`} width={1600} height={1200} />
+        <div>
+          <h2 id="details">Specifications</h2>
+          <p>Specifications on request. Send us your size, wavelength and quantity.</p>
+          <p><a class="button" href={`/contact?product=${family.slug}`}>Ask for specifications</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <QuoteBand product={family.slug} />
+</Base>

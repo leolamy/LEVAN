@@ -1,0 +1,199 @@
+---
+// Native version of assets/LEVAN_Lighting_Guide.pptx. All text comes from the deck.
+const waves = [
+  ["UV", "365–405 nm", "#6a2bd9", "Fluorescent inks, adhesives and markings."],
+  ["Blue", "450–470 nm", "#1f6fe5", "Fine surface detail, laser marking."],
+  ["Green", "520–530 nm", "#1fa35a", "Contrast on red features."],
+  ["Red", "625–660 nm", "#d42a2a", "Backlighting, code reading, use with a band-pass filter."],
+  ["IR", "850–940 nm", "#5c1620", "Imaging through plastics and reducing color variation."],
+  ["White", "Broad spectrum", "#ffffff", "Color cameras and color inspection."],
+];
+const types = [
+  ["Ring", "Bright field or low-angle dark field", "Labels, printing, presence checks. Low-angle versions for engraving, dots and scratches.", "Can create hot spots on reflective surfaces."],
+  ["Bar", "Directional, high or low-angle dark field", "Large parts, conveyors, surface texture and scratches. Can be mounted off-axis to avoid glare.", "A pair or array gives more even light."],
+  ["Spot", "Focused beam, long working distance", "Small areas at long working distance, or where space around the object is limited.", "Small illuminated area with high brightness."],
+  ["Backlight", "Silhouette and transmission", "Dimensions, holes, outlines, fill level and transparent containers.", "Shows the outline only, not surface detail."],
+  ["Dome", "Full diffuse, from every angle", "Curved or reflective objects such as cans, foil, blister packs and chrome.", "Short working distance; reduces visible texture."],
+  ["Coaxial", "Diffuses light along the camera axis", "Flat reflective surfaces such as marked metal, wafers and glass.", "Flat objects only; lower output than direct lighting."],
+  ["Panel", "Flat diffuse, front or back", "Even lighting over large areas at a longer working distance than a dome. Also usable as a backlight.", "Less effective than a dome on curved reflective parts."],
+  ["Custom", "Built around the object", "Special dimensions, limited space, or several wavelengths or angles in one unit.", "Designed after testing on customer samples."],
+];
+const picks = [
+  ["Dimensions, holes, outlines", "Backlight"],
+  ["Print and labels on matte surfaces", "Ring or bar"],
+  ["Codes on curved, reflective parts", "Dome"],
+  ["Laser marking on flat metal", "Coaxial"],
+  ["Engraving, dot peen, scratches", "Low-angle ring or bar"],
+  ["Large flat areas at longer distance", "Panel"],
+  ["Small feature at long distance", "Spot"],
+  ["Adhesives or fluorescent marks", "UV ring or bar with filter"],
+];
+const software = [
+  ["Plug and connect", "Plug in the USB-C adapter. The app finds the light and shows its parameters."],
+  ["Set the light", "Set the power, overdrive, trigger polarity (NPN) and other control modes."],
+  ["See the limits live", "As you change the power, the app shows lighting intensity limitations to stay perfectly regulated."],
+  ["Segmented lights", "Give each segment its own settings to compensate for edge effects when needed."],
+];
+---
+<section aria-labelledby="contrast">
+  <div class="wrap duo center">
+    <div>
+      <h2 id="contrast">Why lighting comes first</h2>
+      <p><strong>Contrast.</strong> The feature being inspected must be clearly distinguishable from its surroundings in the image.</p>
+      <p><strong>Repeatability.</strong> That contrast must hold from part to part, with normal variation in position, finish, ambient light and temperature.</p>
+      <p>Choose the light early, together with the camera. The right light avoids problems that software cannot fix.</p>
+    </div>
+    <figure class="compare">
+      <div class="compare-stage">
+        <img src="/guide/code-dome.png" alt="Camera view under a diffuse dome light: the barcode is fully readable" width="290" height="230" />
+        <img class="compare-top" src="/guide/code-ring.png" alt="Camera view under a direct ring light: glare covers part of the barcode" width="290" height="230" />
+      </div>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare direct ring light and diffuse dome light" />
+      <figcaption><span>Direct ring light: glare covers the code</span><span>Diffuse dome light: fully readable</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="field">
+  <div class="wrap field">
+    <h2 id="field">Bright field and dark field</h2>
+    <fieldset class="chips">
+      <legend class="sr">Lighting geometry</legend>
+      <label><input type="radio" name="field" value="bright" checked /> Bright field</label>
+      <label><input type="radio" name="field" value="dark" /> Dark field</label>
+    </fieldset>
+    <div class="duo center">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Diagram of light rays from the source to the surface and the camera">
+        <rect class="cam" x="170" y="10" width="60" height="38" rx="8" /><rect class="cam" x="186" y="48" width="28" height="18" rx="4" />
+        <rect class="part" x="40" y="212" width="320" height="22" rx="8" />
+        <g class="bright"><circle cx="70" cy="62" r="14" /><path class="ray" d="M80 72 L200 212 L205 70" /></g>
+        <g class="dark"><circle cx="34" cy="168" r="14" /><path class="ray" d="M46 173 L150 212 L370 130" /><path class="ray" d="M46 173 L200 212 L200 70" /><path class="scratch" d="M192 212 l8 8 l8 -8" /></g>
+      </svg>
+      <div>
+        <p class="bright">Light reflects off the surface into the lens. Flat surfaces appear bright, while marks, holes and dark print appear dark.</p>
+        <p class="dark">Light reaches the surface at a low angle, typically below 45°, and reflects away from the lens. Flat surfaces appear dark, while scratches, edges and engraving reflect light back and appear bright. Well suited to surface defects on polished metal and glass.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="wavelength">
+  <div class="wrap waves">
+    <h2 id="wavelength">Choosing a wavelength</h2>
+    <fieldset class="chips">
+      <legend class="sr">Wavelength</legend>
+      {waves.map(([name, , color], i) => (
+        <label><input type="radio" name="wave" value={i} checked={i === 0} /> <span class="dot" style={`background:${color}`}></span>{name}</label>
+      ))}
+    </fieldset>
+    {waves.map(([name, range, color, use], i) => (
+      <div class={`wave w${i}`} style={`--wave:${color}`}>
+        <h3>{name}, {range}</h3>
+        <p>{use}</p>
+      </div>
+    ))}
+    <p class="note">Light of the same color as a feature makes it appear bright. A complementary color makes it appear dark. A band-pass filter matched to the light's wavelength blocks most ambient light.</p>
+  </div>
+</section>
+
+<section aria-labelledby="types">
+  <div class="wrap">
+    <h2 id="types">Where each light is used</h2>
+    <div class="cards">
+      {types.map(([name, how, use, limit]) => (
+        <details class="type" name="light-type" open={name === "Ring"}>
+          <summary><strong>{name}</strong> <span>{how}</span></summary>
+          <p>{use}</p>
+          <p class="note">{limit}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="selection">
+  <div class="wrap split">
+    <h2 id="selection">Selection guide</h2>
+    <div>
+      <table>
+        <thead><tr><th scope="col">Application</th><th scope="col">Recommended light</th></tr></thead>
+        <tbody>{picks.map(([app, light]) => <tr><td>{app}</td><td>{light}</td></tr>)}</tbody>
+      </table>
+      <p class="note">Most applications combine several factors (geometry, structure, wavelength, filters). The final choice is confirmed by testing on real objects.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="software">
+  <div class="wrap split">
+    <h2 id="software">LEVAN light intensity programmer</h2>
+    <div>
+      <p>Configure your light yourself, safely.</p>
+      <ul class="ruled">{software.map(([title, text]) => <li><strong>{title}.</strong> {text}</li>)}</ul>
+      <p class="note">Calibrated and thermally protected at the factory: safety limits stay active whatever settings are chosen.</p>
+      <img class="media screen" src="/images/software.webp" alt="LEVAN Light Programmer, Light Control tab: light power 94%, continuous mode, closed loop, LED and MCU temperatures" width="1458" height="1224" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="brochure">
+  <div class="wrap brochure">
+    <h2 id="brochure">Brochure</h2>
+    <fieldset class="chips">
+      <legend class="sr">Brochure side</legend>
+      <input type="radio" name="side" value="out" checked hidden />
+      <label><input type="radio" name="side" value="in" /> Inside</label>
+      <label><input type="radio" name="side" value="back" /> Outside</label>
+    </fieldset>
+    <button class="fold" type="button" aria-label="LEVAN trifold brochure. Cover: Engineered to Enlighten, Vision & Machine Lighting Solutions. Outside: who we are and contact details. Inside: why choose us, the product catalog and set-up options. Press to fold or unfold.">
+      <span class="sheet">
+        <span class="panel p1"><span class="face in"></span><span class="face out"></span></span>
+        <span class="panel p2"><span class="face in"></span><span class="face out"></span></span>
+        <span class="panel p3"><span class="face in"></span><span class="face out"></span></span>
+      </span>
+    </button>
+    <p class="hint" aria-hidden="true"><span class="to-open">Click the brochure to unfold it</span><span class="to-fold">Click the brochure to fold it</span></p>
+    <p class="actions"><a class="button" href="/guide/levan-brochure.pdf" download>Download the brochure (PDF, 1.6 MB)</a></p>
+  </div>
+</section>
+
+<script>
+  const compare = document.querySelector<HTMLElement>(".compare");
+  const range = compare?.querySelector("input");
+  if (compare && range) {
+    const set = () => compare.style.setProperty("--split", `${range.value}%`);
+    range.addEventListener("input", set);
+    set();
+    // One sweep when first seen, to show that the image can be compared.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        compare.classList.add("sweep");
+        compare.addEventListener("animationend", () => compare.classList.remove("sweep"), { once: true });
+        range.addEventListener("pointerdown", () => compare.classList.remove("sweep"), { once: true });
+      }, { threshold: 0.7 }).observe(compare);
+    }
+  }
+
+  // The brochure unfolds by itself the first time it is seen. A click folds it, or unfolds it
+  // on the side last chosen (Inside / Outside).
+  const open = document.querySelector<HTMLInputElement>('.brochure [value="in"]');
+  const folded = document.querySelector<HTMLInputElement>('.brochure [value="out"]');
+  const fold = document.querySelector(".fold");
+  if (open && folded && fold) {
+    let side = open;
+    fold.addEventListener("click", () => {
+      if (folded.checked) side.checked = true;
+      else {
+        side = document.querySelector<HTMLInputElement>('.brochure [name="side"]:checked') ?? open;
+        folded.checked = true;
+      }
+    });
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setTimeout(() => (open.checked = true), 400);
+    }, { threshold: 0.6 }).observe(fold);
+  }
+</script>

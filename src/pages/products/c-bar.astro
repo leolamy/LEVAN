@@ -1,0 +1,135 @@
+---
+// C-Bar configurator, ported from the owner's page (github.com/levancorpllc/CBar_Web-0381) to the site's
+// style. The request goes through /api/quote like the contact form. Claims are checked against the datasheets.
+import Base from "../../layouts/Base.astro";
+import { CBAR_OPTIONS, CONTACT_EMAIL, HONEYPOT, LIMITS } from "../../data/quote";
+import { CBARS } from "../../data/site";
+
+// [frame, dot x %, dot y %, title, text]
+const tour: [string, number, number, string, string][] = [
+  ["cbar-07", 50, 6, "Continuous and strobe control", "Continuous light, or strobe pulses on pin C. The C-Bar S adds a boost input on pin P: 300% light power in pulses of up to 400 ms. The C-Bar I sets its boost in software, up to 350%."],
+  ["cbar-new04", 50, 50, "Six light sources", "White (4000K standard, 2700K or 6500K), red 625 nm, green 530 nm, blue 480 nm, IR 850 nm and UV 365 nm. LED lifetime 50,000 h."],
+  ["cbar-07-rotated", 50, 50, "Optics", "Clear PMMA diffuser as standard, satin or white opal as options. Lenses from 6° to 70°, and an optional polarizing filter."],
+  ["cbar-01", 50, 50, "Four lengths", "Useful length of 15, 30, 45 or 60 cm. The overall length is the useful length plus 30 mm."],
+  ["cbar-new04", 50, 30, "IP50 or IP64", "IP50 as standard, IP64 as an option."],
+  ["cbar-03", 50, 52, "M8 connector, 24 V", "M8 4-pin socket, 24 Vdc ±10%. Matching M8-4P-F power cords in 2, 5 or 10 m."],
+  ["cbar-06", 50, 35, "ø26 mm aluminum body", "Anodized aluminum profile cooled passively through the body. M4 cage nuts fix it at any position along the groove. 239 g in 30 cm."],
+];
+const frames = [...new Set(tour.map(([frame]) => frame))];
+---
+<Base title="C-Bar Configurator" description="Configure a C-Bar miniature LED bar light: model, light source, length, lens, diffuser, filter, IP rating and power cord. Send the configuration for a quote.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/products/bar">Bar lights</a></p>
+      <h1>Configure your C-Bar</h1>
+      <p class="lead">Choose the options of your bar light and send the configuration. We reply with a quote.</p>
+      <p class="actions"><a class="button" href="#configure">Go to the configurator</a></p>
+    </div>
+  </div>
+
+  <section class="tour" aria-label="C-Bar features" style="--x:50%;--y:6%">
+    <div class="wrap">
+      <div class="tour-stage" aria-hidden="true">
+        {frames.map((frame, i) => <img class:list={[`frame`, { on: i === 0 }]} data-frame={frame} src={`/images/c-bar/${frame}.webp`} alt="" loading={i ? "lazy" : undefined} />)}
+        <span class="tour-dot"></span>
+      </div>
+      <ol class="tour-steps">
+        {tour.map(([frame, x, y, title, text]) => (
+          <li data-frame={frame} data-x={x} data-y={y}>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="configure">
+    <div class="wrap split">
+      <div>
+        <h2 id="configure">Configurator</h2>
+        <ul class="ruled">
+          {CBARS.map((bar) => <li><strong>{bar.name}</strong>: {bar.summary} <a href={`/products/c-bar-${bar.variant}`}>Specifications</a></li>)}
+          <li><strong>C-Bar I</strong>: Programmable light intensity, strobe and temperature safety, set over USB-C. <a href="/datasheets/c-bar-i.pdf">Datasheet (PDF)</a></li>
+        </ul>
+        <p class="note">Other lengths (75 to 2500 mm) and options are on request: write them in the notes.</p>
+      </div>
+
+      <div>
+        <div id="sent" class="status" role="status" tabindex="-1" hidden>
+          <h2>Configuration sent</h2>
+          <p>We will reply to the email address you gave.</p>
+          <p><button type="button" class="button secondary" id="again">Configure another C-Bar</button></p>
+        </div>
+
+        <form id="quote" class="config" method="post" action="/api/quote">
+          <input type="hidden" name="product" value="bar" />
+          {Object.entries(CBAR_OPTIONS).map(([field, [label, options]]) => (
+            <fieldset class="chips">
+              <legend>{label}</legend>
+              {options.map((option, i) => (
+                <label><input type="radio" name={field} value={option} checked={i === 0} /> {option}</label>
+              ))}
+            </fieldset>
+          ))}
+          <p>Fields marked * are required.</p>
+          <div class="fields">
+            <div>
+              <label for="quantity">Quantity</label>
+              <input id="quantity" name="quantity" inputmode="numeric" value="1" maxlength={LIMITS.quantity} />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength={LIMITS.phone} />
+            </div>
+            <div>
+              <label for="name">Name *</label>
+              <input id="name" name="name" autocomplete="name" required maxlength={LIMITS.name} />
+            </div>
+            <div>
+              <label for="email">Work email *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength={LIMITS.email} />
+            </div>
+            <div class="full">
+              <label for="company">Company *</label>
+              <input id="company" name="company" autocomplete="organization" required maxlength={LIMITS.company} />
+            </div>
+            <div class="full">
+              <label for="message">Notes</label>
+              <textarea id="message" name="message" rows="4" maxlength={LIMITS.message}></textarea>
+            </div>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for={HONEYPOT}>Leave this field empty</label>
+            <input id={HONEYPOT} name={HONEYPOT} tabindex="-1" autocomplete="off" />
+          </div>
+          <div id="failed" class="status" role="alert" tabindex="-1" hidden>
+            <p><strong>Not sent.</strong> <span id="failed-text"></span></p>
+            <p>Your choices are still in the form, so you can try again. Direct email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+          </div>
+          <p class="note">See how we use this information on the <a href="/privacy">privacy page</a>.</p>
+          <button class="button" type="submit">Send configuration</button>
+          <p id="sending" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import "../../scripts/quote-form";
+
+  // The product photo follows the feature read in the middle of the screen.
+  const tour = document.querySelector<HTMLElement>(".tour")!;
+  const frames = tour.querySelectorAll<HTMLElement>(".frame");
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      const step = (target as HTMLElement).dataset;
+      frames.forEach((frame) => frame.classList.toggle("on", frame.dataset.frame === step.frame));
+      tour.style.setProperty("--x", `${step.x}%`);
+      tour.style.setProperty("--y", `${step.y}%`);
+    }
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  tour.querySelectorAll("li").forEach((step) => observer.observe(step));
+</script>

@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import QuoteBand from "../../components/QuoteBand.astro";
+import Placeholder from "../../components/Placeholder.astro";
+
+const lighting = [
+  ["Industrial lighting PCB solution", "These lighting designs are used for industrial vision and test bench tools. They contain synchronized and controllable stroboscopic LEDs with power ranging from 25W to 100W. With 1.6mm thickness, this IMS (insulated metal substrate) can handle unlimited on-time periods."],
+  ["Pipe inspection lighting PCB solution", "LEVAN provided its customer with a custom lighting PCB for visual inspection inside pipes. This low-power annular ring meets the lighting intensity requirements while working on battery. It can support 175 degrees Celsius on duty."],
+];
+const boards = [
+  ["RF tracking development board", "This board allows live measurements up to 100m line-of-sight using UWB (ultra-wideband, 6.5GHz). It is a receiver/transmitter using embedded TinyML to improve measurement accuracy in RF-polluted environments, with 3cm live precision. Many boards can be used as a network to improve range. Its compact design suits many tracking applications, and it can be stacked with extensions such as battery or Ethernet boards. Data can be live streamed through a web app, or over TCP for industrial needs via additional connectors."],
+  ["Active PoE", "This mini board (5cm x 3cm) offers active PoE IEEE 802.3af with 5V, 3V3 and SPI outputs. Its waterproof connector makes it suitable for industrial panel mount applications requiring IP65 or better."],
+];
+const services = [
+  "Circuit design",
+  "Component selection, BOM (bill of materials), cost optimization",
+  "Prototyping and simulation",
+  "Schematic capture and PCB (printed circuit board) design",
+  "Modification of existing designs",
+];
+const integration = [
+  ["Sense it", "We think of a solution and build the hardware that will allow you to monitor your environment by collecting crucial data for efficiency and automation."],
+  ["Collect it", "We use the MQTT/HTTP protocols and a self-hosted database for optimal privacy."],
+  ["Display and value it", "Get your own real-time private monitoring and interpretation on a local dashboard."],
+];
+---
+<Base title="Custom Lighting, Hardware & PCB Design" description="Custom lighting, low-voltage custom hardware and PCB design, and private IoT system integration for industrial and medical applications.">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumbs"><a href="/products">All products</a></p>
+      <h1>Custom design</h1>
+      <p class="lead">We provide technology development for specific applications in the industrial and medical fields.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="lighting">
+    <div class="wrap">
+      <h2 id="lighting">Custom lighting</h2>
+      <p class="prose">Fully tailored designs built around your exact requirements.</p>
+      <div class="duo">
+        {lighting.map(([title, text]) => (
+          <div>
+            <Placeholder label={`${title} photo`} width={800} height={600} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hardware">
+    <div class="wrap">
+      <h2 id="hardware">Custom hardware &amp; PCB</h2>
+      <div class="duo">
+        <div>
+          <p>Launch a low-voltage custom hardware project with confidence. The inputs are your specifications, the outputs are the manufacturing files. We take care of what is in between, including IoT monitoring devices and LEDs for vision.</p>
+          <ul class="ruled">{services.map((service) => <li>{service}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Industrial lighting</h3>
+          <p>From medical headlight devices to industrial backlighting, we create tailored solutions to reach your goals.</p>
+          <h3>Testing solutions</h3>
+          <p>A testing solution is the custom device you need to diagnose your tool: lab equipment to speed up your troubleshooting.</p>
+          <h3>Peer-to-peer design review</h3>
+          <p>Get the support of experienced engineers to help you design and review your board.</p>
+        </div>
+      </div>
+      <div class="duo">
+        {boards.map(([title, text]) => (
+          <div>
+            <Placeholder label={`${title} photo`} width={800} height={600} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="integration">
+    <div class="wrap split">
+      <h2 id="integration">System integration</h2>
+      <div>
+        <p>Private IoT integration systems: predictive maintenance, smart anomaly detection, real-time machine learning. Get a custom integrated system to control and monitor your data for efficiency and cost savings.</p>
+        <ul class="ruled">
+          {integration.map(([title, text]) => <li><strong>{title}.</strong> {text}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand product="custom" title="Start a custom project" />
+</Base>

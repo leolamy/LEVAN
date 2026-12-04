@@ -1,0 +1,28 @@
+/home                               /                        301
+/whoweare                           /about                   301
+/client-reviews                     /about                   301
+/product-development                /products/custom                  301
+/custom-designs                     /products/custom#lighting         301
+/custom-hardware                    /products/custom#hardware         301
+/system-integration                 /products/custom#integration      301
+/industrial-applications            /applications            301
+/contact-us                         /contact                 301
+/bar                                /products/bar            301
+/c-bar                              /products/c-bar          301
+/cbar-e                             /products/c-bar-e        301
+/cbar-e-1                           /products/c-bar-s        301
+/back-lights                        /products/backlight      301
+/ring                               /products/ring           301
+/spot                               /products/spot           301
+/dome                               /products/dome           301
+/coaxial                            /products/coaxial        301
+# /store                              /akena                    301
+/store                              /products                    302
+# /store/p/akena                      /akena                    301
+/store/p/akena                      /products                    302
+/events                             /                        301
+/events/*                           /                        301
+/s/C-Bar-E-PDF-datasheet.pdf        /datasheets/c-bar-e.pdf        301
+/s/C-Bar-S-PDF-datasheet.pdf        /datasheets/c-bar-s.pdf        301
+/sitemap.xml                        /sitemap-index.xml       301
+/custom                             /products/custom         301

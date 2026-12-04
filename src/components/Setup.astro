@@ -1,0 +1,13 @@
+---
+import { SETUP } from "../data/site";
+---
+<section aria-labelledby="setup">
+  <div class="wrap split">
+    <h2 id="setup">Set up</h2>
+    <ol class="lettered">
+      {SETUP.map((item, i) => (
+        <li><span class="num" aria-hidden="true">{"ABCDE"[i]}</span>{item}</li>
+      ))}
+    </ol>
+  </div>
+</section>

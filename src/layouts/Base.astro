@@ -1,0 +1,76 @@
+---
+import "@fontsource/poppins/latin-700.css";
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-700.css";
+import "../styles/global.css";
+import Placeholder from "../components/Placeholder.astro";
+import { CONTACT_EMAIL } from "../data/quote";
+import { PHONE, PHONE_HREF } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex } = Astro.props;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const fullTitle = `${title} | LEVAN`;
+const nav = [
+  ["/products", "Products"],
+  ["/applications", "Applications"],
+  ["/about", "About"],
+  // ["/akena", "AKENA"],
+  ["/contact", "Contact"],
+];
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(path, Astro.site)} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#002459" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="home" href="/">
+          <Placeholder logo label="LEVAN home" src="/images/levan.png" width={140} height={20} />
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map(([href, text]) => (
+              <li>
+                <a href={href} aria-current={path === href ? "page" : path.startsWith(`${href}/`) ? "true" : undefined}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div>
+          <Placeholder logo label="LEVAN" src="/images/levan-white.png" width={140} height={20} />
+          <p>Vision &amp; Machine Lighting Solutions<br />The Woodlands, Texas</p>
+        </div>
+        <address>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />
+          <a href={PHONE_HREF}>{PHONE}</a><br />
+          Mail: 9450 Pinecroft Drive #8124, Spring, TX 77387
+        </address>
+        <p><a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

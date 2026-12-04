@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+import LightingGuide from "../components/LightingGuide.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+
+const applications = [
+  ["Bar lights", "Compact and powerful vision lighting, available with different configurations.", "/products/bar", "/images/n-bar.webp", "N-Bar LED bar light"],
+  ["Ring lights", "Bright, uniform, and shadow-free illumination centered on a target.", "/products/ring", "/images/uv-ring.webp", "UV ring light"],
+  ["Backlights", "Measure outer dimensions, find edges, check holes, and inspect transparent parts like glass or films.", "/products/backlight", "/images/backlight.webp", "Backlight panel with M8 cable"],
+  ["Custom design", "Whether you need purpose-built industrial lighting or a custom machine vision system, we engineer solutions that perform reliably in demanding environments.", "/products/custom", "/images/custom-bar.webp", "Custom bar light"],
+];
+---
+<Base title="Industrial & Vision Lighting Applications" description="Where LEVAN industrial and machine vision lighting is used: bar lights, ring lights, backlights and custom designs.">
+  <div class="hero">
+    <div class="wrap duo center">
+      <div>
+        <h1>Applications</h1>
+        <p class="lead">How light creates contrast, and where each LEVAN light is used. UV 365 nm to IR 940 nm.</p>
+        <p class="actions"><a class="button" href="#contrast">Read the lighting guide</a><a class="button secondary" href="#brochure">See the brochure</a></p>
+      </div>
+      <img class="media" src="/images/ring-lit.webp" alt="LEVAN ring light switched on" width="1600" height="1200" />
+    </div>
+  </div>
+  <LightingGuide />
+  {applications.map(([title, text, href, image, alt], i) => (
+    <section aria-labelledby={`app-${i}`}>
+      <div class="wrap duo center">
+        <div>
+          <h2 id={`app-${i}`}>{title}</h2>
+          <p>{text}</p>
+          <p><a href={href}>See {title.toLowerCase()}</a></p>
+        </div>
+        <Placeholder label={alt} src={image} width={1600} height={1200} />
+      </div>
+    </section>
+  ))}
+  <QuoteBand />
+</Base>

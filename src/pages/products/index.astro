@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import CatalogList from "../../components/CatalogList.astro";
+import Setup from "../../components/Setup.astro";
+import QuoteBand from "../../components/QuoteBand.astro";
+---
+<Base title="Products" description="LEVAN vision lighting catalog: bar lights, ring lights, backlights and light panels, coaxial, dome and spot lights.">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Products</h1>
+      <p class="lead">Vision and machine lighting in six families.</p>
+    </div>
+  </div>
+  <section aria-labelledby="catalog">
+    <div class="wrap">
+      <h2 id="catalog">Catalog</h2>
+      <CatalogList custom />
+    </div>
+  </section>
+  <Setup />
+  <QuoteBand />
+</Base>

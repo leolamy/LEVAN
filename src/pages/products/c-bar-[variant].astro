@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import Placeholder from "../../components/Placeholder.astro";
+import QuoteBand from "../../components/QuoteBand.astro";
+import { CBARS, specs } from "../../data/site";
+
+export function getStaticPaths() {
+  return CBARS.map((bar) => ({ params: { variant: bar.variant }, props: { bar } }));
+}
+const { bar } = Astro.props as { bar: (typeof CBARS)[number] };
+---
+<Base title={`${bar.name} Miniature LED Bar Light`} description={`${bar.name}: miniature high-power LED bar light for machine vision. ${bar.summary} Technical specifications.`}>
+  <div class="page-head">
+    <div class="wrap duo center">
+      <div>
+        <p class="crumbs"><a href="/products/bar">Bar lights</a></p>
+        <h1>{bar.name}</h1>
+        {bar.intro.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="actions">
+          <a class="button" href="/contact?product=bar">Request a quote</a>
+          <a class="button secondary" href="#specs">Specifications</a>
+          <a class="button secondary" href={`/datasheets/c-bar-${bar.variant}.pdf`}>Open datasheet (PDF)</a>
+          <a class="button secondary" href="/products/c-bar">Configure your C-Bar</a>
+        </p>
+      </div>
+      <Placeholder label={`${bar.name} LED bar light, ø26 mm aluminum profile`} src={`/images/c-bar-${bar.variant}.webp`} width={1600} height={1200} />
+    </div>
+  </div>
+
+  <section aria-labelledby="specs">
+    <div class="wrap split">
+      <div>
+        <h2 id="specs">Technical specifications</h2>
+        <p class="note">Datasheet {bar.datasheet}</p>
+      </div>
+      <div>
+        {specs(bar.variant).map(({ group, rows }) => (
+          <table>
+            <caption>{group}</caption>
+            <tbody>
+              {rows.map(([label, value]) => (
+                <tr><th scope="row">{label}</th><td>{value}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+        <Placeholder label={`${bar.name} dimensional drawing and connector pinout`} width={1200} height={800} />
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand product="bar" title={`Quote for ${bar.name}`} />
+</Base>

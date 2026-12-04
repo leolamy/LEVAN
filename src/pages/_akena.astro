@@ -1,0 +1,79 @@
+---
+// HIDDEN (owner, 2026-12-04): the leading underscore keeps this page out of the build.
+// To restore: rename to akena.astro and uncomment AKENA in layouts/Base.astro, data/quote.ts and public/_redirects.
+import Base from "../layouts/Base.astro";
+import Placeholder from "../components/Placeholder.astro";
+import QuoteBand from "../components/QuoteBand.astro";
+
+const specs = [
+  ["Color temperature", "5000K"],
+  ["CRI", "95"],
+  ["Illuminance", "Up to 160,000 lux at 1m"],
+  ["Power modes", "Two"],
+  ["Runtime", "Up to 3h30 on low power, 2h30 on high power"],
+  ["Full recharge", "1 hour"],
+  ["Weight", "29g (plastic model), 40g (aluminum model)"],
+  ["Pod dimensions", "29mm diameter, 48mm height"],
+];
+const box = [
+  "2 light pods",
+  "Charging station",
+  "Wall adapter",
+  "Charging cable",
+  "Mounting support (standard M2 screw fit, or custom-fitted for your branded surgical frame)",
+  "Carrying case",
+];
+---
+<Base title="AKENA LED Surgical Headlight" description="AKENA is a lightweight LED headlight for dentistry and surgery: 5000K, 95 CRI, magnetic light pods. Request a quote.">
+  <div class="page-head">
+    <div class="wrap duo center">
+      <div>
+        <h1>AKENA</h1>
+        <p class="lead">Professional LED surgical headlight</p>
+        <p>Precision illumination engineered for dentistry and surgery. This ultra-lightweight LED headlight delivers true-to-life visibility exactly where you need it, without weighing you down.</p>
+        <p class="actions"><a class="button" href="/contact?product=akena">Request a quote</a></p>
+      </div>
+      <Placeholder label="AKENA headlight, main photo" width={800} height={800} />
+    </div>
+  </div>
+
+  <section aria-label="More AKENA photos">
+    <div class="wrap duo">
+      <Placeholder label="AKENA worn on a surgical frame" width={800} height={600} />
+      <Placeholder label="AKENA magnetic light pods" width={800} height={600} />
+      <Placeholder label="AKENA charging station and carrying case" width={800} height={600} />
+    </div>
+  </section>
+
+  <section aria-labelledby="akena-specs">
+    <div class="wrap split">
+      <h2 id="akena-specs">Specifications</h2>
+      <table>
+        <caption>AKENA</caption>
+        <tbody>
+          {specs.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="features">
+    <div class="wrap duo">
+      <div>
+        <h2 id="features">Features</h2>
+        <h3>Instant magnetic light swap</h3>
+        <p>Our magnetic mounting system lets you swap light pods in under 5 seconds: no tools, no downtime, just a quick, secure click into place.</p>
+        <h3>Featherlight comfort</h3>
+        <p>Available in a plastic or an aluminum model, both designed to sit comfortably on your frame through long procedures.</p>
+        <h3>Flexible mounting</h3>
+        <p>Whether you use a standard frame or a custom branded one, our mounting options ensure a secure, precise fit every time.</p>
+      </div>
+      <div>
+        <h2>In the box</h2>
+        <ul class="ruled">{box.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand product="akena" title="Quote for AKENA" />
+</Base>
