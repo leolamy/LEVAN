@@ -1,4 +1,4 @@
 # Copy to .dev.vars for local runs with wrangler. Never commit .dev.vars.
 RESEND_API_KEY=re_replace_me
 QUOTE_TO=contact@levancorp.com
-QUOTE_FROM="LEVAN website <quotes@send.levancorp.com>"
+QUOTE_FROM="LEVAN website <contact@levancorp.com>"
