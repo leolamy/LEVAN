@@ -28,8 +28,8 @@ a:hover { text-decoration-thickness: 2px; }
 main:focus { outline: none; } /* skip-link target only, not a control */
 
 .wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
-section { padding-block: 3.5rem; }
-section + section:not(.band) { border-top: 1px solid var(--grey-200); }
+/* No rules between sections: space separates them, and the light line (scripts/beam.ts) links them */
+section { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
 .lead { font-size: 1.25rem; line-height: 1.5; color: var(--grey-700); max-width: 40rem; }
 .prose { max-width: 42rem; }
 .note { font-size: 0.875rem; color: var(--grey-700); }
@@ -38,7 +38,6 @@ section + section:not(.band) { border-top: 1px solid var(--grey-200); }
 .skip:focus { top: 0.5rem; }
 
 /* Header and footer */
-.site-header { border-bottom: 1px solid var(--grey-200); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-block: 0.75rem; }
 .home { text-decoration: none; }
 .logo { font: 700 1.5rem/1.4 var(--head); letter-spacing: 0.18em; color: var(--navy); margin: 0; }
@@ -56,10 +55,8 @@ section + section:not(.band) { border-top: 1px solid var(--grey-200); }
 /* Navy panels */
 .hero, .band { margin: 0.75rem; border-radius: var(--radius-l); padding-block: 4rem; }
 .hero .lead { color: var(--white); }
-.hero + section { border-top: 0; }
-.page-head { padding-block: 3rem 2.5rem; border-bottom: 1px solid var(--grey-200); }
+.page-head { padding-block: 3rem 1rem; }
 .page-head h1::after { content: ""; display: block; width: 5rem; height: 0.5rem; margin-top: 1rem; background: var(--navy); border-radius: 999px; }
-.page-head + section { border-top: 0; }
 .crumbs { font-size: 0.875rem; margin-bottom: 1rem; }
 
 /* Layout: title beside content, or two equal columns */
@@ -258,3 +255,7 @@ img.logo { display: block; width: 140px; height: auto; }
 .config legend { width: 100%; padding: 0; margin-bottom: 0.5rem; font-weight: 700; color: var(--navy); }
 @media (prefers-reduced-motion: reduce) { .frame, .tour-dot { transition: none; } }
 .site-footer img.logo { margin-bottom: 0.75rem; }
+
+/* Light line (scripts/beam.ts) */
+body { position: relative; }
+.beam { position: absolute; top: 0; left: 0; z-index: 2; pointer-events: none; }
