@@ -46,14 +46,17 @@ section { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
 .site-header nav a:hover { background: var(--grey-50); }
 .site-header nav a[aria-current] { background: var(--navy); color: var(--white); }
 .site-footer, .band, .hero { background: var(--navy); color: var(--on-navy-muted); }
-.site-footer { padding-block: 2.5rem; border-radius: var(--radius-l) var(--radius-l) 0 0; font-size: 0.9375rem; }
+.site-footer { padding-block: 2.5rem; font-size: 0.9375rem; }
+/* A quote band ending the page and the footer read as one navy block */
+main:has(> .band:last-child) + .site-footer { padding-top: 0; }
 .site-footer .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 2rem; }
 .site-footer address { font-style: normal; }
 :is(.site-footer, .band, .hero) :is(h1, h2, a, .logo) { color: var(--white); }
 :is(.site-footer, .band, .hero) :focus-visible { outline-color: var(--white); }
 
 /* Navy panels */
-.hero, .band { margin: 0.75rem; border-radius: var(--radius-l); padding-block: 4rem; }
+/* Full width, edge to edge */
+.hero, .band { padding-block: 4rem; }
 .hero .lead { color: var(--white); }
 .page-head { padding-block: 3rem 1rem; }
 .page-head h1::after { content: ""; display: block; width: 5rem; height: 0.5rem; margin-top: 1rem; background: var(--navy); border-radius: 999px; }
@@ -217,7 +220,7 @@ input:user-invalid, textarea:user-invalid { border: 2px solid var(--ink); border
   html { scroll-behavior: smooth; }
   @supports (animation-timeline: view()) {
     /* :where keeps specificity at zero so component animations still win */
-    :where(main section:not(.band, .tour) > .wrap > :not(.cards), .cards > li, .band) {
+    :where(main section:not(.band, .tour) > .wrap > :not(.cards), .cards > li) {
       /* longhands: the minifier folds a shorthand + timeline into invalid CSS */
       animation-name: rise;
       animation-timing-function: linear;
