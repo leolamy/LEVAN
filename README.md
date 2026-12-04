@@ -5,7 +5,7 @@ Design spec: `docs/spec.md`.
 
 ## Run locally
 
-Needs Node 22.18 or later.
+Needs Node 22.23.4 or later (Astro 7 refuses to start on older versions).
 
 ```sh
 npm install
@@ -40,7 +40,7 @@ A real `RESEND_API_KEY` in `.dev.vars` sends real email.
 2. Cloudflare dashboard, Workers & Pages, Create, Pages, connect the repository.
 3. Framework preset **Astro**, build command `npm run build`, output directory `dist`.
    `functions/` is picked up automatically from the repository root. Add the variable
-   `NODE_VERSION` = `22.18.0` (same as `.node-version`).
+   `NODE_VERSION` = `24.11.1` (same as `.node-version`).
 4. Settings, Variables and Secrets (Production, and Preview if you want it to send):
    - `RESEND_API_KEY` (as a secret; locally it lives in the git-ignored `.dev.vars`)
    - `QUOTE_TO` = `contact@levancorp.com`
