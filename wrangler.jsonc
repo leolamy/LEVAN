@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "levanwebsite",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  // Not secret. RESEND_API_KEY is a secret: set it in the dashboard (Settings, Variables and Secrets)
+  // or with `npx wrangler secret put RESEND_API_KEY`; locally it comes from the git-ignored .dev.vars.
+  "vars": {
+    "QUOTE_TO": "contact@levancorp.com",
+    "QUOTE_FROM": "LEVAN website <contact@levancorp.com>"
+  },
+  "observability": { "enabled": true }
+}
