@@ -14,10 +14,14 @@ import Site from "../../layouts/Site.astro";
       <h1 id="rbName">CBAR-E</h1>
       <p class="sub" style="margin-top:.6rem;font-size:1.15rem" id="rbType">LED Bar · Direct</p>
       <div class="rb-pick">
-        <span class="label" id="lg-fam">Family</span>
-        <div class="models rb-fams" role="group" aria-labelledby="lg-fam" id="rbFams"></div>
-        <span class="label" id="lg-mod">Model</span>
-        <div class="models rb-models" role="group" aria-labelledby="lg-mod" id="rbModels"></div>
+        <div class="rb-group">
+          <span class="label" id="lg-fam"><b>1</b> Family</span>
+          <div class="models rb-fams" role="group" aria-labelledby="lg-fam" id="rbFams"></div>
+        </div>
+        <div class="rb-group">
+          <span class="label" id="lg-mod"><b>2</b> Model</span>
+          <div class="models rb-models" role="group" aria-labelledby="lg-mod" id="rbModels"></div>
+        </div>
       </div>
       <div class="rb-code">
         <span class="label">Part number</span>

@@ -863,8 +863,10 @@ blockquote { border-radius: var(--r-xl); box-shadow: var(--sh-light); padding: 2
 .rb-stage .glow { z-index: 0; opacity: .7; background: radial-gradient(55% 45% at 50% 55%, var(--g, transparent), transparent 70%); }
 .rb-stage .badge { z-index: 2; }
 .rb-note { position: absolute; z-index: 2; right: 1rem; bottom: 1rem; font-size: .75rem; color: var(--mist); letter-spacing: .04em; }
-.rb-pick { display: grid; grid-template-columns: 5.5rem 1fr; gap: .9rem 1rem; align-items: center; margin-top: 1.6rem; }
-.rb-pick .label { color: var(--mist); }
+.rb-pick { display: grid; gap: .75rem; margin-top: 1.6rem; }
+.rb-group { padding: .9rem 1rem 1rem; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 14px; background: rgb(255 255 255 / 0.03); }
+.rb-pick .label { display: flex; align-items: center; gap: .5rem; color: var(--mist); margin-bottom: .7rem; }
+.rb-pick .label b { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.3); font-size: .7rem; color: #fff; }
 .rb-pick .models { margin: 0; flex-wrap: wrap; }
 .rb-models button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .1rem; text-align: left; }
 .rb-models button small { font-weight: 400; font-stretch: 100%; font-size: .72rem; color: var(--mist); }
@@ -889,7 +891,7 @@ blockquote { border-radius: var(--r-xl); box-shadow: var(--sh-light); padding: 2
 .rb-sel:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .summary .copy-row { display: flex; gap: .5rem; margin-top: .6rem; }
 .summary .copy-row .btn { flex: 1; padding-inline: .6rem; font-size: .86rem; }
-@media (max-width: 760px) { .rb-pick { grid-template-columns: 1fr; gap: .5rem; } .rb-pick .label { margin-top: .4rem; } }
+@media (max-width: 760px) { .rb-group { padding: .8rem; } }
 #rbRows .opt.fixed .chips label:has(input:disabled) .chip { opacity: 1; text-decoration: none; cursor: default; }
 /* Sticky summary card clears the floating nav capsule */
 .summary { top: 96px; }
