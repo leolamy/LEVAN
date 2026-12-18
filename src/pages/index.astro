@@ -1,83 +1,144 @@
 ---
-import Base from "../layouts/Base.astro";
-import Placeholder from "../components/Placeholder.astro";
-import ProductCards from "../components/ProductCards.astro";
-import Setup from "../components/Setup.astro";
-import QuoteBand from "../components/QuoteBand.astro";
-import { CBARS } from "../data/site";
-
-const reasons = [
-  "LED CRI > 90",
-  "Embedded current drivers",
-  "Lifetime warranty*",
-  "Up to 300% overdrive strobe",
-  "Programmable lighting",
-  "External control",
-  "Temperature feedback loop",
-];
+import Site from "../layouts/Site.astro";
 ---
-<Base title="Vision & Machine Lighting Solutions" description="LEVAN is an American company in Texas making vision and machine lighting and custom hardware. Request a quote.">
-  <div class="hero">
-    <div class="wrap duo center">
-      <div>
-        <h1>Engineered to Enlighten, Built to Last</h1>
-        <p class="lead">Vision &amp; Machine Lighting Solutions</p>
-        <p>LEVAN is an American lighting and custom design company. We are dedicated to understanding and meeting the unique needs of each client.</p>
-        <p class="actions">
-          <a class="button" href="/contact">Request a quote</a>
-          <a class="button secondary" href="/products">View products</a>
-        </p>
-      </div>
-      <Placeholder label="LEVAN ring light switched on" src="/images/hero-ring.webp" width={1600} height={1600} />
+<Site title="LEVAN | Machine vision lighting" description="LED lighting for machine vision: bar, ring, dome, coaxial and backlights in UV, visible and IR, built to your size and wavelength. Designed in Texas." page="home" scripts={["/js/hero-anim.js"]}>
+<main class="view" data-view="home" id="main" tabindex="-1">
+<div class="hero dark"><div class="wrap">
+  <div>
+    <h1>The camera sees what the light shows it.</h1>
+    <p class="lead"><strong>LEVAN designs machine vision lighting in Texas:</strong> bar, ring, dome, coaxial, spot and backlights, from UV to IR, built to your size.</p>
+    <div class="actions"><a class="btn solid" href="/contact">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/products/builder">Configure a C-Bar</a></div>
+    <!-- Kept for later: application finder ("What must the camera see?")
+    <div class="finder">
+      <label class="label" for="finder">What must the camera see?</label>
+      <div class="row"><span class="select"><select id="finder"><option value="edges">Dimensions, holes, outlines</option><option value="print">Print and labels on matte surfaces</option><option value="codes" selected>Codes on curved, reflective parts</option><option value="laser">Laser marking on flat metal</option><option value="scratch">Engraving, dot peen, scratches</option><option value="small">Small feature at long distance</option><option value="uv">Adhesives or fluorescent marks</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><a class="answer" id="answer" href="/contact"><i></i><span>Dome light</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
     </div>
+    -->
   </div>
+  <div>
+    <figure class="hero-shot hero-anim"><canvas id="heroAnim" role="img" aria-label="Animated diagram: a LEVAN dome light switches on, then the view pulls back to the inspection machine it is built into. Cans pass under the dome, each barcode is read, the operator screen shows OK and the stack light turns green."></canvas><button class="anim-replay" id="heroReplay" type="button" aria-label="Replay the animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></figure>
+  </div>
+</div>
+<div class="spectrum dark bare" role="img" aria-label="LEVAN wavelengths: UV 365 nm, blue 480 nm, green 530 nm, red 625 nm, IR 850 nm and white">
+  <div style="--c:var(--uv)"></div>
+  <div style="--c:var(--blue)"></div>
+  <div style="--c:var(--green)"></div>
+  <div style="--c:var(--red)"></div>
+  <div style="--c:var(--ir)"></div>
+  <div style="--c:var(--wht)"></div>
+</div>
+</div>
 
-  <section aria-labelledby="best">
-    <div class="wrap">
-      <h2 id="best">Best-sellers</h2>
-      <ProductCards items={CBARS.map((bar) => ({ name: `Barlight ${bar.name}`, text: `${bar.summary} Available with different configurations.`, href: `/products/c-bar-${bar.variant}`, image: `/images/c-bar-${bar.variant}.webp` }))} />
-      <p class="actions"><a class="button" href="/products/c-bar">Configure your C-Bar</a></p>
+<section class="alu" id="s-guide"><div class="wrap">
+  <div class="head"><h2>Tell us what must be visible. We match the light.</h2><p class="muted">Every inspection starts with contrast. Pick the feature you need to see and we point you to the geometry and wavelength that make it obvious, then confirm it on your own samples.</p></div>
+  <div class="index" id="index"><a href="/contact" data-family="Backlights & light panels" data-need="Dimensions, holes, outlines" class="" data-key="edges"><span class="q">Dimensions, holes, outlines</span><img src="/img/backlight.webp" alt="" loading="lazy"><span class="l">Backlight<small>Silhouette and transmission</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/contact" data-family="Ring lights" data-need="Print and labels on matte surfaces" class="" data-key="print"><span class="q">Print and labels on matte surfaces</span><img src="/img/ring.webp" alt="" loading="lazy"><span class="l">Ring or bar<small>Bright field</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/contact" data-family="Dome" data-need="Codes on curved, reflective parts" class="on" data-key="codes"><span class="q">Codes on curved, reflective parts</span><img src="/img/dome.webp" alt="" loading="lazy"><span class="l">Dome<small>Diffuse light from every angle</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/contact" data-family="Coaxial" data-need="Laser marking on flat metal" class="" data-key="laser"><span class="q">Laser marking on flat metal</span><img src="/img/coaxial.webp" alt="" loading="lazy"><span class="l">Coaxial<small>Light along the camera axis</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/contact" data-family="Bar lights" data-need="Engraving, dot peen, scratches" class="" data-key="scratch"><span class="q">Engraving, dot peen, scratches</span><img src="/img/n-bar.webp" alt="" loading="lazy"><span class="l">Low-angle ring or bar<small>Dark field</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/contact" data-family="Spot" data-need="Small feature at long distance" class="" data-key="small"><span class="q">Small feature at long distance</span><img src="/img/spot.webp" alt="" loading="lazy"><span class="l">Spot<small>Focused beam</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a href="/contact" data-family="Ring lights" data-need="Adhesives or fluorescent marks" class="" data-key="uv"><span class="q">Adhesives or fluorescent marks</span><img src="/img/uv-ring.webp" alt="" loading="lazy"><span class="l">UV ring or bar + filter<small>365 nm</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <div class="index-foot"><span class="muted">Not sure? Most applications combine several factors. The final choice is confirmed on real parts.</span><a class="link" href="/contact">Describe your application <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section class="proof"><div class="wrap">
+  <div class="head"><h2>Same label. Same camera. Different light.</h2><p class="muted">A barcode on a curved can. Under a direct ring light, the glare burns out part of the code and the reader fails. Under a LEVAN dome, the light arrives from every angle and the code reads on the first try. Drag the handle to compare.</p></div>
+  <div class="reveal" id="reveal"><svg class="scene" role="img" aria-label="The same barcode label on a curved can: under a direct ring light, glare hides part of the code; under a LEVAN dome light, the code reads cleanly" viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="can" x1="0" x2="1">
+    <stop offset="0" stop-color="#3a4250"/><stop offset=".18" stop-color="#9aa3af"/><stop offset=".42" stop-color="#d9dde2"/><stop offset=".62" stop-color="#b9c0c8"/><stop offset=".86" stop-color="#6e7682"/><stop offset="1" stop-color="#2b313b"/>
+  </linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#05080f"/></linearGradient>
+  <radialGradient id="glare" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".35" stop-color="#fff" stop-opacity=".92"/><stop offset=".7" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="soft" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter><filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <clipPath id="cl"><rect id="clL" x="0" y="0" width="350" height="560"/></clipPath>
+  <clipPath id="cr"><rect id="clR" x="350" y="0" width="350" height="560"/></clipPath>
+</defs>
+<rect width="700" height="560" fill="url(#bg)"/>
+<ellipse cx="350" cy="500" rx="200" ry="14" fill="#000" opacity=".6"/>
+<g clip-path="url(#cl)">
+  <g id="lab">
+  <rect x="150" y="70" width="400" height="430" fill="url(#can)"/>
+  <rect x="172" y="170" width="356" height="236" rx="3" fill="#f4f3ee"/>
+  <text x="194" y="206" font-family="Archivo" font-stretch="72%" font-weight="600" font-size="15" letter-spacing="1.4" fill="#5a6270">LOT 24-118 · BEST BEFORE 06/2027</text>
+  <g transform="translate(205 222) scale(3.05 2)" fill="#111"><rect x="0" y="0" width="1" height="70"/><rect x="2" y="0" width="1" height="70"/><rect x="5" y="0" width="1" height="62"/><rect x="8" y="0" width="2" height="62"/><rect x="11" y="0" width="4" height="62"/><rect x="16" y="0" width="1" height="62"/><rect x="19" y="0" width="3" height="62"/><rect x="23" y="0" width="1" height="62"/><rect x="25" y="0" width="2" height="62"/><rect x="30" y="0" width="1" height="62"/><rect x="35" y="0" width="1" height="62"/><rect x="37" y="0" width="1" height="62"/><rect x="40" y="0" width="1" height="62"/><rect x="44" y="0" width="1" height="62"/><rect x="46" y="0" width="1" height="70"/><rect x="48" y="0" width="1" height="70"/><rect x="50" y="0" width="1" height="62"/><rect x="53" y="0" width="1" height="62"/><rect x="57" y="0" width="3" height="62"/><rect x="61" y="0" width="1" height="62"/><rect x="64" y="0" width="3" height="62"/><rect x="69" y="0" width="1" height="62"/><rect x="71" y="0" width="2" height="62"/><rect x="75" y="0" width="2" height="62"/><rect x="78" y="0" width="2" height="62"/><rect x="81" y="0" width="2" height="62"/><rect x="85" y="0" width="1" height="62"/><rect x="88" y="0" width="1" height="62"/><rect x="92" y="0" width="1" height="70"/><rect x="94" y="0" width="1" height="70"/></g>
+  <text x="350" y="388" text-anchor="middle" font-family="Archivo" font-weight="500" font-size="27" letter-spacing="6" fill="#111">1 234567 890128</text>
+</g>
+  <rect x="150" y="70" width="400" height="430" fill="#000" opacity=".28"/>
+  <ellipse cx="262" cy="290" rx="95" ry="240" fill="#fff" opacity=".55" filter="url(#blur)"/>
+  <ellipse cx="262" cy="290" rx="38" ry="185" fill="#fff" opacity=".97" filter="url(#blur2)"/>
+  <ellipse cx="410" cy="120" rx="10" ry="40" fill="url(#glare)" opacity=".6"/>
+</g>
+<g clip-path="url(#cr)">
+  <use href="#lab"/>
+  <rect x="150" y="70" width="400" height="430" fill="url(#soft)"/>
+  <rect x="172" y="170" width="356" height="236" fill="#fff" opacity=".12"/>
+</g>
+<ellipse cx="350" cy="70" rx="200" ry="16" fill="#c9ced6"/>
+<ellipse cx="350" cy="70" rx="186" ry="11" fill="#8d95a1"/>
+</svg>
+      <span class="tag l label">Direct ring light</span><span class="tag r label">LEVAN dome light</span>
+      <span class="read l label">No read</span><span class="read r label">Read OK</span>
+      <span class="handle"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></span>
+      <input type="range" min="4" max="96" value="50" id="split" aria-label="Compare direct ring light and LEVAN dome light">
     </div>
-  </section>
 
-  <section aria-labelledby="who">
-    <div class="wrap split">
-      <h2 id="who">Who we are</h2>
-      <div class="prose">
-        <p>LEVANCORP is an American company with extensive expertise in vision &amp; machine lighting. Based in Texas, we offer the latest LED technology coupled with high-quality aluminum enclosures to make the most advanced and compact lighting products. Our lighting products are designed in the USA and backed by French manufacturing know-how since 2005.</p>
-        <p>51+ countries. 1200+ clients.</p>
-        <p><a href="/about">About LEVAN</a></p>
-      </div>
-    </div>
-  </section>
+  <p class="caption"><span>Illustration of a typical case. We confirm the result on your own parts.</span><span>Drag to compare</span></p>
+</div></section>
 
-  <section aria-labelledby="why">
-    <div class="wrap split">
-      <h2 id="why">Why choose us</h2>
-      <div>
-        <ul class="ruled">{reasons.map((reason) => <li>{reason}</li>)}</ul>
-        <p class="note">*Within LED lifespan (~50,000 h, depending on wavelength).</p>
-      </div>
-    </div>
-  </section>
+<section class="dark flag"><div class="wrap">
+  <div class="photo"><img src="/img/cbar-dark.webp" alt="LEVAN C-Bar with M8 connector and lensed LEDs" loading="lazy">
+    <span class="pin label" style="left:20%;top:70%"><i></i><span>M8 4-pin, 24 V</span></span>
+    <span class="pin label" style="left:58%;top:30%"><i></i><span>Lenses 6° to 70°</span></span>
+  </div>
+  <div>
+    <h2>C-Bar. A Ø26 mm bar light you configure in eight choices.</h2>
+    <p class="muted" style="margin-top:1.25rem">Miniature, high-power LED bar light for inspection and automated quality control. Three models: E for continuous control, S with Super Boost strobe, I with programmable intensity over USB-C.</p>
+    <dl class="ruler">
+      <div><dt>Strobe boost</dt><dd>Up to 300% on C-Bar S, 350% in software on C-Bar I</dd></div>
+      <div><dt>Lengths</dt><dd>15, 30, 45, 60 cm</dd></div>
+      <div><dt>Protection</dt><dd>IP50 standard, IP64 option</dd></div>
+      <div><dt>Body</dt><dd>Anodized aluminum, passive cooling</dd></div>
+    </dl>
+    <div class="actions"><a class="btn solid" href="/products/builder?model=CBE" data-model="CBE">Configure your C-Bar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</div></section>
 
-  <Setup />
+<section id="s-products"><div class="wrap">
+  <div class="head"><h2>Six families. Built to your size and wavelength.</h2><p class="muted">Standard geometries for every inspection, each available in UV, visible and IR, with filters, polarizers and programmable strobe.</p></div>
+  <div class="gallery">
+    <a class="piece" href="/products/builder?model=RGAE" data-model="RGAE"><figure><span class="no">01</span><img src="/img/cut-ring.webp" alt="LEVAN ring light" loading="lazy"></figure><div class="meta"><div><h3>Ring lights</h3><p>Uniform, shadow-free light centered on the target.</p></div><span class="go">Build the reference <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="piece" href="/products/builder?model=CBE" data-model="CBE"><figure><span class="no">02</span><img src="/img/cut-c-bar-e.webp" alt="LEVAN C-Bar light" loading="lazy"></figure><div class="meta"><div><h3>Bar lights</h3><p>Compact, powerful, directional. C-Bar and N-Bar.</p></div><span class="go">Configure <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="piece" href="/products/builder?model=BL20" data-model="BL20"><figure><span class="no">03</span><img src="/img/cut-backlight.webp" alt="LEVAN backlight panel" loading="lazy"></figure><div class="meta"><div><h3>Backlights and panels</h3><p>Edges, holes, outer dimensions, transparent parts.</p></div><span class="go">Build the reference <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="piece" href="/products/builder?model=DMAE" data-model="DMAE"><figure><span class="no">04</span><img src="/img/cut-dome.webp" alt="LEVAN dome light" loading="lazy"></figure><div class="meta"><div><h3>Dome</h3><p>Curved and reflective parts: cans, foil, chrome.</p></div><span class="go">Build the reference <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="piece" href="/products/builder?model=CXLAE" data-model="CXLAE"><figure><span class="no">05</span><img src="/img/cut-coaxial.webp" alt="LEVAN coaxial light" loading="lazy"></figure><div class="meta"><div><h3>Coaxial</h3><p>Flat reflective surfaces seen straight on.</p></div><span class="go">Build the reference <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></a>
+    <a class="piece" href="/contact" data-family="Spot"><figure><span class="no">06</span><img src="/img/cut-spot.webp" alt="LEVAN spot light" loading="lazy"></figure><div class="meta"><div><h3>Spot</h3><p>Small features lit hard from a distance.</p></div><span class="go">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div></a>
+  </div>
+</div></section>
 
-  <section aria-labelledby="solutions">
-    <div class="wrap">
-      <h2 id="solutions">Our solutions</h2>
-      <div>
-        <div>
-          <h3>Lighting products</h3>
-          <ul class="ruled">
-            <li>High-end lighting solutions: industrial and medical grade, built to perform where it matters most.</li>
-            <li>Robust and reliable designs: engineered for demanding environments, built to last.</li>
-            <li>Product selection support: expert guidance to match the right solution to your application.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="dark soft"><div class="wrap">
+  <div>
+    <h2>Set the light from your laptop.</h2>
+    <p class="muted" style="margin-top:1.25rem">Light Programmer talks to your LEVAN light over USB-C. Every light is calibrated and thermally protected at the factory, whatever the settings.</p>
+  </div>
+  <div>
+    <ol class="steps" style="margin-top:0">
+      <li><div><b>Plug and connect</b><p>The app finds the light and reads its parameters.</p></div></li>
+      <li><div><b>Set power, overdrive and trigger</b><p>Continuous or strobe, NPN or PNP, closed loop.</p></div></li>
+      <li><div><b>See the limits live</b><p>The app shows how far you can push intensity and stay regulated.</p></div></li>
+      <li><div><b>Tune each segment</b><p>Compensate edge effects on segmented lights.</p></div></li>
+    </ol>
+  </div>
+</div></section>
 
-  <QuoteBand />
-</Base>
+<section class="alu" id="s-custom"><div class="wrap">
+  <div class="head"><h2>When no catalog light fits, we design one.</h2><p class="muted">Your specifications go in, manufacturing files come out. Engineers with R&amp;D backgrounds at Baker Hughes and Weatherford handle everything in between.</p></div>
+  <div class="cols">
+    <div><h3>Custom lighting</h3><p>Purpose-built LED boards for vision and test benches.</p><ul><li>Strobe IMS boards, 25 to 100 W</li><li>Pipe-inspection ring, 175 °C on duty</li><li>Several wavelengths or angles in one unit</li></ul></div>
+    <div><h3>Hardware and PCB</h3><p>Low-voltage electronics from schematic to production.</p><ul><li>Circuit design and component selection</li><li>Prototyping and simulation</li><li>Peer design review of your boards</li></ul></div>
+    <div><h3>System integration</h3><p>Private IoT monitoring for predictive maintenance.</p><ul><li>Sense: hardware that collects the data</li><li>Collect: MQTT or HTTP, self-hosted database</li><li>Display: your own real-time dashboard</li></ul></div>
+  </div>
+  <div class="actions" style="margin-top:3rem"><a class="btn solid" href="/contact" data-family="Custom lighting or hardware">Start a custom project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section class="band"><div class="wrap quick">
+  <div><h2>Tell us what the camera must see.</h2><p class="muted" style="margin-top:1.25rem;font-size:1.1rem">The application, the size and the wavelength. We come back with a recommendation and a price.</p></div>
+  <div class="actions" style="margin:0;justify-content:flex-end"><a class="btn solid" href="/contact">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn ghost" style="color:#fff;border-color:rgb(255 255 255 / .45)" href="/about">Meet LEVAN</a></div>
+</div></section>
+</main>
+</Site>

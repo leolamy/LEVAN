@@ -1,0 +1,61 @@
+---
+// Shared frame of every page: head, floating navigation, mobile drawer, footer.
+interface Props {
+  title: string;
+  description: string;
+  page: "home" | "builder" | "about" | "contact" | "privacy" | "404";
+  noindex?: boolean;
+  scripts?: string[];
+}
+const { title, description, page, noindex, scripts = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const fullTitle = page === "home" ? title : `${title} | LEVAN`;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(path, Astro.site)} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#050E1F" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/css/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+  </head>
+  <body data-page={page}>
+    <a class="skip" href="#main">Skip to content</a>
+<header class="top dark"><div class="wrap">
+  <a class="brand" href="/" aria-label="LEVAN home"><img src="/img/levan-white.png" alt="LEVAN" width="420" height="60"></a>
+  <nav aria-label="Main">
+    <div class="dd" id="dd">
+      <button type="button" class:list={["dd-btn", { on: page === "builder" }]} aria-expanded="false" aria-controls="dd-panel">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="dd-panel" id="dd-panel">
+        <div class="dd-list"><a href="/#products" class="dd-item"><img src="/img/n-bar.webp" alt="" loading="lazy"><span><b>Bar lights</b><small>C-Bar and N-Bar, directional</small></span></a><a href="/#products" class="dd-item"><img src="/img/ring.webp" alt="" loading="lazy"><span><b>Ring lights</b><small>Uniform, shadow-free</small></span></a><a href="/#products" class="dd-item"><img src="/img/backlight.webp" alt="" loading="lazy"><span><b>Backlights and panels</b><small>Edges, holes, dimensions</small></span></a><a href="/#products" class="dd-item"><img src="/img/dome.webp" alt="" loading="lazy"><span><b>Dome</b><small>Curved and reflective parts</small></span></a><a href="/#products" class="dd-item"><img src="/img/coaxial.webp" alt="" loading="lazy"><span><b>Coaxial</b><small>Flat reflective surfaces</small></span></a><a href="/#products" class="dd-item"><img src="/img/spot.webp" alt="" loading="lazy"><span><b>Spot</b><small>Small features at distance</small></span></a></div>
+        <a class="dd-feature" href="/products/builder?model=CBE" data-model="CBE"><img src="/img/cbar-dark.webp" alt="" loading="lazy"><span class="label">Reference builder</span><b>Build your part number</b><small>31 models, every option, quote in one click.</small></a>
+      </div>
+    </div>
+    <a href="/#guide" data-nav="home">Lighting guide</a>
+    <a href="/#custom" data-nav="home">Custom engineering</a>
+    <a href="/about" data-nav="about" class:list={[{ on: page === "about" }]} aria-current={page === "about" ? "page" : undefined}>About</a>
+  </nav>
+  <a class="btn solid" href="/contact" aria-current={page === "contact" ? "page" : undefined}>Request a quote</a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<div class="drawer" id="drawer"><span class="dr-h">Products</span><a href="/products/builder" class="sub" data-model="CBE">Reference builder</a><a href="/#products" class="sub">Bar, ring, dome, coaxial, spot, backlights</a><a href="/#guide">Lighting guide</a><a href="/#custom">Custom engineering</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+    <slot />
+<footer class="site"><div class="hairline"></div><div class="wrap">
+  <div><img src="/img/levan-white.png" alt="LEVAN"><p>Vision and machine lighting, designed in Texas.<br>Backed by French manufacturing know-how since 2005.</p></div>
+  <div><b>Products</b><a href="/#products">Bar lights</a><a href="/#products">Ring lights</a><a href="/#products">Backlights</a><a href="/#products">Dome</a><a href="/#products">Coaxial and spot</a></div>
+  <div><b>Resources</b><a href="/#guide">Lighting guide</a><a href="/products/builder?model=CBE" data-model="CBE">Reference builder</a><a href="/contact">Datasheets on request</a><a href="/#custom">Custom engineering</a></div>
+  <div><b>Company</b><a href="/about">About</a><a href="/contact">Request a quote</a><a href="mailto:contact@levancorp.com">contact@levancorp.com</a><a href="tel:+19514155582">+1 (951) 415-5582</a></div>
+</div><div class="wrap legal"><span>© 2026 LEVAN Corp. Design by LUSANT Prod. · <a href="/privacy">Privacy</a></span><span>Engineered to enlighten.</span></div></footer>
+    {scripts.map((s) => <script is:inline src={s} defer></script>)}
+    <script is:inline src="/js/app.js" defer></script>
+  </body>
+</html>

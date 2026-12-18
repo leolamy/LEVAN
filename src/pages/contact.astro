@@ -1,102 +1,46 @@
 ---
-import Base from "../layouts/Base.astro";
-import { CONTACT_EMAIL, HONEYPOT, LIMITS, PRODUCTS, WAVELENGTHS } from "../data/quote";
-import { PHONE, PHONE_HREF } from "../data/site";
+import Site from "../layouts/Site.astro";
 ---
-<Base title="Contact & Quote Request" description="Request a quote for LEVAN vision lighting or a custom hardware project. Email, phone and mailing address.">
-  <div class="page-head">
-    <div class="wrap">
-      <h1>Request a quote</h1>
-      <p class="lead">Fill out the form and we will be in touch.</p>
-    </div>
+<Site title="Request a quote" description="Tell us what the camera must see, the size and the wavelength. LEVAN comes back with a recommendation and a price." page="contact">
+<main class="view" data-view="contact" id="main" tabindex="-1">
+<div class="dark phead"><div class="wrap">
+  <h1>Request a quote</h1>
+  <p class="lead2">Tell us what the camera must see, the size and the wavelength. We come back with a recommendation and a price.</p>
+</div></div>
+<section style="padding-block:4rem 6rem"><div class="wrap contact-wrap">
+  <div id="formBox">
+  <form class="cform" id="quote" action="/api/quote" method="post" novalidate>
+    <div class="attached" id="attached" hidden><div><small>Configuration attached</small><p id="attachedText"></p></div><button type="button" id="detach">Remove</button></div>
+    <div class="full" data-f="need"><label for="need">What must the camera see? *</label><textarea id="need" name="message" maxlength="5000" placeholder="Part, feature to inspect, working distance, camera, line speed…"></textarea><p class="err">Describe the application in a few words.</p></div>
+    <div><label for="family">Light family</label><select id="family" name="product"><option value="bar">Bar lights</option><option value="ring">Ring lights</option><option value="backlight">Backlights & light panels</option><option value="coaxial">Coaxial</option><option value="dome">Dome</option><option value="spot">Spot</option><option value="custom">Custom lighting or hardware</option><option value="">Not sure yet</option></select></div>
+    <div><label for="size">Size <small>(length or diameter)</small></label><input id="size" placeholder="e.g. 300 mm"></div>
+    <fieldset class="full"><legend style="font-size:.92rem;font-weight:500;margin-bottom:.5rem">Wavelength</legend><div class="chips"><label><input type="radio" name="wavelength" value="White" data-label="White"><span class="chip"><i style="background:#f3f1ea"></i>White</span></label><label><input type="radio" name="wavelength" value="UV" data-label="UV 365 nm"><span class="chip"><i style="background:#7c4dff"></i>UV 365 nm</span></label><label><input type="radio" name="wavelength" value="Blue" data-label="Blue 480 nm"><span class="chip"><i style="background:#2f6bff"></i>Blue 480 nm</span></label><label><input type="radio" name="wavelength" value="Green" data-label="Green 530 nm"><span class="chip"><i style="background:#20b25c"></i>Green 530 nm</span></label><label><input type="radio" name="wavelength" value="Red" data-label="Red 625 nm"><span class="chip"><i style="background:#e5383b"></i>Red 625 nm</span></label><label><input type="radio" name="wavelength" value="NIR" data-label="IR 850 nm"><span class="chip"><i style="background:#8f1d30"></i>IR 850 nm</span></label><label><input type="radio" name="wavelength" value="SWIR" data-label="SWIR"><span class="chip"><i style="background:#5a6270"></i>SWIR</span></label><label><input type="radio" name="wavelength" value="Other / not sure" data-label="Not sure" checked><span class="chip"><i style="background:#a7b3c6"></i>Not sure</span></label></div></fieldset>
+    <div><label for="qtyIn">Quantity</label><input id="qtyIn" name="quantity" maxlength="50" inputmode="numeric" placeholder="e.g. 12"></div>
+    <div><label for="phone">Phone</label><input id="phone" name="phone" maxlength="40" type="tel" autocomplete="tel"></div>
+    <div data-f="name"><label for="name">Name *</label><input id="name" name="name" maxlength="100" autocomplete="name" required><p class="err">Your name is required.</p></div>
+    <div data-f="company"><label for="company">Company *</label><input id="company" name="company" maxlength="150" autocomplete="organization" required><p class="err">Your company is required.</p></div>
+    <div class="full" data-f="email"><label for="email">Work email *</label><input id="email" name="email" maxlength="200" type="email" required autocomplete="email" placeholder="name@company.com"><p class="err">Enter a valid work email.</p></div>
+    <div class="hp" aria-hidden="true"><label for="hp_check">Leave this empty</label><input id="hp_check" name="hp_check" tabindex="-1" autocomplete="off"></div>
+    <p class="form-status full" id="formStatus" role="status" aria-live="polite"></p>
+    <div class="full send" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap"><span class="muted" style="font-size:.9rem">Fields marked * are required. We use these details only to answer you.</span><button class="btn solid" type="submit">Send request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+  </form>
   </div>
-
-  <section aria-label="Quote form and contact details">
-    <div class="wrap split">
-      <div>
-        <h2>Contact</h2>
-        <dl>
-          <dt><strong>Email</strong></dt>
-          <dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
-          <dt><strong>Phone</strong></dt>
-          <dd><a href={PHONE_HREF}>{PHONE}</a></dd>
-          <dt><strong>Location</strong></dt>
-          <dd>The Woodlands, Texas</dd>
-          <dt><strong>Mailing address</strong></dt>
-          <dd>9450 Pinecroft Drive #8124<br />Spring, TX 77387</dd>
-        </dl>
-      </div>
-
-      <div>
-        <div id="sent" class="status" role="status" tabindex="-1" hidden>
-          <h2>Request sent</h2>
-          <p>We will reply to the email address you gave.</p>
-          <p><button type="button" class="button secondary" id="again">Send another request</button></p>
-        </div>
-
-        <form id="quote" method="post" action="/api/quote">
-          <p>Fields marked * are required.</p>
-          <div class="fields">
-            <div>
-              <label for="name">Name *</label>
-              <input id="name" name="name" autocomplete="name" required maxlength={LIMITS.name} />
-            </div>
-            <div>
-              <label for="email">Work email *</label>
-              <input id="email" name="email" type="email" autocomplete="email" required maxlength={LIMITS.email} />
-            </div>
-            <div>
-              <label for="company">Company *</label>
-              <input id="company" name="company" autocomplete="organization" required maxlength={LIMITS.company} />
-            </div>
-            <div>
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength={LIMITS.phone} />
-            </div>
-            <div>
-              <label for="product">Product family</label>
-              <select id="product" name="product">
-                <option value="">Not sure yet</option>
-                {Object.entries(PRODUCTS).map(([value, text]) => <option value={value}>{text}</option>)}
-              </select>
-            </div>
-            <div>
-              <label for="wavelength">Wavelength</label>
-              <select id="wavelength" name="wavelength">
-                <option value="">Select a wavelength</option>
-                {WAVELENGTHS.map((value) => <option value={value}>{value}</option>)}
-              </select>
-            </div>
-            <div class="full">
-              <label for="quantity">Quantity</label>
-              <input id="quantity" name="quantity" maxlength={LIMITS.quantity} />
-            </div>
-            <div class="full">
-              <label for="message">Message *</label>
-              <textarea id="message" name="message" rows="6" required maxlength={LIMITS.message}></textarea>
-            </div>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for={HONEYPOT}>Leave this field empty</label>
-            <input id={HONEYPOT} name={HONEYPOT} tabindex="-1" autocomplete="off" />
-          </div>
-          <div id="failed" class="status" role="alert" tabindex="-1" hidden>
-            <p><strong>Not sent.</strong> <span id="failed-text"></span></p>
-            <p>Your text is still in the form, so you can try again. Direct email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
-          </div>
-          <p class="note">See how we use this information on the <a href="/privacy">privacy page</a>.</p>
-          <button class="button" type="submit">Send request</button>
-          <p id="sending" role="status"></p>
-        </form>
-      </div>
+  <aside class="side">
+    <div class="card">
+      <h3>Talk to an engineer</h3>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:contact@levancorp.com">contact@levancorp.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+19514155582">+1 (951) 415-5582</a></dd></div>
+        <div><dt>Location</dt><dd>The Woodlands, Texas</dd></div>
+        <div><dt>Mailing address</dt><dd>9450 Pinecroft Drive #8124<br>Spring, TX 77387</dd></div>
+      </dl>
     </div>
-  </section>
-</Base>
-
-<script>
-  import "../scripts/quote-form";
-
-  const product = document.querySelector<HTMLSelectElement>("#product")!;
-  const wanted = new URLSearchParams(location.search).get("product");
-  if (wanted && [...product.options].some((option) => option.value === wanted)) product.value = wanted;
-</script>
+    <ol class="steps2">
+      <li><b>1</b><span>You describe the part and what must be visible.</span></li>
+      <li><b>2</b><span>We recommend the geometry, wavelength and size.</span></li>
+      <li><b>3</b><span>The choice is confirmed on your real parts, then quoted.</span></li>
+    </ol>
+  </aside>
+</div></section>
+</main>
+</Site>
