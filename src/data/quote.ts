@@ -22,7 +22,7 @@ export const PRODUCTS: Record<string, string> = {
   dome: "Dome",
   spot: "Spot",
   // akena: "AKENA surgical headlight",
-  custom: "Custom lighting or hardware",
+  custom: "Custom lighting",
 };
 
 export const WAVELENGTHS = ["White", "UV", "Blue", "Green", "Red", "NIR", "SWIR", "Other / not sure"];

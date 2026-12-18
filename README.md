@@ -3,6 +3,12 @@
 Static [Astro](https://astro.build) site with one Cloudflare Pages Function for quote requests.
 Design spec: `docs/spec.md`.
 
+## Making changes
+
+Push changes straight to `main` as soon as they are made; no review branch is needed.
+Cloudflare rebuilds and deploys the site automatically on every push to `main`, so a pushed change
+goes live within a few minutes.
+
 ## Run locally
 
 Needs Node 22.23.4 or later (Astro 7 refuses to start on older versions).
