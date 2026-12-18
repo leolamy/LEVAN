@@ -1,47 +1,67 @@
 ---
-import Base from "../layouts/Base.astro";
-import QuoteBand from "../components/QuoteBand.astro";
+import Site from "../layouts/Site.astro";
 ---
-<Base title="About" description="LEVAN is a Texas engineering company in vision and machine lighting, with products designed in the USA and backed by French manufacturing know-how since 2005.">
-  <div class="page-head">
-    <div class="wrap">
-      <h1>Who we are</h1>
-      <p class="lead">LEVANCORP is an American company with extensive expertise in vision &amp; machine lighting.</p>
+<Site title="About" description="LEVAN designs LED lighting for machine vision in Texas, backed by French manufacturing know-how since 2005." page="about">
+<main class="view" data-view="about" id="main" tabindex="-1">
+<div class="dark about-hero">
+  <div class="wrap">
+    <div style="padding-bottom:4.5rem">
+      <h1 style="max-width:14ch">Designed in Texas. Backed by French know-how since 2005.</h1>
+      <p class="lead2 muted" style="margin-top:1.6rem;font-size:1.15rem;max-width:36rem">LEVAN is an American company with extensive expertise in vision and machine lighting. We pair the latest LED technology with high-quality aluminum enclosures to make advanced, compact lights.</p>
+      <div class="actions"><a class="btn solid" href="/contact">Talk to an engineer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="/products/builder">See the C-Bar</a></div>
     </div>
+    <div class="ringimg"><img src="/img/logo-ring.webp" alt="The LEVAN light ring logo"></div>
   </div>
+  <div class="spectrum" style="margin-top:0">
+    <div style="--c:var(--uv)"><b>51+</b><span class="nm">countries</span></div>
+    <div style="--c:var(--blue)"><b>1,200+</b><span class="nm">clients</span></div>
+    <div style="--c:var(--green)"><b>2005</b><span class="nm">French know-how since</span></div>
+    <div style="--c:var(--red)"><b>25+ years</b><span class="nm">combined R&amp;D experience</span></div>
+    <div style="--c:var(--ir)"><b>Texas</b><span class="nm">The Woodlands</span></div>
+    <div style="--c:var(--wht)"><b>50,000 h</b><span class="nm">LED lifetime</span></div>
+  </div>
+</div>
 
-  <section aria-labelledby="team">
-    <div class="wrap duo">
-      <div>
-        <h2 id="team">Our team</h2>
-        <p>Based in Texas, we offer the latest LED technology coupled with high-quality aluminum enclosures to make the most advanced and compact lighting products. Our lighting products are designed in the USA and backed by French manufacturing know-how since 2005.</p>
-        <p>Our firm consists of motivated and determined engineers with more than 25 years of combined R&amp;D engineering experience at leading companies such as Baker Hughes and Weatherford.</p>
-        <p>Educated at The University of Texas and Illinois Institute of Technology, Chicago, each member holds a Master's in Electronics or Electronics for Biomedical Devices, ensuring a strong foundation in advanced technology and applied science.</p>
-        <p>Our team demonstrates a culture of continuous learning and innovative problem-solving, bringing fresh perspectives to every challenge. Clients are considered partners, and every project is approached as an opportunity to create a single team with the client, fostering trust and seamless collaboration.</p>
-        <p>A commitment to safety, rigorous assessment, thorough validation, and lasting success defines every stage of work from initial concept to final implementation.</p>
-      </div>
-      <img class="brand-logo" src="/images/levan-large.png" alt="LEVAN" width="889" height="127" />
-    </div>
-  </section>
+<section><div class="wrap split2">
+  <h2>Our team</h2>
+  <div class="prose">
+    <p>Our firm consists of motivated and determined engineers with more than 25 years of combined R&amp;D engineering experience at leading companies such as Baker Hughes and Weatherford.</p>
+    <p>Educated at The University of Texas and Illinois Institute of Technology, Chicago, each member holds a Master's in Electronics or Electronics for Biomedical Devices, a strong foundation in advanced technology and applied science.</p>
+    <p>Clients are considered partners: every project is approached as an opportunity to form a single team with the client, built on trust and seamless collaboration.</p>
+  </div>
+</div>
+<div class="wrap"><div class="slots">
+  <div class="slot"><span><b>Engineer portrait</b>Name, role and LinkedIn to come</span></div>
+  <div class="slot"><span><b>Engineer portrait</b>Name, role and LinkedIn to come</span></div>
+  <div class="slot"><span><b>Test bench, Texas</b>Workshop photo to come</span></div>
+</div></div></section>
 
-  <section aria-labelledby="review">
-    <div class="wrap split">
-      <h2 id="review">Client review</h2>
-      <figure>
-        <blockquote class="lead">
-          <p>"I finally found the partner I've been looking for, for many years. Levan helps me a lot in developing my products. They have lots of ideas and deliver projects very quickly. Levan has become an essential partner for me, in just a short time. And what's more, it's all done with a smile and good humor: a joy. I highly recommend them and wish them a great future."</p>
-        </blockquote>
-        <figcaption>S. Todesco, CEO, JRLEDS SAS</figcaption>
-      </figure>
-    </div>
-  </section>
+<section class="alu"><div class="wrap">
+  <div class="head"><h2>How we work</h2><p class="muted">A commitment to safety, rigorous assessment, thorough validation and lasting success defines every stage, from initial concept to final implementation.</p></div>
+  <div class="principles">
+    <div><h3>Safety</h3><p>Lights calibrated and thermally protected at the factory: limits stay active whatever the settings.</p></div>
+    <div><h3>Assessment</h3><p>The right geometry and wavelength are chosen with the camera, before anything is built.</p></div>
+    <div><h3>Validation</h3><p>The final choice is confirmed by testing on real parts.</p></div>
+    <div><h3>One team</h3><p>Continuous learning and problem-solving, side by side with the client's engineers.</p></div>
+  </div>
+</div></section>
 
-  <section aria-labelledby="partner">
-    <div class="wrap split">
-      <h2 id="partner">Trusted partner</h2>
-      <img class="partner-logo" src="/images/jrleds.png" alt="JRLEDS" width="1000" height="195" loading="lazy" />
-    </div>
-  </section>
+<section class="dark"><div class="wrap">
+  <h2 style="max-width:22ch">Two cultures, one light.</h2>
+  <div class="bridge">
+    <div><h3>Texas</h3><p class="muted">Design, engineering, support and quotes for North America. Custom hardware, PCB and system integration.</p></div>
+    <div class="mid label">Engineered<div class="hairline"></div>to enlighten</div>
+    <div><h3>France</h3><p class="muted">Manufacturing know-how in vision lighting since 2005, with our trusted partner JRLEDS.</p></div>
+  </div>
+</div></section>
 
-  <QuoteBand />
-</Base>
+<section class="origin"><div class="wrap">
+  <div>
+    <h2>Trusted partner</h2>
+    <p class="muted" style="margin-top:1.25rem;font-size:1.1rem">JRLEDS SAS is LEVAN's trusted partner. Customer case studies from US integrators will sit beside this review.</p>
+    <img src="/img/jrleds.png" alt="JRLEDS" style="width:220px;margin-top:2rem">
+  </div>
+  <blockquote><p>“I finally found the partner I've been looking for, for many years. Levan helps me a lot in developing my products. They have lots of ideas and deliver projects very quickly. Levan has become an essential partner for me, in just a short time.”</p><footer><span>S. Todesco, CEO, JRLEDS SAS</span></footer></blockquote>
+</div></section>
+</main>
+</Site>

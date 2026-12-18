@@ -1,0 +1,49 @@
+---
+import Site from "../../layouts/Site.astro";
+---
+<Site title="Reference builder" description="Build the exact LEVAN part number for 31 machine vision lights: size, colour, wavelength, optic, diffuser, filter and connector, then request a quote." page="builder" scripts={["/js/ref-data.js"]}>
+<main class="view" data-view="configure" id="main" tabindex="-1">
+<div class="dark">
+  <div class="wrap crumbs"><a href="/#products">Products</a> / Reference builder</div>
+  <div class="cfg rb"><div class="wrap">
+    <div>
+      <div class="stage rb-stage" id="rbStage"><span class="glow"></span><img id="rbImg" src="/img/cut-c-bar-e.webp" alt=""><span class="badge label"><i></i><span id="rbLight">White 4000 K</span></span><span class="rb-note">Family view</span></div>
+    </div>
+    <div>
+      <p class="label" style="color:var(--mist)">Reference builder</p>
+      <h1 id="rbName">CBAR-E</h1>
+      <p class="sub" style="margin-top:.6rem;font-size:1.15rem" id="rbType">LED Bar · Direct</p>
+      <div class="rb-pick">
+        <span class="label" id="lg-fam">Family</span>
+        <div class="models rb-fams" role="group" aria-labelledby="lg-fam" id="rbFams"></div>
+        <span class="label" id="lg-mod">Model</span>
+        <div class="models rb-models" role="group" aria-labelledby="lg-mod" id="rbModels"></div>
+      </div>
+      <div class="rb-code">
+        <span class="label">Part number</span>
+        <p class="code" id="rbCode" aria-live="polite">Loading…</p>
+        <span class="rb-badge" id="rbBadge">Standard</span>
+      </div>
+      <p class="rb-desig" id="rbDesig"></p>
+    </div>
+  </div></div>
+</div>
+
+<section class="config alu" style="padding-block:4.5rem"><div class="wrap">
+  <div class="opts">
+    <h2 style="margin-bottom:.75rem">Build the reference</h2>
+    <p class="muted" style="margin-bottom:1.75rem">Each choice writes one segment of the part number. Options marked <b class="rb-n">N</b> are built to order and add “-N”. Greyed rows have a single option for this model.</p>
+    <div id="rbRows"></div>
+  </div>
+  <aside class="summary" aria-live="polite">
+    <h3>Your reference</h3>
+    <p class="ref" id="rbRef"></p>
+    <dl id="rbSum"></dl>
+    <div class="qty"><button type="button" id="rbMinus" aria-label="Fewer">−</button><output id="rbQty">1</output><button type="button" id="rbPlus" aria-label="More">+</button><span>units</span></div>
+    <a class="btn solid" href="/contact" id="rbQuote">Request a quote for this reference</a>
+    <div class="copy-row"><button type="button" class="btn ghost" id="rbCopy">Copy reference</button><button type="button" class="btn ghost" id="rbStd">Reset to standard</button></div>
+    <small>The reference is checked by our engineers before we quote. Datasheets and STEP files are sent with the quote.</small>
+  </aside>
+</div></section>
+</main>
+</Site>

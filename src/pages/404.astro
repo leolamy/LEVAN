@@ -1,15 +1,12 @@
 ---
-import Base from "../layouts/Base.astro";
+import Site from "../layouts/Site.astro";
 ---
-<Base title="Page not found" description="The page you asked for does not exist." noindex>
-  <section>
-    <div class="wrap">
+<Site title="Page not found" description="The page you asked for does not exist." page="404" noindex>
+  <main class="view" id="main" tabindex="-1">
+    <div class="dark phead"><div class="wrap">
       <h1>Page not found</h1>
-      <p>This page does not exist or has moved.</p>
-      <p class="actions">
-        <a class="button" href="/products">View products</a>
-        <a class="button secondary" href="/">Home</a>
-      </p>
-    </div>
-  </section>
-</Base>
+      <p class="lead2">This page does not exist or has moved.</p>
+      <div class="actions" style="margin-top:2rem"><a class="btn solid" href="/products/builder">Reference builder</a><a class="btn ghost" href="/">Home</a></div>
+    </div></div>
+  </main>
+</Site>
