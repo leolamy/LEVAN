@@ -159,7 +159,8 @@
     if (N) p.push(["N", "n"]);
     return { p, N };
   }
-  const rbCodeText = () => $("#rbCode").textContent;
+  let rbCodeStr = "";
+  const rbCodeText = () => rbCodeStr;
   function rbDims(L) { return M.ndim == 2 ? `${rbLab(L, "d1").replace(" mm", "")} × ${rbLab(L, "d2")}` : rbLab(L, "d1"); }
   function rbDesig(L) {
     return `${M.fam} ${M.name}, ${rbDims(L)}, ${rbLab(L, "col")} ${rbLab(L, "wl")}, ${rbLab(L, "el")}, optic ${rbLab(L, "op")}, ${rbLab(L, "df")} diffuser (${rbLab(L, "dt")}), filter ${rbLab(L, "ft")}, ${rbLab(L, "cn")} ${S.ct === "P" ? "power" : "standard"}, ${rbLab(L, "ps")}${S.ip ? ", " + rbLab(L, "ip") : ""}`;
@@ -168,10 +169,8 @@
     if (!M) return;
     const L = rbSettle(), R = rbParts(L);
     const fixed = new Set(SEG.map(([k]) => k).filter((k) => L[k] && L[k].length === 1));
-    $("#rbCode").innerHTML = R.p.map(([t, k]) => `<span data-k="${k}" class="${fixed.has(k) ? "fx" : ""}${k === lastSeg ? " hl" : ""}">${esc(t ?? "")}</span>`).join("");
-    $("#rbBadge").textContent = R.N ? "Built to order (-N)" : "Standard"; $("#rbBadge").classList.toggle("n", R.N);
+    rbCodeStr = R.p.map(([t]) => t ?? "").join("");
     $("#rbName").textContent = M.name; $("#rbType").textContent = `${M.fam} · ${M.type}`;
-    $("#rbDesig").textContent = rbDesig(L);
     $("#rbRef").textContent = rbCodeText();
     // stage: family picture, light colour
     const glow = S.col === "W" ? (WHITE_GLOW[rbLab(L, "wl")] || "#fff6e8") : (COL_GLOW[S.col] || "#fff");
@@ -179,7 +178,6 @@
     const img = "/img/" + (FAM_IMG[M.fam] || "cut-c-bar-e") + ".webp";
     if (!$("#rbImg").src.endsWith(img)) $("#rbImg").src = img;
     $("#rbImg").alt = `${M.fam} light, family view`;
-    $("#rbLight").textContent = `${rbLab(L, "col")} ${rbLab(L, "wl")}`;
     // family and model pills
     const fams = [...new Set(REFS.map((m) => m.fam))];
     $("#rbFams").innerHTML = fams.map((f) => `<button type="button" data-fam="${esc(f)}" aria-pressed="${f === M.fam}">${esc(f)}</button>`).join("");
@@ -196,12 +194,12 @@
       else body = `<div class="chips" role="radiogroup" aria-labelledby="rb-${k}">${items.map((o) => `<label><input type="radio" name="rb-${k}" value="${esc(o.v)}"${o.v === S[k] ? " checked" : ""}${one ? " disabled" : ""}><span class="chip">${k === "col" ? `<i style="background:${o.v === "W" ? "#fff6e8" : COL_GLOW[o.v] || "#fff"}"></i>` : ""}<b>${esc(o.v || "–")}</b>${esc(o.t)}${o.s ? "" : '<em class="rb-n">N</em>'}</span></label>`).join("")}</div>`;
       return `<div class="opt${one ? " fixed" : ""}"><span class="label" id="rb-${k}">${esc(head)}${one ? "<small>fixed</small>" : ""}</span>${body}</div>`;
     }).join("");
-    $("#rbSum").innerHTML = [["Model", M.name], [labs.join(" × ") || "Size", rbDims(L)], ["Light", `${rbLab(L, "col")} ${rbLab(L, "wl")}`], ["Optic", rbLab(L, "op")], ["Build", R.N ? "To order (-N)" : "Standard"], ["Quantity", rbQty]].map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+    $("#rbSum").innerHTML = [["Model", M.name], [labs.join(" × ") || "Size", rbDims(L)], ["Light", `${rbLab(L, "col")} ${rbLab(L, "wl")}`], ["Optic", rbLab(L, "op")], ["Build", R.N ? "To order (-N)" : "Standard"], ["Quantity", rbQty]].map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${a === "Light" ? `<i class="rb-dot" style="--g:${glow}"></i>` : ""}${esc(b)}</dd></div>`).join("");
     $("#rbQty").textContent = rbQty;
   }
   function rbSet(ref, std = true) { M = REFS.find((m) => m.ref === ref) || REFS[0]; if (std) S = {}; lastSeg = null; try { localStorage.setItem("lv-model", M.ref); history.replaceState(null, "", "?model=" + encodeURIComponent(M.ref)); } catch (e) {} rbRender(); }
   if (REFS.length) { let start = new URLSearchParams(location.search).get("model"); if (!start) { start = "CBE"; try { start = localStorage.getItem("lv-model") || start; } catch (e) {} } rbSet(REFS.some((m) => m.ref === start) ? start : REFS[0].ref); }
-  else $("#rbCode").textContent = "Product data could not be loaded.";
+  else $("#rbRef").textContent = "Product data could not be loaded.";
   $("#rbRows").addEventListener("change", (e) => {
     const t = e.target; const k = t.dataset.k || (t.name || "").replace("rb-", "");
     if (!k) return; S[k] = t.value; lastSeg = k; rbRender();
