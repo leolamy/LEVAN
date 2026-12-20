@@ -121,6 +121,10 @@
   const REFS = window.LEVAN_REFS || [];
   const SEG = [["d1", "Dimension 1"], ["d2", "Dimension 2"], ["col", "Colour"], ["wl", "Wavelength / CCT"], ["el", "Electronics"], ["op", "Optic"], ["df", "Diffuser"], ["dt", "Diffuser type"], ["ft", "Filter"], ["cn", "Connector"], ["ct", "Connector type"], ["ps", "Position"], ["ip", "IP option"]];
   const FAM_IMG = { "LED Bar": "cut-c-bar-e", "Machine Barlight": "cut-c-bar-e", "Backlight": "cut-backlight", "Skylight": "cut-backlight", "Dome": "cut-dome", "Coaxial": "cut-coaxial", "Ring light": "cut-ring" };
+  // Model photos (cut-outs in /img/models/). Models not listed show the family picture.
+  const NBAR = ["models/nbar-1", "models/nbar-2"];
+  const MODEL_IMG = { NBE: NBAR, NBI: NBAR, NBEW: NBAR, NBIW: NBAR };
+  let rbView = 0;
   const FAM_FORM = { "LED Bar": "Bar lights", "Machine Barlight": "Bar lights", "Backlight": "Backlights & light panels", "Skylight": "Backlights & light panels", "Dome": "Dome", "Coaxial": "Coaxial", "Ring light": "Ring lights" };
   const COL_GLOW = { B: "#3a7bff", G: "#2bff7a", I: "#9b2236", R: "#ff3b3b", U: "#8a5cff", M: "#ff9dd6" };
   const WHITE_GLOW = { "2700 K": "#ffd9a0", "4000 K": "#fff6e8", "5000 K": "#f1f4ff", "6500 K": "#e6f0ff" };
@@ -175,9 +179,13 @@
     // stage: family picture, light colour
     const glow = S.col === "W" ? (WHITE_GLOW[rbLab(L, "wl")] || "#fff6e8") : (COL_GLOW[S.col] || "#fff");
     $("#rbStage").style.setProperty("--g", glow);
-    const img = "/img/" + (FAM_IMG[M.fam] || "cut-c-bar-e") + ".webp";
+    const pics = MODEL_IMG[M.ref] || [FAM_IMG[M.fam] || "cut-c-bar-e"];
+    if (rbView >= pics.length) rbView = 0;
+    const img = "/img/" + pics[rbView] + ".webp";
     if (!$("#rbImg").src.endsWith(img)) $("#rbImg").src = img;
-    $("#rbImg").alt = `${M.fam} light, family view`;
+    $("#rbImg").alt = MODEL_IMG[M.ref] ? `${M.name} light, view ${rbView + 1}` : `${M.fam} light, family view`;
+    $("#rbNote").textContent = MODEL_IMG[M.ref] ? M.name : "Family view";
+    $("#rbViews").innerHTML = pics.length > 1 ? pics.map((p, i) => `<button type="button" data-view="${i}" aria-pressed="${i === rbView}" aria-label="View ${i + 1}"><img src="/img/${p}.webp" alt=""></button>`).join("") : "";
     // family and model pills
     const fams = [...new Set(REFS.map((m) => m.fam))];
     $("#rbFams").innerHTML = fams.map((f) => `<button type="button" data-fam="${esc(f)}" aria-pressed="${f === M.fam}">${esc(f)}</button>`).join("");
@@ -197,7 +205,7 @@
     $("#rbSum").innerHTML = [["Model", M.name], [labs.join(" × ") || "Size", rbDims(L)], ["Light", `${rbLab(L, "col")} ${rbLab(L, "wl")}`], ["Optic", rbLab(L, "op")], ["Build", R.N ? "To order (-N)" : "Standard"], ["Quantity", rbQty]].map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${a === "Light" ? `<i class="rb-dot" style="--g:${glow}"></i>` : ""}${esc(b)}</dd></div>`).join("");
     $("#rbQty").textContent = rbQty;
   }
-  function rbSet(ref, std = true) { M = REFS.find((m) => m.ref === ref) || REFS[0]; if (std) S = {}; lastSeg = null; try { localStorage.setItem("lv-model", M.ref); history.replaceState(null, "", "?model=" + encodeURIComponent(M.ref)); } catch (e) {} rbRender(); }
+  function rbSet(ref, std = true) { rbView = 0; M = REFS.find((m) => m.ref === ref) || REFS[0]; if (std) S = {}; lastSeg = null; try { localStorage.setItem("lv-model", M.ref); history.replaceState(null, "", "?model=" + encodeURIComponent(M.ref)); } catch (e) {} rbRender(); }
   if (REFS.length) { let start = new URLSearchParams(location.search).get("model"); if (!start) { start = "CBE"; try { start = localStorage.getItem("lv-model") || start; } catch (e) {} } rbSet(REFS.some((m) => m.ref === start) ? start : REFS[0].ref); }
   else $("#rbRef").textContent = "Product data could not be loaded.";
   $("#rbRows").addEventListener("change", (e) => {
@@ -205,6 +213,7 @@
     if (!k) return; S[k] = t.value; lastSeg = k; rbRender();
   });
   $("#rbFams").addEventListener("click", (e) => { const b = e.target.closest("[data-fam]"); if (!b) return; const first = REFS.find((m) => m.fam === b.dataset.fam); if (first) rbSet(first.ref); });
+  $("#rbViews").addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) { rbView = +b.dataset.view; rbRender(); } });
   $("#rbModels").addEventListener("click", (e) => { const b = e.target.closest("[data-ref]"); if (b) rbSet(b.dataset.ref); });
   $("#rbMinus").addEventListener("click", () => { rbQty = Math.max(1, rbQty - 1); rbRender(); });
   $("#rbPlus").addEventListener("click", () => { rbQty = Math.min(9999, rbQty + 1); rbRender(); });

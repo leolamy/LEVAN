@@ -9,6 +9,9 @@ Push changes straight to `main` as soon as they are made; no review branch is ne
 Cloudflare rebuilds and deploys the site automatically on every push to `main`, so a pushed change
 goes live within a few minutes.
 
+Model photos for the reference builder are background-removed cut-outs in `public/img/models/`,
+listed per model in `MODEL_IMG` in `public/js/app.js`. Models without photos show their family picture.
+
 ## Run locally
 
 Needs Node 22.23.4 or later (Astro 7 refuses to start on older versions).

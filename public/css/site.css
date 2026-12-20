@@ -904,3 +904,8 @@ blockquote { border-radius: var(--r-xl); box-shadow: var(--sh-light); padding: 2
 .prose a { color: var(--navy); }
 
 .rb-dot { display: inline-block; width: 10px; height: 10px; margin-right: .5rem; border-radius: 50%; vertical-align: middle; background: var(--g, #fff); box-shadow: 0 0 0 1px rgb(255 255 255 / .25), 0 0 8px 1px var(--g, #fff); }
+.rb-views { display: flex; gap: .6rem; margin-top: .8rem; }
+.rb-views:empty { display: none; }
+.rb-views button { width: 76px; height: 60px; padding: 6px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .14); background: rgb(255 255 255 / .04); cursor: pointer; transition: border-color .2s, background .2s; }
+.rb-views button img { width: 100%; height: 100%; object-fit: contain; }
+.rb-views button[aria-pressed="true"] { border-color: #8fb4ff; background: rgb(143 180 255 / .12); }
