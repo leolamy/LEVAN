@@ -70,6 +70,7 @@
   burger.addEventListener("click", () => {
     const open = !drawer.classList.contains("open");
     drawer.classList.toggle("open", open);
+    if (open) drawer.querySelectorAll("details").forEach((d) => { d.open = false; });
     burger.setAttribute("aria-expanded", String(open));
   });
 
@@ -123,7 +124,8 @@
   const FAM_IMG = { "LED Bar": "cut-c-bar-e", "Machine Barlight": "cut-c-bar-e", "Backlight": "cut-backlight", "Skylight": "cut-backlight", "Dome": "cut-dome", "Coaxial": "cut-coaxial", "Ring light": "cut-ring" };
   // Model photos (cut-outs in /img/models/). Models not listed show the family picture.
   const NBAR = ["models/nbar-1", "models/nbar-2"];
-  const MODEL_IMG = { NBE: NBAR, NBI: NBAR, NBEW: NBAR, NBIW: NBAR };
+  const BL20 = ["models/bl20"], BL40 = ["models/bl40"];
+  const MODEL_IMG = { NBE: NBAR, NBI: NBAR, NBEW: NBAR, NBIW: NBAR, BL20A: ["cut-backlight", "models/bl20a"], BL20: BL20, BL20W: BL20, BL40AE: BL40, BL40AI: BL40 };
   let rbView = 0;
   const FAM_FORM = { "LED Bar": "Bar lights", "Machine Barlight": "Bar lights", "Backlight": "Backlights & light panels", "Skylight": "Backlights & light panels", "Dome": "Dome", "Coaxial": "Coaxial", "Ring light": "Ring lights" };
   const COL_GLOW = { B: "#3a7bff", G: "#2bff7a", I: "#9b2236", R: "#ff3b3b", U: "#8a5cff", M: "#ff9dd6" };
@@ -183,8 +185,8 @@
     if (rbView >= pics.length) rbView = 0;
     const img = "/img/" + pics[rbView] + ".webp";
     if (!$("#rbImg").src.endsWith(img)) $("#rbImg").src = img;
-    $("#rbImg").alt = MODEL_IMG[M.ref] ? `${M.name} light, view ${rbView + 1}` : `${M.fam} light, family view`;
-    $("#rbNote").textContent = MODEL_IMG[M.ref] ? M.name : "Family view";
+    $("#rbImg").alt = MODEL_IMG[M.ref] ? `${M.name} light, view ${rbView + 1}` : `${M.fam} light`;
+    $("#rbNote").textContent = MODEL_IMG[M.ref] ? M.name : "";
     $("#rbViews").innerHTML = pics.length > 1 ? pics.map((p, i) => `<button type="button" data-view="${i}" aria-pressed="${i === rbView}" aria-label="View ${i + 1}"><img src="/img/${p}.webp" alt=""></button>`).join("") : "";
     // family and model pills
     const fams = [...new Set(REFS.map((m) => m.fam))];

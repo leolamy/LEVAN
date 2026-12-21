@@ -47,7 +47,7 @@ const fullTitle = page === "home" ? title : `${title} | LEVAN`;
   <a class="btn solid" href="/contact" aria-current={page === "contact" ? "page" : undefined}>Request a quote</a>
   <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
-<div class="drawer" id="drawer"><span class="dr-h">Products</span><a href="/products/builder" class="sub" data-model="CBE">Reference builder</a><a href="/#products" class="sub">Bar, ring, dome, coaxial, spot, backlights</a><a href="/#guide">Lighting guide</a><a href="/#custom">Custom engineering</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+<div class="drawer" id="drawer"><details class="dr-group"><summary class="dr-h">Products</summary><a href="/products/builder" class="sub" data-model="CBE">Configure</a><a href="/#products" class="sub">Bar, ring, dome, coaxial, spot, backlights</a></details><a href="/#guide">Lighting guide</a><a href="/#custom">Custom engineering</a><a href="/about">About</a><a href="/contact">Contact</a></div>
     <slot />
 <footer class="site"><div class="hairline"></div><div class="wrap">
   <div><img src="/img/levan-white.png" alt="LEVAN"><p>Vision and machine lighting, designed in Texas.<br>Backed by French manufacturing know-how since 2005.</p></div>

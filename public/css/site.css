@@ -488,6 +488,11 @@ html { scroll-padding-top: 90px; }
 .dd-feature b { font-stretch: var(--wide); font-weight: 650; font-size: 1.02rem; }
 .dd-feature small { color: var(--mist); font-size: .82rem; line-height: 1.4; }
 .drawer .dr-h { display: block; padding: 1rem var(--pad) .3rem; color: var(--mist); font-size: .85rem; border-top: 1px solid var(--rule-dark); }
+.drawer summary.dr-h { display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--pad); color: #fff; font-size: 1.05rem; cursor: pointer; list-style: none; }
+.drawer summary.dr-h::-webkit-details-marker { display: none; }
+.drawer summary.dr-h::after { content: ""; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; margin-right: .2rem; }
+.drawer details[open] > summary.dr-h::after { transform: rotate(-135deg); }
+.drawer details[open] > summary.dr-h { padding-bottom: .4rem; }
 .drawer a.sub { padding-left: calc(var(--pad) + .9rem); border-top: 0; padding-block: .6rem; }
 @media (hover: hover) { .dd.nohover:hover .dd-panel { opacity: 0; visibility: hidden; } }
 
