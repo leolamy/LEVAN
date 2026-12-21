@@ -1,7 +1,32 @@
 ---
 import Site from "../layouts/Site.astro";
+import { faqs } from "../data/faq";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a.join("\n\n") },
+  })),
+};
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "LEVAN",
+  legalName: "LEVAN Corp.",
+  url: "https://www.levancorp.com",
+  logo: "https://www.levancorp.com/img/levan-white.png",
+  email: "contact@levancorp.com",
+  telephone: "+1-951-415-5582",
+  description: "Machine vision and industrial LED lighting designed in Texas: bar, ring, dome, coaxial, spot and backlights from UV to IR, plus custom lighting.",
+  address: { "@type": "PostalAddress", addressLocality: "The Woodlands", addressRegion: "TX", addressCountry: "US" },
+  areaServed: "North America",
+  knowsAbout: ["Machine vision lighting", "Industrial LED lighting", "Vision lighting", "Bar lights", "Ring lights", "Dome lights", "Coaxial lights", "Backlights", "Strobe and overdrive lighting"],
+};
 ---
-<Site title="LEVAN | Machine vision lighting" description="LED lighting for machine vision: bar, ring, dome, coaxial and backlights in UV, visible and IR, built to your size and wavelength. Designed in Texas." page="home" scripts={["/js/hero-anim.js"]}>
+<Site title="LEVAN | Machine Vision & Industrial LED Lighting, Texas" description="Machine vision and industrial LED lighting designed in Texas: bar, ring, dome, coaxial, spot and backlights in UV, visible and IR, built to your size and wavelength." page="home" scripts={["/js/hero-anim.js"]}>
 <main class="view" data-view="home" id="main" tabindex="-1">
 <div class="hero dark"><div class="wrap">
   <div>
@@ -134,6 +159,20 @@ import Site from "../layouts/Site.astro";
     <div><h3>Function</h3><p>Control built in.</p><ul><li>Strobe and overdrive</li><li>Independent zones</li><li>Dimming</li></ul></div>
   </div>
   <div class="actions" style="margin-top:3rem"><a class="btn solid" href="/contact" data-family="Custom lighting">Start a custom project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<section class="faq" id="s-faq" aria-labelledby="faq-title"><div class="wrap">
+  <div class="head"><h2 id="faq-title">Machine vision lighting, answered.</h2><p class="muted">Common questions from engineers and buyers about industrial vision lighting: choosing a geometry and wavelength, removing glare, strobe and overdrive, custom lights and quotes.</p></div>
+  <div class="faq-list">
+    {faqs.map((f) => (
+      <details>
+        <summary><h3>{f.q}</h3><i aria-hidden="true"></i></summary>
+        <div class="faq-a">{f.a.map((p) => <p>{p}</p>)}</div>
+      </details>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 </div></section>
 
 <section class="band"><div class="wrap quick">
