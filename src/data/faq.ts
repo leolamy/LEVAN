@@ -65,14 +65,14 @@ export const faqs: Faq[] = [
     a: [
       "Many inspections run on fast production lines where parts move past the camera. To freeze motion without blur, the camera uses a very short exposure, and the light must be much brighter for that short moment. In strobe mode, the light flashes in sync with the camera trigger instead of staying on continuously.",
       "Overdrive (also called boost or super boost) pushes more current through the LEDs during each short pulse, so the light delivers far more intensity than in continuous mode. LEVAN C-Bar S models offer Super Boost strobe, and C-Bar I models deliver up to 350% strobe boost, adjustable in software.",
-      "The risk of overdrive is heat: pushing LEDs too hard, too long or too often shortens their life and makes the light output drift. Every LEVAN light is calibrated and thermally protected at the factory, and its limits stay active whatever the settings. The Light Programmer app shows live how far you can push intensity and stay regulated, so you get maximum brightness for high speed inspection without damaging the light.",
+      "The risk of overdrive is heat: pushing LEDs too hard, too long or too often shortens their life and makes the light output drift. LEVAN I products (I stands for intelligent, such as the C-Bar I) keep thermal regulation active even in overdrive: the light watches its own temperature and stays within safe limits whatever the settings. The Light Programmer app shows live how far you can push intensity and stay regulated, so you get maximum brightness for high speed inspection without damaging the light.",
     ],
   },
   {
     q: "Can I adjust and program the light intensity myself?",
     a: [
-      "Yes. LEVAN Light Programmer is the configuration app that talks to programmable LEVAN lights, such as the C-Bar I, over USB-C from your laptop. Plug the light in and the app finds it and reads its parameters.",
-      "You can then set power, overdrive and trigger: continuous or strobe operation, NPN or PNP trigger input, and closed loop control. The app shows the safe limits live, and on segmented lights you can tune each segment independently to compensate edge effects and get a perfectly uniform field of view.",
+      "Yes. LEVAN Light Programmer is the configuration app for the whole LEVAN catalog. It works with every LEVAN light through the external extension programming cable, and connects from your laptop over USB-C. Plug the light in and the app finds it and reads its parameters.",
+      "You can then set power, overdrive and trigger: continuous or strobe operation, NPN or PNP trigger input, and closed loop control. On I products, the app shows the thermally regulated limits live, and on segmented lights you can tune each segment independently to compensate edge effects and get a perfectly uniform field of view.",
       "LEVAN also offers models for continuous control (C-Bar E), Super Boost strobe (C-Bar S) and dimming, independent zones and built-in control on custom lights.",
     ],
   },
@@ -92,10 +92,26 @@ export const faqs: Faq[] = [
     ],
   },
   {
+    q: "What is the lead time, is there a minimum order, and can I test a light before buying?",
+    a: [
+      "Standard LEVAN machine vision lights ship in about 2 weeks. Custom lights, built to your shape, wavelength or function, ship in about 3 weeks. Lights ship from Texas, in the Houston region, so US customers avoid long overseas transit times and customs delays.",
+      "There is no minimum order quantity: you can order a single light for a prototype, a test bench or one machine, or larger quantities for a production rollout or an OEM program.",
+      "Samples and demo units are available for testing on your own parts for a limited time. Testing the light in your real setup, with your camera, lens, working distance and line speed, is the surest way to confirm the right geometry and wavelength before you order.",
+    ],
+  },
+  {
+    q: "What warranty comes with LEVAN lights?",
+    a: [
+      "Standard LEVAN LED lights carry a 3-year (36-month) warranty. UV lights (405 nm and below) carry a 1-year warranty. Polarizers are not covered by warranty.",
+      "LEVAN I products (I stands for intelligent, such as the C-Bar I), which have an embedded current control driver and thermal regulation, carry a lifetime warranty within the LED lifespan of 50,000 hours, except UV LEDs.",
+      "For products without an embedded current control driver, the warranty covers manufacturing defects only. It does not cover operation outside the datasheet specifications, or cases excluded by LEVAN's general terms of sale.",
+    ],
+  },
+  {
     q: "How robust are LEVAN lights, and how long do the LEDs last?",
     a: [
       "LEVAN lights are built for industrial environments and production lines. They pair the latest LED technology with high-quality anodized aluminum housings and passive cooling, which keeps them compact with no fan to fail.",
-      "The LEDs are rated for a 50,000 hour lifetime. Protection is IP50 as standard on the C-Bar, with an IP64 option for dusty or splash-exposed environments. The lights run on industry-standard 24 V DC power and connect with an M8 connector, so they integrate easily with PLCs, cameras, vision controllers and existing automation wiring.",
+      "The LEDs are rated for a 50,000 hour lifetime. Protection is IP50 as standard on the C-Bar, with an IP64 option for dusty or splash-exposed environments. The lights run on industry-standard 24 V DC power and connect with an M8 connector, so they integrate easily with PLCs, cameras, vision controllers and existing automation wiring. LEVAN lights are CE marked and RoHS compliant.",
     ],
   },
   {
@@ -108,7 +124,7 @@ export const faqs: Faq[] = [
   {
     q: "Where is LEVAN based, and who does LEVAN serve?",
     a: [
-      "LEVAN is an American machine vision lighting company based in The Woodlands, Texas, in the Greater Houston area. Design, engineering, support and quotes for North America happen in Texas, with engineers who work side by side with your team.",
+      "LEVAN is an American machine vision lighting company based in The Woodlands, Texas, in the Greater Houston area. Design, engineering, support, quotes and shipping for North America happen in Texas, with engineers who work side by side with your team.",
       "LEVAN is backed by French manufacturing know-how in vision lighting since 2005, through its trusted partner JRLEDS SAS. LEVAN counts more than 1,200 clients in more than 51 countries. LEVAN serves engineers, buyers, system integrators and machine builders across the United States and North America who need reliable industrial LED lighting for vision systems.",
     ],
   },
