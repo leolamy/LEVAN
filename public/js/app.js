@@ -125,8 +125,8 @@
   // Model photos (cut-outs in /img/models/). Models not listed show the family picture.
   const NBAR = ["models/nbar-1", "models/nbar-2"];
   const BL20 = ["models/bl20"], BL40 = ["models/bl40"];
-  const NBARW = ["models/nbar-w"];
-  const MODEL_IMG = { NBE: NBAR, NBI: NBAR, NBEW: NBARW, NBIW: NBARW, BL20A: ["cut-backlight", "models/bl20a"], BL20: BL20, BL20W: BL20, BL40AE: BL40, BL40AI: BL40 };
+  const NBARW = ["models/nbar-w"], BLNBAR = ["models/nbar-2"], KL = ["models/kl40"];
+  const MODEL_IMG = { NBE: NBAR, NBI: NBAR, NBEW: NBARW, NBIW: NBARW, BL20A: ["cut-backlight", "models/bl20a"], BL20: BL20, BL20W: BL20, BL40AE: BL40, BL40AI: BL40, BLNBE: BLNBAR, BLNBI: BLNBAR, BLNBEW: BLNBAR, BLNBIW: BLNBAR, KL40AE: KL, KL41AE: KL, KL40AI: KL, KL41AI: KL };
   let rbView = 0;
   const FAM_FORM = { "LED Bar": "Bar lights", "Machine Barlight": "Bar lights", "Backlight": "Backlights & light panels", "Skylight": "Backlights & light panels", "Dome": "Dome", "Coaxial": "Coaxial", "Ring light": "Ring lights" };
   const COL_GLOW = { B: "#3a7bff", G: "#2bff7a", I: "#9b2236", R: "#ff3b3b", U: "#8a5cff", M: "#ff9dd6" };
