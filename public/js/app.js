@@ -7,7 +7,7 @@
 
   /* ---------- Pages, home sections and the quote hand-over ---------- */
   const page = document.body.dataset.page || "home";
-  const SECTIONS = { products: "s-products", guide: "s-guide", custom: "s-custom" };
+  const SECTIONS = { products: "s-products", guide: "s-guide", custom: "s-custom", dome: "p-dome", coaxial: "p-coaxial", spot: "p-spot" };
   function savePending() { try { sessionStorage.setItem("lv-pending", JSON.stringify(pending)); } catch (e) {} }
   function loadPending() {
     try { const p = JSON.parse(sessionStorage.getItem("lv-pending") || "null"); if (p) Object.assign(pending, p); sessionStorage.removeItem("lv-pending"); } catch (e) {}
@@ -31,7 +31,12 @@
     };
     requestAnimationFrame(step);
   }
-  function glide(el) { glideTo(Math.max(0, el.getBoundingClientRect().top + window.scrollY - 84)); }
+  function glide(el) {
+    const r = el.getBoundingClientRect();
+    // product tiles are centred in the window; sections line up under the nav
+    const off = el.id.startsWith("p-") ? Math.max(84, (innerHeight - r.height) / 2) : 84;
+    glideTo(Math.max(0, r.top + window.scrollY - off));
+  }
   // a wheel or touch by the visitor stops the glide
   addEventListener("wheel", () => { glideId++; }, { passive: true });
   addEventListener("touchstart", () => { glideId++; }, { passive: true });
