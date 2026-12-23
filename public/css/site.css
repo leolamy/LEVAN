@@ -965,5 +965,4 @@ blockquote { border-radius: var(--r-xl); box-shadow: var(--sh-light); padding: 2
 .fam-flag .photo img { width: 82%; aspect-ratio: auto; max-height: 30rem; border-radius: 0; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .6)); }
 .fam-flag dt { color: var(--white); font-weight: 600; }
 .fam-flag dd { color: var(--mist); }
-.fam-flag .ruler div { grid-template-columns: 12rem 1fr; }
-@media (max-width: 600px) { .fam-flag .ruler div { grid-template-columns: 1fr; gap: .25rem; } }
+.fam-flag .ruler div { grid-template-columns: 1fr; gap: .3rem; }
