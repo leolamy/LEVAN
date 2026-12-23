@@ -1,0 +1,152 @@
+---
+// One page per product family: /bar-lights, /ring-lights, /backlights, /dome-lights, /coaxial-lights, /spot-lights.
+// Content lives in src/data/families.ts. DRAFT pages stay noindex (and out of the sitemap) until approved.
+import Site from "../layouts/Site.astro";
+import { families, common, type Family } from "../data/families";
+
+const DRAFT = true; // flip to false (and drop the sitemap filter in astro.config.mjs) to publish
+
+export function getStaticPaths() {
+  return families.map((f) => ({ params: { family: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: Family };
+const site = "https://www.levancorp.com";
+const url = `${site}/${f.slug}`;
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+const dl = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`;
+const quoteHref = `/contact`;
+const models = f.groups.flatMap((g) => g.models);
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
+      { "@type": "ListItem", position: 2, name: f.name, item: url },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: f.faqs.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })),
+  },
+  ...(models.length
+    ? [{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: `LEVAN ${f.name.toLowerCase()}`,
+        itemListElement: models.map((m, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Product",
+            name: `LEVAN ${m.name}`,
+            sku: m.name,
+            category: `Machine vision lighting > ${f.name}`,
+            description: `${f.name.replace(/s$/, "")}: ${m.kind}. Connector ${m.conn}${m.ip ? ", " + m.ip : ""}.`,
+            brand: { "@type": "Brand", name: "LEVAN" },
+            manufacturer: { "@type": "Organization", name: "LEVAN Corp.", url: site },
+            url: `${url}#models`,
+          },
+        })),
+      }]
+    : []),
+];
+const isDome = f.anim === "dome";
+---
+<Site title={f.seoTitle} description={f.description} page="family" noindex={DRAFT} scripts={[isDome ? "/js/hero-anim.js" : "/js/family-anim.js"]}>
+<main class="view" data-view="family" id="main" tabindex="-1">
+<div class="hero fam-hero dark"><div class="wrap">
+  <div>
+    <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#products">Products</a><span aria-hidden="true">/</span><span aria-current="page">{f.name}</span></nav>
+    <h1>{f.h1}</h1>
+    <p class="lead">{f.lead}</p>
+    <div class="actions">
+      {f.configure
+        ? <a class="btn solid" href={`/products/builder?model=${f.configure}`} data-model={f.configure}>Configure <Fragment set:html={arrow} /></a>
+        : <a class="btn solid" href={quoteHref}>Request a quote <Fragment set:html={arrow} /></a>}
+      {f.groups.length ? <a class="btn ghost" href="#models">Datasheets and 3D</a> : <a class="btn ghost" href={quoteHref}>Talk to an engineer</a>}
+    </div>
+  </div>
+  <div>
+    <figure class="hero-shot hero-anim">
+      {isDome
+        ? <canvas id="heroAnim" role="img" aria-label={f.animLabel}></canvas>
+        : <canvas data-family={f.anim} role="img" aria-label={f.animLabel}></canvas>}
+      <button class="anim-replay" id="heroReplay" type="button" aria-label="Replay the animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    </figure>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="head"><h2>Why this light.</h2><p class="muted">{f.description.split(":")[0]}.</p></div>
+  <div class="cols">
+    {f.strengths.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
+  </div>
+</div></section>
+
+<section class="alu"><div class="wrap">
+  <div class="head head-top"><h2>Why LEVAN.</h2><p class="muted">The same standard on every light we make.</p></div>
+  <div class="principles">
+    {common.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
+  </div>
+</div></section>
+
+<section><div class="wrap split2">
+  <h2>Uses and options.</h2>
+  <div>
+    <dl class="ruler fam-ruler">
+      <div><dt>Typical uses</dt><dd><ul>{f.uses.map((u) => <li>{u}</li>)}</ul></dd></div>
+      <div><dt>Wavelengths</dt><dd>{f.wavelengths}</dd></div>
+      <div><dt>Options</dt><dd><ul>{f.options.map((u) => <li>{u}</li>)}</ul></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="fam-models" id="models"><div class="wrap">
+  <div class="head"><h2>{f.groups.length ? "Models and downloads." : "Built to order."}</h2><p class="muted">{f.groups.length ? "Each model is configured to your size, wavelength and options in the reference builder. Datasheets and 3D STEP files are being prepared; until then we send them on request." : "Spot lights are designed for your working distance, feature size and wavelength. Tell us about your application and we send a proposal with datasheet and 3D model."}</p></div>
+  {f.groups.map((g) => (
+    <div class="fam-group">
+      {g.title && <h3>{g.title}</h3>}
+      {g.note && <p class="muted">{g.note}</p>}
+      <div class="fam-table" role="table" aria-label={g.title ?? `${f.name} models`}>
+        {g.models.map((m) => (
+          <div class="fam-row" role="row">
+            <div role="cell" class="fam-name"><b>{m.name}</b><span>{m.kind}</span></div>
+            <div role="cell" class="fam-spec"><span>{m.conn}</span>{m.ip && <span>{m.ip}</span>}</div>
+            <div role="cell" class="fam-dl">
+              {m.datasheet ? <a class="btn ghost sm" href={m.datasheet} download><Fragment set:html={dl} />Datasheet</a> : <span class="btn ghost sm off" aria-disabled="true" title="Coming soon"><Fragment set:html={dl} />Datasheet <small>soon</small></span>}
+              {m.step ? <a class="btn ghost sm" href={m.step} download><Fragment set:html={dl} />3D STEP</a> : <span class="btn ghost sm off" aria-disabled="true" title="Coming soon"><Fragment set:html={dl} />3D STEP <small>soon</small></span>}
+              <a class="btn solid sm" href={`/products/builder?model=${m.ref}`} data-model={m.ref}>Configure</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+  {!f.groups.length && <div class="actions"><a class="btn solid" href={quoteHref}>Describe your application <Fragment set:html={arrow} /></a></div>}
+</div></section>
+
+{f.aside && (
+  <section class="dark soft"><div class="wrap">
+    <div><h2>{f.aside.t}</h2><p class="muted" style="margin-top:1.25rem">{f.aside.d}</p></div>
+    <div class="actions" style="align-self:center"><a class="btn ghost" href={f.aside.href}>{f.aside.link} <Fragment set:html={arrow} /></a></div>
+  </div></section>
+)}
+
+<section class="faq" aria-labelledby="faq-title"><div class="wrap">
+  <div class="head"><h2 id="faq-title">{f.name}, answered.</h2><p class="muted">Not sure this is the right light? Send us a photo of the part and what the camera must see; our engineers recommend a geometry and wavelength and confirm it on your parts.</p></div>
+  <div class="faq-list">
+    {f.faqs.map((q) => (
+      <details>
+        <summary><h3>{q.q}</h3><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>{q.a}</p></div>
+      </details>
+    ))}
+  </div>
+  <div class="actions"><a class="btn solid" href={quoteHref}>Request a quote <Fragment set:html={arrow} /></a><a class="btn ghost" href="/#guide">Lighting guide</a></div>
+  {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</div></section>
+</main>
+</Site>
