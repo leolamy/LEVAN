@@ -493,9 +493,6 @@ html { scroll-padding-top: 90px; }
 .drawer summary.dr-h::after { content: ""; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; margin-right: .2rem; }
 .drawer details[open] > summary.dr-h::after { transform: rotate(-135deg); }
 .drawer details[open] > summary.dr-h { padding-bottom: .4rem; }
-.drawer .dr-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .3rem var(--pad) .3rem calc(var(--pad) + .9rem); }
-.drawer .dr-row a { flex: 1; padding: .6rem 0; border-top: 0; font-size: 1rem; }
-.drawer .dr-row a.dr-cfg { flex: none; min-width: 6.6rem; padding: .5rem .8rem; text-align: center; font-size: .85rem; font-weight: 500; border: 1px solid rgb(255 255 255 / .3); border-radius: 10px; }
 .drawer details[open] { padding-bottom: .7rem; }
 @media (max-width: 760px) { .drawer { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; } }
 .drawer a.sub { padding-left: calc(var(--pad) + .9rem); border-top: 0; padding-block: .6rem; }

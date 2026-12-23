@@ -48,12 +48,13 @@ const fullTitle = page === "home" ? title : `${title} | LEVAN`;
   <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
 <div class="drawer" id="drawer"><details><summary class="dr-h">Products</summary>
-    <div class="dr-row"><a href="/bar-lights">Bar lights</a><a class="dr-cfg" href="/products/builder?model=CBE" data-model="CBE" aria-label="Configure bar lights">Configure</a></div>
-    <div class="dr-row"><a href="/ring-lights">Ring lights</a><a class="dr-cfg" href="/products/builder?model=RGAE" data-model="RGAE" aria-label="Configure ring lights">Configure</a></div>
-    <div class="dr-row"><a href="/backlights">Backlights and skylights</a><a class="dr-cfg" href="/products/builder?model=BL20" data-model="BL20" aria-label="Configure backlights and skylights">Configure</a></div>
-    <div class="dr-row"><a href="/dome-lights">Dome lights</a><a class="dr-cfg" href="/products/builder?model=DMAE" data-model="DMAE" aria-label="Configure dome lights">Configure</a></div>
-    <div class="dr-row"><a href="/coaxial-lights">Coaxial lights</a><a class="dr-cfg" href="/products/builder?model=CXLAE" data-model="CXLAE" aria-label="Configure coaxial lights">Configure</a></div>
-    <div class="dr-row"><a href="/spot-lights">Spot lights</a><a class="dr-cfg" href="/contact" data-family="Spot" aria-label="Request a quote for spot lights">Get a quote</a></div>
+    <a class="sub" href="/bar-lights">Bar lights</a>
+    <a class="sub" href="/ring-lights">Ring lights</a>
+    <a class="sub" href="/backlights">Backlights and skylights</a>
+    <a class="sub" href="/dome-lights">Dome lights</a>
+    <a class="sub" href="/coaxial-lights">Coaxial lights</a>
+    <a class="sub" href="/spot-lights">Spot lights</a>
+    <a class="sub" href="/products/builder" data-model="CBE">Configure</a>
   </details><a href="/#guide">Lighting guide</a><a href="/#custom">Custom engineering</a><a href="/about">About</a><a href="/contact">Contact</a></div>
     <slot />
 <footer class="site"><div class="hairline"></div><div class="wrap">
