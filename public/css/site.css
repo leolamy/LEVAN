@@ -961,3 +961,9 @@ blockquote { border-radius: var(--r-xl); box-shadow: var(--sh-light); padding: 2
 .fam-uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
 .fam-uses li { background: #fff; border-radius: var(--r-lg, 14px); padding: 1.1rem 1.3rem; font-weight: 500; font-size: 1.02rem; box-shadow: var(--sh-light, none); }
 .fam-why { padding-top: 0; background: transparent; }
+.fam-flag .photo { margin-left: 0; display: grid; place-items: center; background: radial-gradient(closest-side, rgb(120 150 210 / .28), transparent 75%); }
+.fam-flag .photo img { width: 82%; aspect-ratio: auto; max-height: 30rem; border-radius: 0; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .6)); }
+.fam-flag dt { color: var(--white); font-weight: 600; }
+.fam-flag dd { color: var(--mist); }
+.fam-flag .ruler div { grid-template-columns: 12rem 1fr; }
+@media (max-width: 600px) { .fam-flag .ruler div { grid-template-columns: 1fr; gap: .25rem; } }

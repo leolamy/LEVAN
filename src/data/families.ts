@@ -20,6 +20,7 @@ export interface Family {
   slug: string;
   anim: "dome" | "bar" | "ring" | "backlight" | "coaxial" | "spot";
   name: string; // short name for breadcrumbs and menus
+  photo: string; // product cut-out shown in the black "Why this light" band
   seoTitle: string;
   description: string;
   h1: string;
@@ -51,6 +52,7 @@ export const common = [
 export const families: Family[] = [
   {
     slug: "bar-lights",
+    photo: "/img/cut-c-bar-e.webp",
     anim: "bar",
     name: "Bar lights",
     seoTitle: "LED Bar Lights for Machine Vision, UV to IR",
@@ -91,6 +93,7 @@ export const families: Family[] = [
   },
   {
     slug: "ring-lights",
+    photo: "/img/cut-ring.webp",
     anim: "ring",
     name: "Ring lights",
     seoTitle: "LED Ring Lights for Machine Vision",
@@ -119,6 +122,7 @@ export const families: Family[] = [
   },
   {
     slug: "backlights",
+    photo: "/img/cut-backlight.webp",
     anim: "backlight",
     name: "Backlights and skylights",
     seoTitle: "Backlights and Skylights for Machine Vision",
@@ -164,6 +168,7 @@ export const families: Family[] = [
   },
   {
     slug: "dome-lights",
+    photo: "/img/cut-dome.webp",
     anim: "dome",
     name: "Dome lights",
     seoTitle: "Dome Lights for Machine Vision: Glare-Free Inspection",
@@ -195,6 +200,7 @@ export const families: Family[] = [
   },
   {
     slug: "coaxial-lights",
+    photo: "/img/cut-coaxial.webp",
     anim: "coaxial",
     name: "Coaxial lights",
     seoTitle: "Coaxial Lights for Machine Vision: Flat Reflective Parts",
@@ -223,6 +229,7 @@ export const families: Family[] = [
   },
   {
     slug: "spot-lights",
+    photo: "/img/cut-spot.webp",
     anim: "spot",
     name: "Spot lights",
     seoTitle: "Spot Lights for Machine Vision: Small Features at Distance",

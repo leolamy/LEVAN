@@ -77,12 +77,19 @@ const isDome = f.anim === "dome";
       <button class="anim-replay" id="heroReplay" type="button" aria-label="Replay the animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
     </figure>
   </div>
-</div></div>
+</div>
+<div class="spectrum dark bare" aria-hidden="true">
+  <div style="--c:var(--uv)"></div><div style="--c:var(--blue)"></div><div style="--c:var(--green)"></div><div style="--c:var(--red)"></div><div style="--c:var(--ir)"></div><div style="--c:var(--wht)"></div>
+</div>
+</div>
 
-<section><div class="wrap">
-  <div class="head"><h2>Why this light.</h2></div>
-  <div class="cols">
-    {f.strengths.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
+<section class="dark flag fam-flag"><div class="wrap">
+  <div class="photo"><img src={f.photo} alt={`LEVAN ${f.name.toLowerCase()}`} loading="lazy"></div>
+  <div>
+    <h2>Why this light.</h2>
+    <dl class="ruler">
+      {f.strengths.map((s) => <div><dt>{s.t}</dt><dd>{s.d}</dd></div>)}
+    </dl>
   </div>
 </div></section>
 
@@ -133,7 +140,6 @@ const isDome = f.anim === "dome";
       </details>
     ))}
   </div>
-  <div class="actions"><a class="btn solid" href={quoteHref}>Request a quote <Fragment set:html={arrow} /></a><a class="btn ghost" href="/#guide">Lighting guide</a></div>
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 </div></section>
 <section class="alu fam-why"><div class="wrap">
@@ -141,6 +147,10 @@ const isDome = f.anim === "dome";
   <div class="principles">
     {common.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
   </div>
+</div></section>
+<section class="band"><div class="wrap quick">
+  <div><h2>Tell us what the camera must see.</h2><p class="muted" style="margin-top:1.25rem;font-size:1.1rem">The application, the size and the wavelength. We come back with a recommendation and a price.</p></div>
+  <div class="actions" style="margin:0;justify-content:flex-end"><a class="btn solid" href={quoteHref}>Request a quote <Fragment set:html={arrow} /></a>{f.configure && <a class="btn ghost" href={`/products/builder?model=${f.configure}`} data-model={f.configure}>Configure</a>}</div>
 </div></section>
 </main>
 </Site>
