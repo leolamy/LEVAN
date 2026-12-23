@@ -967,7 +967,6 @@ blockquote { border-radius: var(--r-xl); box-shadow: var(--sh-light); padding: 2
   .fam-uses { grid-template-columns: 1fr 1fr; gap: .75rem; }
   .fam-uses li { padding: 1rem .8rem; font-size: .95rem; }
 }
-.fam-why { padding-top: 0; background: transparent; }
 .fam-why .principles > div { text-align: center; }
 .fam-flag .photo { margin-left: 0; display: grid; place-items: center; background: radial-gradient(closest-side, rgb(120 150 210 / .28), transparent 75%); }
 .fam-flag .photo img { width: 82%; aspect-ratio: auto; max-height: 30rem; border-radius: 0; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .6)); }
