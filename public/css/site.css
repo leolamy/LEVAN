@@ -97,7 +97,7 @@ p { margin: 0; }
 /* Section rhythm */
 section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
 .alu { background: var(--alu); }
-.head { display: grid; grid-template-columns: 5fr 7fr; gap: 4.5rem; align-items: end; margin-bottom: 3.5rem; }
+.head { display: grid; grid-template-columns: 5fr 7fr; gap: 4.5rem; align-items: start; margin-bottom: 3.5rem; }
 .head p { font-size: 1.1rem; max-width: 36rem; }
 
 /* Problem to light index */
@@ -341,8 +341,8 @@ html { scroll-padding-top: 90px; }
 
 /* Page heads */
 .phead { padding-block: 4rem 4.5rem; }
-.phead .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 4rem; align-items: end; }
-.phead p.lead2 { color: var(--mist); font-size: 1.12rem; }
+.phead .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 4rem; align-items: start; }
+.phead p.lead2 { color: var(--mist); font-size: 1.12rem; margin-top: clamp(0px, (100vw - 1000px) * .007, 3px); }
 .crumbs a:hover { color: #fff; }
 
 /* Configurator */
@@ -379,7 +379,6 @@ html { scroll-padding-top: 90px; }
 .ringimg { border-radius: 6px; overflow: hidden; aspect-ratio: 1; }
 .ringimg img { width: 100%; height: 100%; object-fit: cover; }
 .about-hero .ringimg { align-self: center; margin-bottom: 4.5rem; }
-.head.head-top { align-items: start; }
 .split2 { display: grid; grid-template-columns: 5fr 7fr; gap: 5rem; }
 .prose p { margin-bottom: 1rem; font-size: 1.05rem; max-width: 62ch; }
 .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
