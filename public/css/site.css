@@ -493,6 +493,11 @@ html { scroll-padding-top: 90px; }
 .drawer summary.dr-h::after { content: ""; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; margin-right: .2rem; }
 .drawer details[open] > summary.dr-h::after { transform: rotate(-135deg); }
 .drawer details[open] > summary.dr-h { padding-bottom: .4rem; }
+.drawer .dr-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .3rem var(--pad) .3rem calc(var(--pad) + .9rem); }
+.drawer .dr-row a { flex: 1; padding: .6rem 0; border-top: 0; font-size: 1rem; }
+.drawer .dr-row a.dr-cfg { flex: none; min-width: 6.6rem; padding: .5rem .8rem; text-align: center; font-size: .85rem; font-weight: 500; border: 1px solid rgb(255 255 255 / .3); border-radius: 10px; }
+.drawer details[open] { padding-bottom: .7rem; }
+@media (max-width: 760px) { .drawer { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; } }
 .drawer a.sub { padding-left: calc(var(--pad) + .9rem); border-top: 0; padding-block: .6rem; }
 @media (hover: hover) { .dd.nohover:hover .dd-panel { opacity: 0; visibility: hidden; } }
 
@@ -958,8 +963,13 @@ blockquote { border-radius: var(--r-xl); box-shadow: var(--sh-light); padding: 2
   .fam-row { grid-template-columns: 1fr; gap: .6rem; }
   .fam-dl { justify-content: flex-start; }
 }
-.fam-uses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
-.fam-uses li { background: #fff; border-radius: var(--r-lg, 14px); padding: 1.1rem 1.3rem; font-weight: 500; font-size: 1.02rem; box-shadow: var(--sh-light, none); }
+.fam-typical .head { display: block; text-align: center; margin-bottom: 2.5rem; }
+.fam-uses { list-style: none; margin: 0 auto; padding: 0; max-width: 64rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.fam-uses li { display: grid; place-items: center; text-align: center; text-wrap: balance; min-height: 7rem; background: #fff; border-radius: var(--r-lg, 14px); padding: 1.3rem 1.5rem; font-weight: 500; font-size: 1.05rem; line-height: 1.4; box-shadow: var(--sh-light, none); }
+@media (max-width: 760px) {
+  .fam-uses { grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .fam-uses li { padding: 1rem .8rem; font-size: .95rem; }
+}
 .fam-why { padding-top: 0; background: transparent; }
 .fam-flag .photo { margin-left: 0; display: grid; place-items: center; background: radial-gradient(closest-side, rgb(120 150 210 / .28), transparent 75%); }
 .fam-flag .photo img { width: 82%; aspect-ratio: auto; max-height: 30rem; border-radius: 0; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .6)); }
