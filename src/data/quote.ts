@@ -17,7 +17,7 @@ export const REQUIRED = ["name", "email", "company", "message"] as const;
 export const PRODUCTS: Record<string, string> = {
   bar: "Bar lights",
   ring: "Ring lights",
-  backlight: "Backlights and light panels",
+  backlight: "Backlights and skylights",
   coaxial: "Coaxial",
   dome: "Dome",
   spot: "Spot",

@@ -20,7 +20,7 @@ export const faqs: Faq[] = [
     q: "Which type of machine vision light should I choose: bar, ring, dome, coaxial, spot or backlight?",
     a: [
       "Start from what the camera must see, then choose the light geometry that makes that feature obvious. As a general guide used in industrial vision lighting:",
-      "Backlights and light panels place the part between the light and the camera. They create a sharp silhouette, ideal for measuring dimensions, checking holes and outlines, gauging, presence and absence checks, and inspecting clear or translucent parts such as bottles, films and glass.",
+      "Backlights and skylights place the part between the light and the camera. They create a sharp silhouette, ideal for measuring dimensions, checking holes and outlines, gauging, presence and absence checks, and inspecting clear or translucent parts such as bottles, films and glass.",
       "Ring lights mount around the lens and give even, shadow-free bright field illumination on the target. They suit printed text, labels and codes on matte surfaces, and general purpose inspection.",
       "Bar lights are compact, powerful and directional. They are the most flexible industrial lights: used straight on, at an angle, in pairs or in groups to light long parts, conveyors and large fields of view, or at a low angle for dark field inspection of engraving, dot peen marks, embossing and scratches. LEVAN makes the C-Bar and N-Bar LED bar lights.",
       "Dome lights surround the part with diffuse light coming from every angle. They remove glare and reflections on curved, shiny and uneven parts: cans, foil, blister packs, chrome, polished metal, bearings and reflective barcodes.",

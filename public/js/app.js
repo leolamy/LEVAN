@@ -133,7 +133,7 @@
   const NBARW = ["models/nbar-w"], BLNBAR = ["models/nbar-2"], KL = ["models/kl40"];
   const MODEL_IMG = { NBE: NBAR, NBI: NBAR, NBEW: NBARW, NBIW: NBARW, BL20A: ["cut-backlight", "models/bl20a"], BL20: BL20, BL20W: BL20, BL40AE: BL40, BL40AI: BL40, BLNBE: BLNBAR, BLNBI: BLNBAR, BLNBEW: BLNBAR, BLNBIW: BLNBAR, KL40AE: KL, KL41AE: KL, KL40AI: KL, KL41AI: KL };
   let rbView = 0;
-  const FAM_FORM = { "LED Bar": "Bar lights", "Machine Barlight": "Bar lights", "Backlight": "Backlights & light panels", "Skylight": "Backlights & light panels", "Dome": "Dome", "Coaxial": "Coaxial", "Ring light": "Ring lights" };
+  const FAM_FORM = { "LED Bar": "Bar lights", "Machine Barlight": "Bar lights", "Backlight": "Backlights & skylights", "Skylight": "Backlights & skylights", "Dome": "Dome", "Coaxial": "Coaxial", "Ring light": "Ring lights" };
   const COL_GLOW = { B: "#3a7bff", G: "#2bff7a", I: "#9b2236", R: "#ff3b3b", U: "#8a5cff", M: "#ff9dd6" };
   const WHITE_GLOW = { "2700 K": "#ffd9a0", "4000 K": "#fff6e8", "5000 K": "#f1f4ff", "6500 K": "#e6f0ff" };
   const COL_WAVE = { B: "Blue 480 nm", G: "Green 530 nm", R: "Red 625 nm", U: "UV 365 nm", W: "White" };
