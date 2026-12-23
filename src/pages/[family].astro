@@ -1,10 +1,10 @@
 ---
 // One page per product family: /bar-lights, /ring-lights, /backlights, /dome-lights, /coaxial-lights, /spot-lights.
-// Content lives in src/data/families.ts. DRAFT pages stay noindex (and out of the sitemap) until approved.
+// Content lives in src/data/families.ts.
 import Site from "../layouts/Site.astro";
 import { families, common, type Family } from "../data/families";
 
-const DRAFT = true; // flip to false (and drop the sitemap filter in astro.config.mjs) to publish
+
 
 export function getStaticPaths() {
   return families.map((f) => ({ params: { family: f.slug }, props: { f } }));
@@ -55,7 +55,7 @@ const ld = [
 ];
 const isDome = f.anim === "dome";
 ---
-<Site title={f.seoTitle} description={f.description} page="family" noindex={DRAFT} scripts={[isDome ? "/js/hero-anim.js" : "/js/family-anim.js"]}>
+<Site title={f.seoTitle} description={f.description} page="family" scripts={[isDome ? "/js/hero-anim.js" : "/js/family-anim.js"]}>
 <main class="view" data-view="family" id="main" tabindex="-1">
 <div class="hero fam-hero dark"><div class="wrap">
   <div>
@@ -80,28 +80,16 @@ const isDome = f.anim === "dome";
 </div></div>
 
 <section><div class="wrap">
-  <div class="head"><h2>Why this light.</h2><p class="muted">What {f.name.toLowerCase()} do best, and when engineers choose them.</p></div>
+  <div class="head"><h2>Why this light.</h2></div>
   <div class="cols">
     {f.strengths.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
   </div>
 </div></section>
 
-<section class="alu"><div class="wrap">
-  <div class="head head-top"><h2>Why LEVAN.</h2><p class="muted">The same standard on every light we make.</p></div>
-  <div class="principles">
-    {common.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
-  </div>
-</div></section>
 
-<section><div class="wrap split2">
-  <h2>Uses and options.</h2>
-  <div>
-    <dl class="ruler fam-ruler">
-      <div><dt>Typical uses</dt><dd><ul>{f.uses.map((u) => <li>{u}</li>)}</ul></dd></div>
-      <div><dt>Wavelengths</dt><dd>{f.wavelengths}</dd></div>
-      <div><dt>Options</dt><dd><ul>{f.options.map((u) => <li>{u}</li>)}</ul></dd></div>
-    </dl>
-  </div>
+<section class="alu"><div class="wrap">
+  <div class="head"><h2>Typical uses.</h2></div>
+  <ul class="fam-uses">{f.uses.map((u) => <li>{u}</li>)}</ul>
 </div></section>
 
 <section class="fam-models" id="models"><div class="wrap">
@@ -147,6 +135,12 @@ const isDome = f.anim === "dome";
   </div>
   <div class="actions"><a class="btn solid" href={quoteHref}>Request a quote <Fragment set:html={arrow} /></a><a class="btn ghost" href="/#guide">Lighting guide</a></div>
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</div></section>
+<section class="alu fam-why"><div class="wrap">
+  <div class="head head-top"><h2>Why LEVAN.</h2><p class="muted">The same standard on every light we make.</p></div>
+  <div class="principles">
+    {common.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
+  </div>
 </div></section>
 </main>
 </Site>
