@@ -39,16 +39,8 @@ const ld = [
         itemListElement: models.map((m, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: {
-            "@type": "Product",
-            name: `LEVAN ${m.name}`,
-            sku: m.name,
-            category: `Machine vision lighting > ${f.name}`,
-            description: `${f.name.replace(/s$/, "")}: ${m.kind}. Connector ${m.conn}${m.ip ? ", " + m.ip : ""}.`,
-            brand: { "@type": "Brand", name: "LEVAN" },
-            manufacturer: { "@type": "Organization", name: "LEVAN Corp.", url: site },
-            url: `${url}#models`,
-          },
+          name: `LEVAN ${m.name}`,
+          url: `${url}#models`,
         })),
       }]
     : []),
