@@ -73,9 +73,9 @@ export const families: Family[] = [
       { title: "Vision bar lights", models: [
         { ref: "CBE", name: "C-Bar E", kind: E, conn: "M8, 3 pins", datasheet: "/datasheets/c-bar-e.pdf" },
         { ref: "CBI", name: "C-Bar I", kind: I, conn: "M8, 4 pins", datasheet: "/datasheets/c-bar-i.pdf" },
-        { ref: "NBE", name: "N-Bar E", kind: E, conn: "M12, 4 pins", ip: "IP54 option" },
-        { ref: "NBI", name: "N-Bar I", kind: I, conn: "M12, 4 pins", ip: "IP54 option" },
-        { ref: "NBEW", name: "N-Bar EW", kind: "Direct, in a sealed tube housing", conn: "M12, 4 pins" },
+        { ref: "NBE", name: "N-Bar E", kind: E, conn: "M12, 4 pins", ip: "IP54 option", datasheet: "/datasheets/n-bar-e.pdf" },
+        { ref: "NBI", name: "N-Bar I", kind: I, conn: "M12, 4 pins", ip: "IP54 option", datasheet: "/datasheets/n-bar-i.pdf" },
+        { ref: "NBEW", name: "N-Bar EW", kind: "Direct, in a sealed tube housing", conn: "M12, 4 pins", ip: "IP68", datasheet: "/datasheets/n-bar-ew.pdf" },
         { ref: "NBIW", name: "N-Bar IW", kind: "Programmable, in a sealed tube housing", conn: "M12, 4 pins" },
       ] },
       { title: "Machine bar lights", note: "General lighting and signal lights for inside machines, in white or RGB/RGBW.", models: [
@@ -154,8 +154,8 @@ export const families: Family[] = [
         { ref: "BLNBIW", name: "BLNBAR-IW", kind: "Programmable, sealed", conn: "M12, 4 pins", ip: "IP67" },
       ] },
       { title: "Skylights", note: "A flat panel above the part with an opening for the lens: diffuse light where a dome would not fit.", models: [
-        { ref: "KL40AE", name: "KL40-AE", kind: E, conn: "M12, 4 pins, cord" },
-        { ref: "KL41AE", name: "KL41-AE", kind: E, conn: "M12, 4 pins, cord" },
+        { ref: "KL40AE", name: "KL40-AE", kind: E, conn: "M12, 4 pins, cord", datasheet: "/datasheets/kl4x-ae.pdf" },
+        { ref: "KL41AE", name: "KL41-AE", kind: E, conn: "M12, 4 pins, cord", datasheet: "/datasheets/kl4x-ae.pdf" },
         { ref: "KL40AI", name: "KL40-AI", kind: I, conn: "M12, 4 pins, cord" },
         { ref: "KL41AI", name: "KL41-AI", kind: I, conn: "M12, 4 pins, cord" },
       ] },
