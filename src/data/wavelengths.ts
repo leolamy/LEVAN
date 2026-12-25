@@ -26,7 +26,7 @@ export const picks: { see: string; light: string; id: string; why: string }[] = 
   { see: "Fine scratches and surface texture", light: "Blue 480 nm", id: "blue", why: "Short wavelengths scatter more on small defects" },
   { see: "Red print or red parts, shown dark", light: "Green or blue", id: "green", why: "Red absorbs green and blue light" },
   { see: "Blue or green print, shown dark", light: "Red 625 nm", id: "red", why: "Blue and green inks absorb red light" },
-  { see: "A code under colored artwork", light: "IR 850 nm", id: "ir", why: "Many colored inks fade; carbon black stays dark" },
+  { see: "A code under colored artwork", light: "IR 850 nm", id: "ir", why: "Many colored inks fade; black carbon ink stays dark" },
   { see: "Water, moisture, clear liquid level", light: "IR 1450 nm", id: "swir", why: "Water absorbs it and turns dark" },
   { see: "Color itself: sorting, matching", light: "White", id: "white", why: "A color camera needs the whole visible range" },
 ];

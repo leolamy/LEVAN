@@ -1029,3 +1029,8 @@ i.wl-no { width: 12px; height: 0; border-width: 0 0 2px; border-color: #9aa4b2; 
 .cfg .rb-h1 { font-size: 1.15rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; color: var(--mist); margin-bottom: .5rem; }
 .rb-name { font-size: clamp(2.7rem, 4.9vw, 4.6rem); font-weight: 620; font-stretch: 108%; letter-spacing: -0.045em; line-height: .98; }
 @media (max-width: 760px) { .cfg .rb-h1 { font-size: 1.05rem; } .rb-name { font-size: 2.6rem; } }
+
+/* Lighting guide dropdown */
+.dd-panel.dd-narrow { width: 330px; grid-template-columns: 1fr; background: rgb(17 32 60 / .95); }
+.dd-narrow .dd-list { grid-template-columns: 1fr; }
+.dd-wl { flex: none; width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(90deg, var(--uv) 0 20%, var(--blue) 0 40%, var(--green) 0 60%, var(--red) 0 80%, var(--ir) 0); }

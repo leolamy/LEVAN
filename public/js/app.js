@@ -61,13 +61,16 @@
   setNav();
 
   /* ---------- Products dropdown ---------- */
-  const dd = $("#dd"), ddBtn = $(".dd-btn");
-  function closeDd() { dd.classList.remove("open"); ddBtn.setAttribute("aria-expanded", "false"); }
-  ddBtn.addEventListener("click", (e) => { e.stopPropagation(); const o = !dd.classList.contains("open"); dd.classList.toggle("open", o); ddBtn.setAttribute("aria-expanded", String(o)); });
-  document.addEventListener("click", (e) => { if (!dd.contains(e.target)) closeDd(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dd.classList.contains("open")) { closeDd(); ddBtn.focus(); } });
-  $$(".dd-panel a").forEach((a) => a.addEventListener("click", () => { closeDd(); dd.classList.add("nohover"); if (document.activeElement) document.activeElement.blur(); }));
-  dd.addEventListener("mouseleave", () => dd.classList.remove("nohover"));
+  // one handler per dropdown: Products, Lighting guide
+  $$(".dd").forEach((dd) => {
+    const ddBtn = dd.querySelector(".dd-btn");
+    const closeDd = () => { dd.classList.remove("open"); ddBtn.setAttribute("aria-expanded", "false"); };
+    ddBtn.addEventListener("click", () => { const o = !dd.classList.contains("open"); dd.classList.toggle("open", o); ddBtn.setAttribute("aria-expanded", String(o)); });
+    document.addEventListener("click", (e) => { if (!dd.contains(e.target)) closeDd(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && dd.classList.contains("open")) { closeDd(); ddBtn.focus(); } });
+    dd.querySelectorAll(".dd-panel a").forEach((a) => a.addEventListener("click", () => { closeDd(); dd.classList.add("nohover"); if (document.activeElement) document.activeElement.blur(); }));
+    dd.addEventListener("mouseleave", () => dd.classList.remove("nohover"));
+  });
 
   /* ---------- Mobile drawer ---------- */
   const burger = $(".burger"), drawer = $("#drawer");

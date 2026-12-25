@@ -40,7 +40,12 @@ const fullTitle = page === "home" ? title : `${title} | LEVAN`;
         <a class="dd-feature" href="/products/builder?model=CBE" data-model="CBE"><img src="/img/cbar-dark.webp" alt="" loading="lazy"><span class="label">Reference builder</span><b>Build your part number</b><small>31 models, every option, quote in one click.</small></a>
       </div>
     </div>
-    <a href="/#guide" data-nav="home">Lighting guide</a>
+    <div class="dd" id="dd-guide">
+      <button type="button" class:list={["dd-btn", { on: path === "/wavelengths" }]} aria-expanded="false" aria-controls="dd-guide-panel">Lighting guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="dd-panel dd-narrow" id="dd-guide-panel">
+        <div class="dd-list"><a href="/#guide" class="dd-item"><img src="/img/dome.webp" alt="" loading="lazy"><span><b>Choose by application</b><small>From what the camera must see</small></span></a><a href="/wavelengths" class="dd-item"><i class="dd-wl" aria-hidden="true"></i><span><b>Choose by wavelength</b><small>UV, visible, infrared or white</small></span></a></div>
+      </div>
+    </div>
     <a href="/#custom" data-nav="home">Custom engineering</a>
     <a href="/about" data-nav="about" class:list={[{ on: page === "about" }]} aria-current={page === "about" ? "page" : undefined}>About</a>
   </nav>
@@ -55,12 +60,15 @@ const fullTitle = page === "home" ? title : `${title} | LEVAN`;
     <a class="sub" href="/coaxial-lights">Coaxial lights</a>
     <a class="sub" href="/spot-lights">Spot lights</a>
     <a class="sub" href="/products/builder" data-model="CBE">Configure</a>
-  </details><a href="/#guide">Lighting guide</a><a href="/#custom">Custom engineering</a><a href="/about">About</a><a href="/contact">Contact</a></div>
+  </details><details><summary class="dr-h">Lighting guide</summary>
+    <a class="sub" href="/#guide">Choose by application</a>
+    <a class="sub" href="/wavelengths">Choose by wavelength</a>
+  </details><a href="/#custom">Custom engineering</a><a href="/about">About</a><a href="/contact">Contact</a></div>
     <slot />
 <footer class="site"><div class="hairline"></div><div class="wrap">
   <div><img src="/img/levan-white.png" alt="LEVAN"><p>Vision and machine lighting, designed in Texas.<br>Backed by French manufacturing know-how since 2005.</p></div>
   <div><b>Products</b><a href="/bar-lights">Bar lights</a><a href="/ring-lights">Ring lights</a><a href="/backlights">Backlights and skylights</a><a href="/dome-lights">Dome lights</a><a href="/coaxial-lights">Coaxial lights</a><a href="/spot-lights">Spot lights</a></div>
-  <div><b>Resources</b><a href="/#guide">Lighting guide</a><a href="/products/builder?model=CBE" data-model="CBE">Reference builder</a><a href="/contact">Datasheets on request</a><a href="/#custom">Custom engineering</a></div>
+  <div><b>Resources</b><a href="/#guide">Lighting guide</a><a href="/wavelengths">Wavelength guide</a><a href="/products/builder?model=CBE" data-model="CBE">Reference builder</a><a href="/contact">Datasheets on request</a><a href="/#custom">Custom engineering</a></div>
   <div><b>Company</b><a href="/about">About</a><a href="/contact">Request a quote</a><a href="mailto:contact@levancorp.com">contact@levancorp.com</a><a href="tel:+19514155582">+1 (951) 415-5582</a></div>
 </div><div class="wrap legal"><span>© 2026 LEVAN Corp. Design by LUSANT Prod. · <a href="/privacy">Privacy</a></span><span>Engineered to enlighten.</span></div></footer>
     {scripts.map((s) => <script is:inline src={s} defer></script>)}

@@ -1,6 +1,5 @@
 ---
-// Wavelength guide. DRAFT: noindex, unlinked, and filtered out of the sitemap in astro.config.mjs.
-// To publish: remove `noindex` below, remove the sitemap filter, and add the links. Content: src/data/wavelengths.ts.
+// Wavelength guide, linked from the Lighting guide menu. Content: src/data/wavelengths.ts.
 import Site from "../layouts/Site.astro";
 import { picks, bands, columns, availability, faqs } from "../data/wavelengths";
 
@@ -27,11 +26,11 @@ const ld = [
   },
 ];
 ---
-<Site title="Machine Vision Wavelength Guide: UV, Visible, IR" description="Which light color for your inspection? Compare UV 365 nm, blue, green, red, infrared 850 to 1450 nm and white for machine vision, with a contrast simulator." page="family" noindex scripts={["/js/wavelengths.js"]}>
+<Site title="Machine Vision Wavelength Guide: UV, Visible, IR" description="Which light color for your inspection? Compare UV 365 nm, blue, green, red, infrared 850 to 1450 nm and white for machine vision, with a contrast simulator." page="family" scripts={["/js/wavelengths.js"]}>
 <main class="view" data-view="family" id="main" tabindex="-1">
 <div class="hero fam-hero dark"><div class="wrap">
   <div>
-    <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Wavelength guide</span></nav>
+    <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#guide">Lighting guide</a><span aria-hidden="true">/</span><span aria-current="page">Wavelengths</span></nav>
     <h1>Machine vision wavelength guide</h1>
     <p class="lead">The color of the light decides what a machine vision camera sees. The right one makes a mark stand out; the wrong one makes it disappear.</p>
     <div class="actions"><a class="btn solid" href="#pick">Find yours <Fragment set:html={arrow} /></a><a class="btn ghost" href="/contact">Ask an engineer</a></div>
@@ -43,15 +42,15 @@ const ld = [
         <text class="wl-red" x="40" y="92">RED INK</text>
         <text class="wl-green" x="40" y="172">GREEN INK</text>
         <text class="wl-blue" x="40" y="252">BLUE INK</text>
-        <text class="wl-black" x="310" y="92">CARBON</text>
-        <text class="wl-uv" x="310" y="172">UV MARK</text>
+        <text class="wl-black" x="310" y="92">BLACK INK</text>
+        <text class="wl-uv" x="310" y="172">UV INK</text>
       </g>
     </svg>
     <div class="wl-btns" role="group" aria-label="Light color">
       {lights.map((l) => <button type="button" data-l={l[0]} aria-pressed={l[0] === "red" ? "true" : "false"}><i style={`background:${l[2]}`}></i>{l[1]}</button>)}
     </div>
     <p class="wl-cap" id="wlCap" aria-live="polite">Red 625 nm: red ink vanishes. Green, blue and black ink turn dark.</p>
-    <p class="wl-note">What a monochrome camera sees. Simplified illustration; real inks vary.</p>
+    <p class="wl-note">What a black and white camera sees: the same label with five inks, under each light. Simplified illustration; real inks vary.</p>
   </div>
 </div>
 <div class="spectrum dark bare" aria-hidden="true"><div style="--c:var(--uv)"></div><div style="--c:var(--blue)"></div><div style="--c:var(--green)"></div><div style="--c:var(--red)"></div><div style="--c:var(--ir)"></div><div style="--c:var(--wht)"></div></div>
