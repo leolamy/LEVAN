@@ -6,5 +6,6 @@ export default defineConfig({
   // about.html is served at /about by Cloudflare Pages, with no trailing-slash redirect.
   build: { format: "file" },
   trailingSlash: "never",
-  integrations: [sitemap()],
+  // The wavelength guide is a draft (noindex) until approved; keep it out of the sitemap until then.
+  integrations: [sitemap({ filter: (page) => !/\/wavelengths$/.test(page) })],
 });

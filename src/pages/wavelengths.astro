@@ -1,0 +1,122 @@
+---
+// Wavelength guide. DRAFT: noindex, unlinked, and filtered out of the sitemap in astro.config.mjs.
+// To publish: remove `noindex` below, remove the sitemap filter, and add the links. Content: src/data/wavelengths.ts.
+import Site from "../layouts/Site.astro";
+import { picks, bands, columns, availability, faqs } from "../data/wavelengths";
+
+const site = "https://www.levancorp.com";
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+const word = { std: "Standard", req: "On request", no: "Not offered" };
+const lights = [
+  ["white", "White", "#f3f1ea"], ["uv", "UV 365", "var(--uv)"], ["blue", "Blue 480", "var(--blue)"],
+  ["green", "Green 535", "var(--green)"], ["red", "Red 625", "var(--red)"], ["ir", "IR 850", "var(--ir)"],
+];
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
+      { "@type": "ListItem", position: 2, name: "Wavelength guide", item: site + "/wavelengths" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })),
+  },
+];
+---
+<Site title="Machine Vision Wavelength Guide: UV, Visible, IR" description="Which light color for your inspection? Compare UV 365 nm, blue, green, red, infrared 850 to 1450 nm and white for machine vision, with a contrast simulator." page="family" noindex scripts={["/js/wavelengths.js"]}>
+<main class="view" data-view="family" id="main" tabindex="-1">
+<div class="hero fam-hero dark"><div class="wrap">
+  <div>
+    <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Wavelength guide</span></nav>
+    <h1>Choose the right wavelength</h1>
+    <p class="lead">The color of the light decides what a machine vision camera sees. The right one makes a mark stand out; the wrong one makes it disappear.</p>
+    <div class="actions"><a class="btn solid" href="#pick">Find yours <Fragment set:html={arrow} /></a><a class="btn ghost" href="/contact">Ask an engineer</a></div>
+  </div>
+  <div class="wl-sim" id="wlSim" data-light="red">
+    <svg viewBox="0 0 560 330" role="img" aria-labelledby="wlCap">
+      <rect class="wl-bg" width="560" height="330" rx="18"/>
+      <g class="wl-t">
+        <text class="wl-red" x="40" y="92">RED INK</text>
+        <text class="wl-green" x="40" y="172">GREEN INK</text>
+        <text class="wl-blue" x="40" y="252">BLUE INK</text>
+        <text class="wl-black" x="310" y="92">CARBON</text>
+        <text class="wl-uv" x="310" y="172">UV MARK</text>
+      </g>
+    </svg>
+    <div class="wl-btns" role="group" aria-label="Light color">
+      {lights.map((l) => <button type="button" data-l={l[0]} aria-pressed={l[0] === "red" ? "true" : "false"}><i style={`background:${l[2]}`}></i>{l[1]}</button>)}
+    </div>
+    <p class="wl-cap" id="wlCap" aria-live="polite">Red 625 nm: red ink vanishes. Green, blue and black ink turn dark.</p>
+    <p class="wl-note">What a monochrome camera sees. Simplified illustration; real inks vary.</p>
+  </div>
+</div>
+<div class="spectrum dark bare" aria-hidden="true"><div style="--c:var(--uv)"></div><div style="--c:var(--blue)"></div><div style="--c:var(--green)"></div><div style="--c:var(--red)"></div><div style="--c:var(--ir)"></div><div style="--c:var(--wht)"></div></div>
+</div>
+
+<section class="alu compare" id="pick"><div class="wrap">
+  <div class="head"><h2>Start from what the camera must see</h2><p class="muted">A first choice for the most common cases. Combine it with the right shape of light, then confirm on your own parts.</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Wavelength by feature">
+    <table class="wl-pick">
+      <thead><tr><th scope="col">To see</th><th scope="col">Start with</th><th scope="col">Why it works</th></tr></thead>
+      <tbody>{picks.map((p) => <tr><th scope="row">{p.see}</th><td><a href={`#${p.id}`}>{p.light}</a></td><td>{p.why}</td></tr>)}</tbody>
+    </table>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Each wavelength, and when to use it</h2><p class="muted">A feature looks bright when it reflects the light and dark when it absorbs it. Light of the same color hides a mark on white; the opposite color reveals it.</p></div>
+  <div class="wl-bands">
+    {bands.map((b) => (
+      <article class="wl-band" id={b.id} style={`--c:${b.c}`}>
+        <div class="wl-id"><b>{b.name}</b><span>{b.nm}</span></div>
+        <div>
+          <h3>{b.h}</h3>
+          <p>{b.p}</p>
+          <p class="wl-watch"><b>Watch for:</b> {b.watch}</p>
+        </div>
+        <div>
+          <b class="wl-k">Good for</b>
+          <ul>{b.best.map((x) => <li>{x}</li>)}</ul>
+          <b class="wl-k">Available on</b>
+          <p class="wl-links">{b.lights.map((l) => <a href={l.href}>{l.t}</a>)}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</div></section>
+
+<section class="alu compare"><div class="wrap">
+  <div class="head"><h2>Which LEVAN light comes in which wavelength</h2><p class="muted">Spot lights and custom lights are built to order in the wavelength you need. MBAR machine lights come in RGBW and white.</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Wavelength availability by light">
+    <table class="wl-avail">
+      <thead><tr><th scope="col">Light</th>{columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{availability.map((r) => <tr><th scope="row"><a href={r.href}>{r.name}</a></th>{r.v.map((v) => <td><i class={`wl-${v}`} role="img" aria-label={word[v]}></i></td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p class="wl-key"><span><i class="wl-std"></i>Standard</span><span><i class="wl-req"></i>On request</span><span><i class="wl-no"></i>Not offered</span></p>
+  <div class="actions"><a class="btn solid" href="/products/builder">Open the reference builder <Fragment set:html={arrow} /></a></div>
+</div></section>
+
+<section class="faq" aria-labelledby="faq-title"><div class="wrap">
+  <div class="head"><h2 id="faq-title">Wavelengths, answered</h2><p class="muted">Still unsure? Send us a photo of the part and what the camera must see. We recommend a wavelength and confirm it on your parts.</p></div>
+  <div class="faq-list">
+    {faqs.map((q) => (
+      <details>
+        <summary><h3>{q.q}</h3><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>{q.a}</p></div>
+      </details>
+    ))}
+  </div>
+  {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</div></section>
+
+<section class="band"><div class="wrap quick">
+  <div><h2>Test it on your own part</h2><p class="muted" style="margin-top:1.25rem;font-size:1.1rem">Demo units are available for a limited time, so you can compare wavelengths with your own camera before you order.</p></div>
+  <div class="actions" style="margin:0;justify-content:flex-end"><a class="btn solid" href="/contact">Request a quote <Fragment set:html={arrow} /></a><a class="btn ghost" href="/products/builder">Configure</a></div>
+</div></section>
+</main>
+</Site>
