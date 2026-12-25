@@ -1,7 +1,7 @@
 ---
 import Site from "../../layouts/Site.astro";
 ---
-<Site title="Reference builder" description="Build the exact LEVAN part number for 31 machine vision lights: size, colour, wavelength, optic, diffuser, filter and connector, then request a quote." page="builder" scripts={["/js/ref-data.js"]}>
+<Site title="Machine Vision Light Configurator" description="Configure your machine vision light online: 31 models, with size, wavelength, optic, diffuser, filter and connector. Get the exact part number, then a quote." page="builder" scripts={["/js/ref-data.js"]}>
 <main class="view" data-view="configure" id="main" tabindex="-1">
 <div class="dark">
   <div class="wrap crumbs"><a href="/#products">Products</a> / Reference builder</div>
@@ -11,8 +11,8 @@ import Site from "../../layouts/Site.astro";
       <div class="rb-views" id="rbViews"></div>
     </div>
     <div>
-      <p class="label" style="color:var(--mist)">Reference builder</p>
-      <h1 id="rbName">CBAR-E</h1>
+      <h1 class="rb-h1">Machine vision light configurator</h1>
+      <p class="rb-name" id="rbName">CBAR-E</p>
       <p class="sub" style="margin-top:.6rem;font-size:1.15rem" id="rbType">LED Bar · Direct</p>
       <div class="rb-pick">
         <div class="rb-group">
@@ -30,7 +30,7 @@ import Site from "../../layouts/Site.astro";
 
 <section class="config alu" style="padding-block:4.5rem"><div class="wrap">
   <div class="opts">
-    <h2 style="margin-bottom:.75rem">Build the reference</h2>
+    <h2 style="margin-bottom:.75rem">Build your part number</h2>
     <p class="muted" style="margin-bottom:1.75rem">Each choice writes one segment of the part number. Options marked <b class="rb-n">N</b> are built to order and add “-N”. Greyed rows have a single option for this model.</p>
     <div id="rbRows"></div>
   </div>

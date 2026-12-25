@@ -78,7 +78,7 @@ const isDome = f.anim === "dome";
 <section class="dark flag fam-flag"><div class="wrap">
   <div class="photo"><img src={f.photo} alt={`LEVAN ${f.name.toLowerCase()}`} loading="lazy"></div>
   <div>
-    <h2>Why this light</h2>
+    <h2>Why choose {f.one}</h2>
     <dl class="ruler">
       {f.strengths.map((s) => <div><dt>{s.t}</dt><dd>{s.d}</dd></div>)}
     </dl>
@@ -87,12 +87,12 @@ const isDome = f.anim === "dome";
 
 
 <section class="alu fam-typical"><div class="wrap">
-  <div class="head"><h2>Typical uses</h2></div>
+  <div class="head"><h2>What {f.name.toLowerCase()} are used for</h2></div>
   <ul class="fam-uses">{f.uses.map((u) => <li>{u}</li>)}</ul>
 </div></section>
 
 <section class="fam-models" id="models"><div class="wrap">
-  <div class="head"><h2>{f.groups.length ? "Models and downloads" : "Built to order"}</h2><p class="muted">{f.groups.length ? "Each model is configured to your size, wavelength and options in the reference builder. Datasheets and 3D STEP files are being prepared; until then we send them on request." : "Spot lights are designed for your working distance, feature size and wavelength. Tell us about your application and we send a proposal with datasheet and 3D model."}</p></div>
+  <div class="head"><h2>{f.groups.length ? `${f.one.replace(/^a (.)/, (_, c) => c.toUpperCase())} models and downloads` : `${f.name}, built to order`}</h2><p class="muted">{f.groups.length ? "Each model is configured to your size, wavelength and options in the reference builder. Datasheets and 3D STEP files are being prepared; until then we send them on request." : "Spot lights are designed for your working distance, feature size and wavelength. Tell us about your application and we send a proposal with datasheet and 3D model."}</p></div>
   {f.groups.map((g) => (
     <div class="fam-group">
       {g.title && <h3>{g.title}</h3>}
@@ -135,7 +135,7 @@ const isDome = f.anim === "dome";
   {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 </div></section>
 <section class="alu fam-why"><div class="wrap">
-  <div class="head"><h2>Why LEVAN</h2></div>
+  <div class="head"><h2>Why LEVAN {f.name.toLowerCase()}</h2></div>
   <div class="principles">
     {common.map((s) => <div><h3>{s.t}</h3><p>{s.d}</p></div>)}
   </div>

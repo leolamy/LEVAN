@@ -33,9 +33,9 @@ export const faqs: Faq[] = [
     q: "Which wavelength is best for machine vision: UV, blue, green, red, infrared or white light?",
     a: [
       "Wavelength is one of the strongest tools in vision lighting, because colored light changes contrast. A light of the same color as a feature makes it look bright; a light of the opposite color makes it look dark. LEVAN machine vision lights are available in UV, visible and IR:",
-      "UV (365 nm, with 385 nm and 405 nm options on many models) makes fluorescent inks, adhesives, glue beads, coatings, threads and security marks glow, so they can be detected even when invisible under white light. UV lighting is usually paired with a filter on the camera.",
+      "UV (365 nm, with 385 nm and 405 nm on request, on C-Bar, N-Bar and the UV ring light) makes fluorescent inks, adhesives, glue beads, coatings, threads and security marks glow, so they can be detected even when invisible under white light. UV lighting is usually paired with a filter on the camera.",
       "Blue (480 nm) gives high contrast on many metals and fine surface details, and short wavelengths scatter more on surface features. Green (around 530 nm) matches the peak sensitivity of many monochrome camera sensors. Red (625 nm) is a classic, cost effective choice for monochrome inspection and for reading dark print on light backgrounds.",
-      "Infrared (850 nm, with 1300 nm and 1450 nm options on some models) sees through many colored inks, plastics and printing, reduces the effect of color variations, and is invisible to operators, which avoids glare for people working near the line.",
+      "Infrared (850 nm, with 1300 nm and 1450 nm on request) sees through many colored inks, plastics and printing, reduces the effect of color variations, and is almost invisible, with only a faint red glow. It is still intense, so nobody should look into the light.",
       "White light, from 2700 K to 6500 K, is used with color cameras for color inspection, sorting and verification.",
       "Mixed wavelengths are also possible in custom LEVAN lights, and the wavelength can be matched to your camera sensor and filters.",
     ],
