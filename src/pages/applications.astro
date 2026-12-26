@@ -1,0 +1,118 @@
+---
+// Lighting guide by application, with a 3D lab. DRAFT: noindex, unlinked, and filtered out of the sitemap in astro.config.mjs.
+// To publish: remove `noindex` below, remove the sitemap filter, and point "Choose by application" here (Site.astro).
+// Content: src/data/applications.ts. Lab: public/js/lighting-lab.js. Pictures: public/img/lab/, saved from the lab.
+import Site from "../layouts/Site.astro";
+import { apps, lights, faqs } from "../data/applications";
+
+const site = "https://www.levancorp.com";
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+const word = { b: "Best choice", o: "Can work", n: "Poor choice" };
+const light = (id) => lights.find((l) => l.id === id);
+const best = (a) => light(Object.keys(a.r).find((k) => a.r[k][0] === "b"));
+const more = { back: "backlights", ring: "ring lights", dome: "dome lights", coax: "coaxial lights", low: "bar lights", spot: "spot lights", uv: "UV ring lights" };
+const data = {
+  apps: Object.fromEntries(apps.map((a) => [a.id, { start: a.start, r: a.r }])),
+  lights: Object.fromEntries(lights.map((l) => [l.id, { href: l.href, more: more[l.id] }])),
+};
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
+      { "@type": "ListItem", position: 2, name: "Lighting by application", item: site + "/applications" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })),
+  },
+];
+---
+<Site title="Machine Vision Lighting Techniques in 3D" description="Try seven machine vision lighting techniques on seven parts in 3D: backlight, bright field, dark field, dome, coaxial, spot and UV. See what the camera sees." page="family" noindex scripts={["/js/lighting-lab.js"]}>
+<main class="view" data-view="family" id="main" tabindex="-1">
+<div class="dark lab-hero"><div class="wrap">
+  <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#guide">Lighting guide</a><span aria-hidden="true">/</span><span aria-current="page">Applications</span></nav>
+  <div class="lab-top"><h1>Machine vision lighting techniques</h1><p class="lead">Same part, same camera. Change the light and see what the camera sees.</p></div>
+  <div class="lab" id="lab">
+    <div class="lab-apps" role="group" aria-label="1. Choose a part">
+      <span class="lab-step">1. Choose a part</span>
+      <div>{apps.map((a) => <button type="button" data-app={a.id} aria-pressed={a.id === "codes" ? "true" : "false"}>{a.name}</button>)}</div>
+    </div>
+    <div class="lab-lights" role="group" aria-label="2. Change the light">
+      <span class="lab-step">2. Change the light</span>
+      <div>{lights.map((l) => <button type="button" data-light={l.id} aria-pressed={l.id === "ring" ? "true" : "false"}>{l.short}</button>)}</div>
+    </div>
+    <div class="lab-stage">
+      <canvas id="labScene" tabindex="0" role="img" aria-label="3D scene: a camera above the part, the light, and the paths the light takes. Drag or use the arrow keys to turn it."></canvas>
+      <span class="lab-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.5 4-4.5 9-4.5s9 2 9 4.5-4 4.5-9 4.5"/><path d="M15 13.5l-3 3 3 3"/></svg>Drag to turn</span>
+      <p class="lab-legend"><span><i style="--c:#fff4dc"></i>Reaches the camera</span><span><i style="--c:#e8683a"></i>Misses the camera</span></p>
+      <p class="lab-nogl">Your browser cannot show the 3D scene. The guide below has the same answers.</p>
+    </div>
+    <div class="lab-side">
+      <div class="lab-cam" data-v="n"><span class="lab-step">What the camera sees</span><canvas id="labCam" role="img" aria-labelledby="labText"></canvas></div>
+      <div class="lab-verdict" data-v="n" aria-live="polite">
+        <b id="labWord">Poor choice</b>
+        <p id="labText">The can mirrors the ring as bright lines, right over the bars.</p>
+        <button type="button" class="btn solid" id="labBest">Show the best light</button>
+        <a class="btn ghost" id="labLink" href="/dome-lights" hidden><span id="labLinkT">See dome lights</span> <Fragment set:html={arrow} /></a>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="labData" set:html={JSON.stringify(data)} />
+  <p class="lab-note">Simplified simulation. Real parts vary, so we confirm the choice on your samples.</p>
+</div></div>
+
+<section id="guide"><div class="wrap">
+  <div class="head"><h2>Which light for which application</h2><p class="muted">Seven common inspections. On the left, a light that people often try first. On the right, the one that solves it.</p></div>
+  <div class="ap-list">
+    {apps.map((a) => (
+      <article class="ap" id={a.id}>
+        <div class="ap-pics">
+          <figure><img src={`/img/lab/${a.id}-1.webp`} alt={a.alt[0]} width="440" height="440" loading="lazy"><figcaption>{light(a.start).name}</figcaption></figure>
+          <figure class="good"><img src={`/img/lab/${a.id}-2.webp`} alt={a.alt[1]} width="440" height="440" loading="lazy"><figcaption>{best(a).name}</figcaption></figure>
+        </div>
+        <div>
+          <h3>{a.h}</h3>
+          <p>{a.p}</p>
+          <p class="ap-tip"><b>Tip:</b> {a.tip}</p>
+          <p class="ap-links"><a href={best(a).href}>{best(a).id === "uv" ? "UV ring lights" : more[best(a).id][0].toUpperCase() + more[best(a).id].slice(1)}</a><a href="#lab" data-try={a.id}>Try it in 3D</a></p>
+        </div>
+      </article>
+    ))}
+  </div>
+</div></section>
+
+<section class="alu compare"><div class="wrap">
+  <div class="head"><h2>Compare the techniques at a glance</h2><p class="muted">Start with the best choice. If space or distance rules it out, look at the lights that can work.</p></div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Lighting techniques by application">
+    <table class="wl-avail ap-table">
+      <thead><tr><th scope="col">Application</th>{lights.map((l) => <th scope="col">{l.short}</th>)}</tr></thead>
+      <tbody>{apps.map((a) => <tr><th scope="row"><a href={`#${a.id}`}>{a.name}</a></th>{lights.map((l) => <td><i class={`ap-${a.r[l.id][0]}`} role="img" aria-label={word[a.r[l.id][0]]}></i></td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p class="wl-key"><span><i class="ap-b"></i>Best choice</span><span><i class="ap-o"></i>Can work</span><span><i class="ap-n"></i>Poor choice</span></p>
+  <div class="actions"><a class="btn ghost" href="/wavelengths">Next: choose the wavelength <Fragment set:html={arrow} /></a></div>
+</div></section>
+
+<section class="faq" aria-labelledby="faq-title"><div class="wrap">
+  <div class="head"><h2 id="faq-title">Lighting techniques, answered</h2></div>
+  <div class="faq-list">
+    {faqs.map((q) => (
+      <details>
+        <summary><h3>{q.q}</h3><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>{q.a}</p></div>
+      </details>
+    ))}
+  </div>
+  {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</div></section>
+
+<section class="band"><div class="wrap quick">
+  <div><h2>Not on this list? Show us your part</h2><p class="muted" style="margin-top:1.25rem;font-size:1.1rem">Send a photo and tell us what the camera must see. We recommend a light and confirm it on your samples.</p></div>
+  <div class="actions" style="margin:0;justify-content:flex-end"><a class="btn solid" href="/contact">Request a quote <Fragment set:html={arrow} /></a><a class="btn ghost" href="/products/builder">Configure</a></div>
+</div></section>
+</main>
+</Site>
