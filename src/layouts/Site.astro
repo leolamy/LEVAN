@@ -41,7 +41,7 @@ const fullTitle = page === "home" ? title : `${title} | LEVAN`;
       </div>
     </div>
     <div class="dd" id="dd-guide">
-      <button type="button" class:list={["dd-btn", { on: path === "/wavelengths" }]} aria-expanded="false" aria-controls="dd-guide-panel">Lighting guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class:list={["dd-btn", { on: path === "/wavelengths" || path === "/lighting-techniques" }]} aria-expanded="false" aria-controls="dd-guide-panel">Lighting guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="dd-panel dd-narrow" id="dd-guide-panel">
         <div class="dd-list"><a href="/#guide" class="dd-item"><img src="/img/dome.webp" alt="" loading="lazy"><span><b>Choose by application</b><small>From what the camera must see</small></span></a><a href="/wavelengths" class="dd-item"><i class="dd-wl" aria-hidden="true"></i><span><b>Choose by wavelength</b><small>UV, visible, infrared or white</small></span></a></div>
       </div>

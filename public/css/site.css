@@ -1035,7 +1035,7 @@ i.wl-no { width: 12px; height: 0; border-width: 0 0 2px; border-color: #9aa4b2; 
 .dd-narrow .dd-list { grid-template-columns: 1fr; }
 .dd-wl { flex: none; width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(90deg, var(--uv) 0 20%, var(--blue) 0 40%, var(--green) 0 60%, var(--red) 0 80%, var(--ir) 0); }
 
-/* Lighting by application (/applications): 3D lab and guide */
+/* Lighting by application (/lighting-techniques): 3D lab and guide */
 .lab-hero { padding: .75rem 0 2rem; }
 .lab-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem 3rem; align-items: center; margin: .6rem 0 1.4rem; }
 .lab-top h1 { font-size: clamp(2.3rem, 3.6vw, 3.2rem); }

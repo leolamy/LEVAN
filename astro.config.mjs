@@ -6,6 +6,6 @@ export default defineConfig({
   // about.html is served at /about by Cloudflare Pages, with no trailing-slash redirect.
   build: { format: "file" },
   trailingSlash: "never",
-  // /applications is a draft (noindex) until approved; keep it out of the sitemap until then.
-  integrations: [sitemap({ filter: (page) => !/\/applications$/.test(page) })],
+  // /lighting-techniques is a draft (noindex) until approved; keep it out of the sitemap until then.
+  integrations: [sitemap({ filter: (page) => !/\/lighting-techniques$/.test(page) })],
 });

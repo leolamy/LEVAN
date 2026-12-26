@@ -1,6 +1,6 @@
 ---
 // Lighting guide by application, with a 3D lab. DRAFT: noindex, unlinked, and filtered out of the sitemap in astro.config.mjs.
-// To publish: remove `noindex` below, remove the sitemap filter, and point "Choose by application" here (Site.astro).
+// To publish: remove `noindex` below, remove the sitemap filter, and point "Choose by application" (Site.astro) and the two old /#guide redirects (public/_redirects) here.
 // Content: src/data/applications.ts. Lab: public/js/lighting-lab.js. Pictures: public/img/lab/, saved from the lab.
 import Site from "../layouts/Site.astro";
 import { apps, lights, faqs } from "../data/applications";
@@ -21,7 +21,7 @@ const ld = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
-      { "@type": "ListItem", position: 2, name: "Lighting by application", item: site + "/applications" },
+      { "@type": "ListItem", position: 2, name: "Lighting by application", item: site + "/lighting-techniques" },
     ],
   },
   {

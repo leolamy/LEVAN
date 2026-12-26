@@ -1,4 +1,4 @@
-/* Lighting lab on /applications: a 3D scene you can turn, and the picture the camera takes.
+/* Lighting lab on /lighting-techniques: a 3D scene you can turn, and the picture the camera takes.
    One WebGL context draws both. The camera picture is computed from the shape of each light:
    for every pixel, where does the surface reflect to, and is there light in that direction? */
 (() => {

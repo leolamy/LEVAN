@@ -1,4 +1,4 @@
-// Lighting by application (/applications). Feeds the 3D lab (public/js/lighting-lab.js), the guide and the table.
+// Lighting by application (/lighting-techniques). Feeds the 3D lab (public/js/lighting-lab.js), the guide and the table.
 // Verdicts: "b" best choice, "o" can work, "n" poor choice.
 export type V = "b" | "o" | "n";
 export const lights: { id: string; name: string; short: string; href: string }[] = [
