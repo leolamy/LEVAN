@@ -1,4 +1,5 @@
 // Lighting by application (/lighting-techniques). Feeds the 3D lab (public/js/lighting-lab.js), the guide and the table.
+// The lab draws each part by id: a new application also needs a part in lighting-lab.js.
 // Verdicts: "b" best choice, "o" can work, "n" poor choice.
 export type V = "b" | "o" | "n";
 export const lights: { id: string; name: string; short: string; href: string }[] = [
@@ -39,6 +40,21 @@ export const apps: App[] = [
     },
   },
   {
+    id: "pouch", name: "Date on a foil pouch", h: "Print on wrinkled foil", start: "ring",
+    p: "Each wrinkle reflects light in a different direction, so a small light leaves random bright spots over the text. A dome lights all the wrinkles from everywhere, and the foil becomes one even background.",
+    tip: "Flatten the pouch a little when you can. Deep folds stay darker, even under a dome.",
+    alt: ["Date code on a wrinkled foil pouch under a ring light, broken up by bright and dark patches", "The same date code under a dome light, dark on an even bright foil"],
+    r: {
+      back: ["n", "Foil blocks the light. You only see the outline."],
+      ring: ["n", "The wrinkles sparkle and break up the text."],
+      dome: ["b", "The wrinkles fade away and the date stands out."],
+      coax: ["n", "Flat areas shine, slopes turn dark. The text gets lost."],
+      low: ["n", "The wrinkles light up instead of the text."],
+      spot: ["n", "Random bright spots, and most of the foil stays dark."],
+      uv: ["n", "This ink does not glow, so the picture stays dark."],
+    },
+  },
+  {
     id: "edges", name: "Edges and holes", h: "Dimensions, holes and outlines", start: "ring",
     p: "To measure a part, the camera needs a clean edge. A backlight sits behind the part, so holes turn white and metal turns black, whatever the color or finish of the surface.",
     tip: "Choose a panel larger than the part, so the light reaches past the outline on all sides.",
@@ -51,6 +67,21 @@ export const apps: App[] = [
       low: ["n", "Only the rims glow. The rest of the part disappears."],
       spot: ["n", "Uneven light: one side is bright, the other fades away."],
       uv: ["n", "Nothing on this part glows, so the picture stays dark."],
+    },
+  },
+  {
+    id: "thread", name: "Screw thread", h: "Threads and round parts", start: "ring",
+    p: "A round metal part reflects bright lines that move with every small turn. With a backlight, only the outline counts: each thread shows as a clean black tooth, ready to count or measure.",
+    tip: "For a sharper edge on round parts, add a collimating film to the backlight.",
+    alt: ["Metal screw under a ring light, with bright reflections and an unclear outline", "The same screw on a backlight, a black silhouette with sharp threads"],
+    r: {
+      back: ["b", "A clean black outline. Each thread is easy to measure."],
+      ring: ["n", "Bright lines on the metal, and the sides fade into the dark."],
+      dome: ["o", "The threads show, but the outline is less sharp."],
+      coax: ["n", "Only the top of the screw reflects. The outline is lost."],
+      low: ["n", "The slopes glow in patches, not along the whole outline."],
+      spot: ["n", "One side is lit, the other disappears."],
+      uv: ["n", "Bare metal does not glow, so the picture stays dark."],
     },
   },
   {
@@ -84,6 +115,21 @@ export const apps: App[] = [
     },
   },
   {
+    id: "pcb", name: "Circuit board pads", h: "Pads on a circuit board", start: "ring",
+    p: "Bare metal pads are small flat mirrors. A coaxial light makes them all bright at the same time, while the board around them stays dark, so position and missing pads are easy to check.",
+    tip: "Solder joints are curved, not flat. For those, compare with a dome.",
+    alt: ["Circuit board under a ring light, with some pads bright and others dark", "The same board under a coaxial light, with all the pads bright on a dark board"],
+    r: {
+      back: ["n", "The board blocks the light. The pads are hidden."],
+      ring: ["n", "Pads near the corners shine, those in the center stay dark."],
+      dome: ["o", "Most pads are bright, but those in the center look darker."],
+      coax: ["b", "All the pads are bright and the board stays dark."],
+      low: ["n", "Flat pads send this light away and stay dark."],
+      spot: ["n", "The pads reflect the beam away from the lens."],
+      uv: ["n", "The pads do not glow, so the picture stays dark."],
+    },
+  },
+  {
     id: "scratch", name: "Engraving and scratches", h: "Engraving, dot peen and scratches", start: "ring",
     p: "These marks have the same color as the metal; only their shape is different. Light from a low angle passes over the flat surface and only catches the slopes, so the marks glow on a dark background.",
     tip: "Light from all four sides. With one bar, a scratch in line with the light can stay hidden.",
@@ -96,6 +142,21 @@ export const apps: App[] = [
       low: ["b", "Flat metal turns black. Engraving and scratches glow."],
       spot: ["n", "Only the slopes that face the light show up."],
       uv: ["n", "Bare metal does not glow, so the picture stays dark."],
+    },
+  },
+  {
+    id: "rubber", name: "Raised text on rubber", h: "Raised text on black rubber", start: "ring",
+    p: "Black on black gives the camera nothing to read: text and background have the same color. Light from a low angle catches the sides of the raised letters and leaves the flat rubber dark.",
+    tip: "Black rubber absorbs a lot of light. Plan for a strong light or a strobe on a fast line.",
+    alt: ["Raised letters on black rubber under a ring light, almost invisible", "The same letters under low-angle bar lights, with bright outlines on black"],
+    r: {
+      back: ["n", "Rubber blocks the light. The text is hidden."],
+      ring: ["n", "Black text on black rubber, with very little contrast."],
+      dome: ["n", "Even light on an even black. The text almost disappears."],
+      coax: ["o", "The letter edges turn dark, but the contrast is low."],
+      low: ["b", "The sides of the letters glow and the rubber stays black."],
+      spot: ["n", "Only the sides that face the light show up."],
+      uv: ["n", "Rubber does not glow, so the picture stays dark."],
     },
   },
   {
@@ -126,6 +187,21 @@ export const apps: App[] = [
       low: ["o", "The sides of the bead glow, but so do dust and scratches."],
       spot: ["n", "A few bright reflections, not the whole bead."],
       uv: ["b", "The glue glows and the rest goes dark. The gap is easy to see."],
+    },
+  },
+  {
+    id: "hidden", name: "Invisible code", h: "Invisible codes on packaging", start: "ring",
+    p: "Some codes are printed with an ink that nobody can see, to trace a product or keep the design clean. Under ultraviolet the ink glows, and a filter on the lens leaves only the code in the picture.",
+    tip: "White paper often glows a little too. Test the ink on your real packaging.",
+    alt: ["White box under a ring light, showing only the normal print", "The same box under UV light with a filter, with a hidden code glowing on black"],
+    r: {
+      back: ["n", "The box blocks the light. You only see its outline."],
+      ring: ["n", "The normal print shows. The hidden code does not."],
+      dome: ["n", "The normal print shows. The hidden code does not."],
+      coax: ["n", "The normal print shows. The hidden code does not."],
+      low: ["n", "A dim view of the normal print. No hidden code."],
+      spot: ["n", "The normal print shows. The hidden code does not."],
+      uv: ["b", "The hidden code glows and the normal print disappears."],
     },
   },
 ];

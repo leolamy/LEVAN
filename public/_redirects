@@ -5,7 +5,7 @@
 /custom-designs                     /#custom                 301
 /custom-hardware                    /#custom                 301
 /system-integration                 /#custom                 301
-/industrial-applications            /#guide                  301
+/industrial-applications            /lighting-techniques                  301
 /contact-us                         /contact                 301
 /bar                                /products/builder?model=CBE   301
 /c-bar                              /products/builder?model=CBE   301
@@ -27,7 +27,7 @@
 /sitemap.xml                        /sitemap-index.xml       301
 /custom                             /#custom                 301
 # Pages of the previous site design (archived on branch archive/legacy-site)
-/applications                       /#guide                  301
+/applications                       /lighting-techniques                  301
 /products                           /#products               301
 /products/custom                    /#custom                 301
 /products/bar                       /products/builder?model=CBE   301

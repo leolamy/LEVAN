@@ -1,6 +1,5 @@
 ---
-// Lighting guide by application, with a 3D lab. DRAFT: noindex, unlinked, and filtered out of the sitemap in astro.config.mjs.
-// To publish: remove `noindex` below, remove the sitemap filter, and point "Choose by application" (Site.astro) and the two old /#guide redirects (public/_redirects) here.
+// Lighting guide by application, with a 3D lab. Linked from the Lighting guide menu.
 // Content: src/data/applications.ts. Lab: public/js/lighting-lab.js. Pictures: public/img/lab/, saved from the lab.
 import Site from "../layouts/Site.astro";
 import { apps, lights, faqs } from "../data/applications";
@@ -21,7 +20,7 @@ const ld = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
-      { "@type": "ListItem", position: 2, name: "Lighting by application", item: site + "/lighting-techniques" },
+      { "@type": "ListItem", position: 2, name: "Lighting techniques", item: site + "/lighting-techniques" },
     ],
   },
   {
@@ -31,10 +30,10 @@ const ld = [
   },
 ];
 ---
-<Site title="Machine Vision Lighting Techniques in 3D" description="Try seven machine vision lighting techniques on seven parts in 3D: backlight, bright field, dark field, dome, coaxial, spot and UV. See what the camera sees." page="family" noindex scripts={["/js/lighting-lab.js"]}>
+<Site title="Machine Vision Lighting Techniques in 3D" description="Compare machine vision lighting techniques on 12 parts in 3D: backlight, bright field, dark field, dome, coaxial, spot and UV. See what the camera sees." page="family" scripts={["/js/lighting-lab.js"]}>
 <main class="view" data-view="family" id="main" tabindex="-1">
 <div class="dark lab-hero"><div class="wrap">
-  <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#guide">Lighting guide</a><span aria-hidden="true">/</span><span aria-current="page">Applications</span></nav>
+  <nav class="crumbs label" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Lighting techniques</span></nav>
   <div class="lab-top"><h1>Machine vision lighting techniques</h1><p class="lead">Same part, same camera. Change the light and see what the camera sees.</p></div>
   <div class="lab" id="lab">
     <div class="lab-apps" role="group" aria-label="1. Choose a part">
@@ -66,7 +65,7 @@ const ld = [
 </div></div>
 
 <section id="guide"><div class="wrap">
-  <div class="head"><h2>Which light for which application</h2><p class="muted">Seven common inspections. On the left, a light that people often try first. On the right, the one that solves it.</p></div>
+  <div class="head"><h2>Which light for which application</h2><p class="muted">Twelve common inspections. On the left, a light that people often try first. On the right, the one that solves it.</p></div>
   <div class="ap-list">
     {apps.map((a) => (
       <article class="ap" id={a.id}>

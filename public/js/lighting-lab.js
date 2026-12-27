@@ -7,7 +7,7 @@
   if (!lab) return;
   const DATA = JSON.parse(document.getElementById("labData").textContent);
   const $ = (s) => lab.querySelector(s), $$ = (s) => [...lab.querySelectorAll(s)];
-  const LI = ["back", "ring", "dome", "coax", "low", "spot", "uv"], AI = ["codes", "edges", "print", "laser", "scratch", "small", "uv"];
+  const LI = ["back", "ring", "dome", "coax", "low", "spot", "uv"], AI = ["codes", "edges", "print", "laser", "scratch", "small", "uv", "thread", "pouch", "rubber", "pcb", "hidden"];
   const st = { app: "codes", light: "ring", shown: "ring", pow: 1 };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reveal = document.getElementById("labBest");
@@ -21,6 +21,8 @@
     $(".lab-verdict").dataset.v = v[0]; $(".lab-cam").dataset.v = v[0];
     $("#labWord").textContent = WORD[v[0]]; $("#labText").textContent = v[1];
     const L = DATA.lights[v[0] === "b" ? st.light : best];
+    // on phones the buttons scroll sideways: keep the chosen one in view
+    $$('[aria-pressed="true"]').forEach((b) => { const box = b.parentElement; if (box.scrollWidth > box.clientWidth) box.scrollTo({ left: b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); });
     reveal.hidden = v[0] === "b"; $("#labLink").hidden = v[0] !== "b";
     $("#labLink").href = L.href; $("#labLinkT").textContent = "See " + L.more;
   }
@@ -35,7 +37,17 @@
   $$("[data-app]").forEach((b) => b.addEventListener("click", () => set(b.dataset.app)));
   $$("[data-light]").forEach((b) => b.addEventListener("click", () => set(st.app, b.dataset.light)));
   reveal.addEventListener("click", () => set(st.app, LI.find((l) => DATA.apps[st.app].r[l][0] === "b")));
-  document.querySelectorAll("[data-try]").forEach((a) => a.addEventListener("click", () => set(a.dataset.try)));
+  // "Try it in 3D": pick the scenario, then glide back up to the lab
+  let glideId = 0;
+  function glideTo(el) {
+    const y0 = scrollY, y1 = Math.max(0, el.getBoundingClientRect().top + y0 - 92), d = y1 - y0, id = ++glideId, t0 = performance.now(), dur = Math.min(1500, Math.max(700, Math.abs(d) * .4));
+    if (calm) { scrollTo(0, y1); return; }
+    const step = (t) => { if (id !== glideId) return; const p = Math.min(1, Math.max(0, (t - t0) / dur)); scrollTo(0, y0 + d * (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2)); if (p < 1) requestAnimationFrame(step); else switchT = now(); };
+    requestAnimationFrame(step);
+  }
+  for (const n of ["wheel", "touchstart"]) addEventListener(n, () => { glideId++; }, { passive: true });
+  document.querySelectorAll("[data-try]").forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); set(a.dataset.try); $(`[data-app="${a.dataset.try}"]`).focus({ preventScroll: true }); glideTo(lab); }));
+  document.querySelectorAll(".ap-table a").forEach((a) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); glideTo(document.querySelector(a.getAttribute("href"))); }));
 
   /* ---------- WebGL ---------- */
   const glc = document.createElement("canvas");
@@ -67,7 +79,7 @@ float spec(int L, vec2 p, vec3 r, float b){
   float e=max(r.z,.02), k=1./(1.+b*5.);
   if(L==1||L==6){ vec2 q=p+r.xy/e*95.; float d=length(q),w=2.+b*90.; float a=smoothstep(22.-w,22.+w*.2,d)*(1.-smoothstep(40.-w*.2,40.+w,d));
     float led=mix(.72+.42*cos(atan(q.y,q.x)*22.),1.,clamp(b*9.,0.,1.)); return r.z>0.?a*led*3.2*k:0.; }
-  if(L==2){ vec3 c=vec3(p,-6.); float B=dot(c,r),C=dot(c,c)-62.*62.; vec3 q=c+r*(-B+sqrt(max(B*B-C,0.))); float o=smoothstep(8.5-b*8.,10.5+b*30.,length(q.xy)+step(q.z,0.)*50.); return smoothstep(-.12-b,.05+b,r.z)*mix(1.,o,app==0?.1:app==1?.4:1.-b*1.4)*.98; }
+  if(L==2){ vec3 c=vec3(p,-6.); float B=dot(c,r),C=dot(c,c)-62.*62.; vec3 q=c+r*(-B+sqrt(max(B*B-C,0.))); float o=smoothstep(8.5-b*8.,10.5+b*30.,length(q.xy)+step(q.z,0.)*50.); return smoothstep(-.12-b,.05+b,r.z)*mix(1.,o,app==0?.1:app==1?.4:app==8?.2:1.-b*1.4)*.98; }
   if(L==3){ float a=acos(clamp(r.z,-1.,1.)); return (1.-smoothstep(.09,.16+b*1.3,a))*1.0/(1.+b*1.2); }
   if(L==4){ float el=atan(r.z,length(r.xy)); float az=atan(r.y,r.x); float w=.07+b*1.1; return exp(-pow((el-.3)/(.17+w),2.))*(.62+.38*cos(az*4.))*2.0/(1.+b*1.6); }
   if(L==5){ vec3 s=normalize(vec3(.52,-.3,.8)); float c=acos(clamp(dot(r,s),-1.,1.)); return exp(-pow(c/(.07+b*.9),2.))*4.*k; }
@@ -90,17 +102,22 @@ void main(){
   if(app==4){ nn+=vec2(0.,(br-.5)*.05); alb=.07; rough=light==4?.17:.07; metal=.85; }
   if(app==5){ alb=mix(.09+.04*g,.62,ink); rough=mix(.5,.2,ink); metal=mix(.05,.55,ink); }
   if(app==6){ alb=.42+.05*g-.02*ink; rough=mix(.5,.09,ink); metal=mix(.05,.16,ink); }
+  if(app==7){ nn.y+=(br-.5)*.03; alb=.12; rough=.12; metal=.8; }
+  if(app==8){ alb=mix(.2,.03,ink); rough=mix(.1,.5,ink); metal=mix(.82,.04,ink); }
+  if(app==9){ alb=.035+.012*g; rough=.3; metal=light==4?.22:.06; }
+  if(app==10){ nn+=vec2(0.,(g-.5)*.02*ink); alb=mix(.11,.05,ink); rough=mix(.25,.05,ink); metal=mix(.05,.86,ink); }
+  if(app==11){ float pr=t.r; nn=vec2(0.); alb=mix(.8+.05*g,.05,pr); rough=.8; metal=.03; }
   nn=clamp(nn,-.97,.97); vec3 n=normalize(vec3(nn,sqrt(max(1.-dot(nn,nn),.03))));
   vec3 r=reflect(vec3(0,0,-1),n);
   float c;
   if(light==0){ c=m>.5?.025:.93; c=mix(.93,.025,m); }
-  else if(light==6){ c=.02; if(app==6) c+=ink*(.8+.25*ns(p*.7))+.05*exp(-3.*(1.-ink)); }
+  else if(light==6){ c=.02; if(app==6) c+=ink*(.8+.25*ns(p*.7))+.05*exp(-3.*(1.-ink)); if(app==11) c+=ink*(.85+.15*g)*(1.-.8*t.r); }
   else {
     float far=app==5?(light==5?1.:.2):1.;
     c=(alb*(1.-metal*.6)*diff(light,p,n)+metal*spec(light,p,r,rough)*(1.-(app==0?ink*(light==2?.9:.3):0.)))*far+.012;
     float bg=light==4?.02:.05; c=mix(bg,c,m);
   }
-  if(light==4&&m>.5){ if(app==3) c=c*2.6-.02; if(app==4) c=c*2.1-.05; }
+  if(light==4&&m>.5){ if(app==3) c=c*2.6-.02; if(app==4) c=c*2.1-.05; if(app==9) c=c*3.4-.03; }
   c*=pow_;
   float N=mix(.08,alb*(1.-metal*.3)*(.55+.45*n.z)+metal*.34,m)*.8; c=mix(c,N,neutral);
   c=1.-exp(-c*1.55); c=c/.80; c+=(h(v*611.+fract(time))-.5)*.022*(1.-neutral);
@@ -124,19 +141,32 @@ void main(){
     scratch: { height: (x) => { x.font = font(800, 104); x.fillText("LV 47", 256, 170); const r = rnd(9); for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) if (r() > .35) { x.beginPath(); x.arc(118 + i * 25, 262 + j * 25, 7.5, 0, 7); x.fill(); } x.lineWidth = 2.6; for (const [a, b, c, d] of [[70, 430, 300, 372], [330, 230, 452, 450], [90, 92, 170, 60], [250, 452, 440, 396]]) { x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2 + 14, (b + d) / 2 + 10, c, d); x.stroke(); } }, mask: plate, depth: 15 },
     small: { ink: (x) => { x.beginPath(); x.arc(256, 256, 17, 0, 7); x.fill(); }, height: (x) => { x.lineWidth = 7; x.beginPath(); x.arc(256, 256, 44, 0, 7); x.stroke(); rr(x, 84, 84, 90, 60, 8); rr(x, 338, 360, 96, 66, 8); rr(x, 90, 350, 60, 84, 8); rr(x, 356, 88, 70, 70, 34); }, mask: plate, depth: 9 },
     uv: { ink: (x) => { x.lineWidth = 27; x.beginPath(); x.moveTo(286, 116); x.lineTo(372, 116); x.quadraticCurveTo(396, 116, 396, 140); x.lineTo(396, 372); x.quadraticCurveTo(396, 396, 372, 396); x.lineTo(140, 396); x.quadraticCurveTo(116, 396, 116, 372); x.lineTo(116, 140); x.quadraticCurveTo(116, 116, 140, 116); x.lineTo(214, 116); x.stroke(); }, bead: 1, mask: plate, depth: 15 },
+    thread: { fn: (x, y) => { const R = screwR(y), s = (screwR(y + .06) - screwR(y - .06)) / .12; if (Math.abs(x) >= R) return [0, 0, 0]; const c = x / R, n = Math.hypot(1, s); return [c / n, -s / n, 1]; } },
+    pouch: { ink: (x) => { x.font = font(800, 50); x.fillText("EXP 06 / 2027", 256, 206); x.fillText("LOT 7K31", 256, 274); x.fillRect(104, 322, 304, 12); x.fillRect(104, 348, 210, 12); }, mask: (x) => { x.beginPath(); x.moveTo(50, 40); for (let i = 0; i < 24; i++) x.lineTo(50 + (i + .5) * 412 / 24, i % 2 ? 48 : 34); x.lineTo(462, 40); x.lineTo(462, 472); for (let i = 24; i > 0; i--) x.lineTo(50 + (i - .5) * 412 / 24, i % 2 ? 464 : 478); x.lineTo(50, 472); x.fill(); }, relief: 1 },
+    rubber: { height: (x) => { x.font = font(800, 92); x.fillText("LV 205", 256, 158); x.font = font(800, 62); x.fillText("48 26 7K", 256, 262); x.lineWidth = 9; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(84 + i * 41, 340); x.lineTo(100 + i * 41, 430); x.stroke(); } }, mask: plate, depth: -13 },
+    pcb: { ink: pads, height: (x) => { x.lineWidth = 6; const T = [[[118, 172], [118, 110], [206, 110]], [[166, 172], [166, 132], [300, 132], [330, 102]], [[142, 330], [142, 400], [232, 400]], [[190, 330], [190, 372], [330, 372], [368, 410]], [[260, 220], [330, 220], [352, 242]], [[260, 280], [320, 280], [352, 312]], [[424, 150], [424, 220]], [[392, 330], [392, 280], [430, 262]]]; T.forEach((l) => { x.beginPath(); l.forEach((q, i) => (i ? x.lineTo(...q) : x.moveTo(...q))); x.stroke(); }); x.fillStyle = "#000"; pads(x, 5); }, mask: plate, depth: 5 },
+    hidden: { ink: (x) => matrix(x, 196, 206, 208, 14, 808), print: (x) => { x.font = font(800, 62); x.textAlign = "left"; x.fillText("SERIES 4", 84, 116); x.fillRect(84, 164, 300, 12); x.fillRect(84, 190, 220, 12); for (let i = 0; i < 4; i++) x.fillRect(84, 252 + i * 34, [70, 54, 78, 46][i], 12); x.lineWidth = 6; x.strokeRect(68, 66, 376, 380); }, mask: plate },
   };
+  // a machine screw, seen from the side: radius at each height, in mm
+  function screwR(y) { if (y < -27 || y > 26) return 0; if (y > 17) return 13 - Math.max(0, y - 25); if (y > 13.5) return 8.6; const k = Math.abs((((y + 27) / 3) % 1) * 2 - 1); return Math.min(6.7 + 2 * k, 5.6 + (y + 27) * 1.1); }
+  function pads(x, grow = 0) { const g = grow; for (let i = 0; i < 6; i++) { x.fillRect(110 + i * 24 - g / 2, 172 - g, 14 + g, 44 + 2 * g); x.fillRect(110 + i * 24 - g / 2, 288 - g, 14 + g, 44 + 2 * g); } for (const [a, b, w, h] of [[206, 92, 46, 36], [352, 232, 36, 46], [352, 300, 36, 46], [232, 382, 46, 36], [404, 96, 40, 54]]) x.fillRect(a - g, b - g, w + 2 * g, h + 2 * g); for (const [a, b, R] of [[330, 102, 15], [368, 410, 17], [430, 262, 13], [96, 96, 14], [418, 420, 14]]) { x.beginPath(); x.arc(a, b, R + g, 0, 7); x.fill(); } }
+  // wrinkles of the foil
+  function wrinkles() { const r = rnd(31), G = Array.from({ length: 4096 }, r), o = new Float32Array(N * N), at = (i, j) => G[((j & 63) * 64 + (i & 63))], n = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); return (at(i, j) * (1 - f) + at(i + 1, j) * f) * (1 - g) + (at(i, j + 1) * (1 - f) + at(i + 1, j + 1) * f) * g; }; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const a = x / 78 + y / 210, b = y / 92 - x / 260; o[y * N + x] = 26 * (1 - Math.abs(2 * n(a, b) - 1)) + 11 * (1 - Math.abs(2 * n(a * 2.3 + 9, b * 1.9 + 4) - 1)) + 2.5 * n(a * 6, b * 6); } return blur(o, 2); }
   function partTex(id) {
     if (texs[id]) return texs[id];
-    const P = PART[id], ink = layer(P.ink), mask = layer(P.mask), o = new Uint8Array(N * N * 4);
+    const P = PART[id], ink = layer(P.ink), mask = layer(P.mask), print = P.print && layer(P.print), o = new Uint8Array(N * N * 4);
     let H = null, k = P.depth || 0;
     if (P.height) { H = blur(layer(P.height), 3); k = -k; }
     if (P.bead) { H = blur(Float32Array.from(ink), 6); k = 8; }
     if (P.bevel) { H = blur(Float32Array.from(mask), 2); k = 5; }
+    if (P.relief) { H = wrinkles(); k = 1; }
     const edge = P.bevel ? blur(Float32Array.from(mask), 1, 1) : mask;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const i = y * N + x, j = ((N - 1 - y) * N + x) * 4; let nx = 0, ny = 0;
       if (H && x > 0 && y > 0 && x < N - 1 && y < N - 1) { nx = -(H[i + 1] - H[i - 1]) * k / 2; ny = (H[i + N] - H[i - N]) * k / 2; const l = Math.hypot(nx, ny, 1); nx /= l; ny /= l; }
-      o[j] = 128 + nx * 127; o[j + 1] = 128 + ny * 127; o[j + 2] = ink[i] * 255; o[j + 3] = edge[i] * 255;
+      let M1 = edge[i]; if (P.fn) { const q = P.fn((x / N - .5) * FIELD, (.5 - y / N) * FIELD); nx = q[0]; ny = q[1]; M1 = q[2]; }
+      if (print) nx = print[i] * 2 - 1;
+      o[j] = Math.max(0, Math.min(255, 128 + nx * 127)); o[j + 1] = 128 + ny * 127; o[j + 2] = ink[i] * 255; o[j + 3] = M1 * 255;
     }
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, o); gl.generateMipmap(gl.TEXTURE_2D);
@@ -206,13 +236,18 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     codes: [[-16, 0, -.67, 0], [-3.6, 6, -.15, 0], [3.6, -6, .15, 0], [16, 0, .67, 0]], edges: [[-22, 20, 0, 0], [13, 13, 0, 0, 1], [-13, 13, 0, 0, 1], [20, -20, 0, 0]],
     print: [[-12, 10, 0, 0], [12, 10, 0, 0], [-10, -10, 0, 0], [12, -12, 0, 0]], laser: [[-10, 8, 0, 0], [10, 8, 0, 0], [0, -14, 0, 0], [6, -2, 0, 0, 2]],
     scratch: [[-14, 0, 0, 0], [14, -4, 0, 0], [-8, 11, -.6, 0], [10, 11, .6, 0]], small: [[0, 0, 0, 0, 2], [-16, 12, 0, 0], [16, -12, 0, 0]], uv: [[-17.5, 4, 0, 0, 3], [17.5, -4, 0, 0, 3], [0, -17.5, 0, 0, 3], [0, 4, 0, 0]],
+    thread: [[-22, 4, 0, 0, 1], [22, -6, 0, 0, 1], [-5, -8, -.6, .3], [4, 3, .5, -.3], [0, 21, 0, 0]], pouch: [[-15, 13, -.32, .1], [-5, -10, .12, -.25], [7, 12, .3, .2], [17, -8, -.14, .05]],
+    rubber: [[-16, 0, 0, 0], [15, -12, 0, 0], [-9, 12, -.58, 0], [11, 12, .58, 0]], pcb: [[-14, 7, 0, 0], [14, 0, 0, 0], [-9, -7, 0, 0], [4, 16, 0, 0]], hidden: [[-2, 2, 0, 0, 3], [12, -10, 0, 0, 3], [6, 4, 0, 0, 3], [-18, -12, 0, 0]],
   };
+  // height of the surface above the table plane, and of its underside
+  const topAt = (q) => st.app === "codes" ? -24 + Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" && q[4] !== 1 ? -13 + Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : 0;
+  const underAt = (q) => st.app === "codes" ? -24 - Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" ? -13 - Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : -8;
   const lift = () => st.app === "small" && !["spot", "back"].includes(st.shown) ? 34 : 0;
   function rays() {
-    const out = [], L = st.shown, z = lift(), matte = st.app === "print" || st.app === "small", white = [1, .97, .9], lost = [1, .4, .16], uvc = [.5, .25, 1], lens = (p) => [p[0] * .12, p[1] * .12, 139];
+    const out = [], L = st.shown, z = lift(), matte = ["print", "small", "hidden"].includes(st.app), white = [1, .97, .9], lost = [1, .4, .16], uvc = [.5, .25, 1], lens = (p) => [p[0] * .12, p[1] * .12, 139];
     PTS[st.app].forEach((q, i) => {
-      const s = st.app === "codes" ? -24 + Math.sqrt(576 - q[0] * q[0]) : 0, p = [q[0], q[1], s], kind = q[4] || 0;
-      if (L === "back") { if (kind === 1) out.push([[p[0], p[1], -25], p, lens(p), white, white]); else out.push([[p[0], p[1], -25], [p[0], p[1], st.app === "codes" ? -48 + 24 - Math.sqrt(576 - q[0] * q[0]) + 0 : -8], null, lost, lost]); return; }
+      const s = topAt(q), p = [q[0], q[1], s], kind = q[4] || 0;
+      if (L === "back") { if (kind === 1) out.push([[p[0], p[1], -25], p, lens(p), white, white]); else out.push([[p[0], p[1], -25], [p[0], p[1], underAt(q)], null, lost, lost]); return; }
       if (kind === 1) return;
       let n = norm([q[2], q[3], Math.sqrt(1 - q[2] * q[2] - q[3] * q[3])]), r = [2 * n[0] * n[2], 2 * n[1] * n[2], 2 * n[2] * n[2] - 1], src, ok = false;
       const near = (a) => [Math.cos(a), Math.sin(a)], az = Math.abs(r[0]) + Math.abs(r[1]) > .02 ? Math.atan2(r[1], r[0]) : Math.atan2(q[1], q[0]) + (i % 2 ? 0 : .5);
@@ -255,9 +290,11 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     // part
     const lit = .95;
     if (st.app === "codes") { d(M.can, 0, [.5, .54, .6]); }
+    else if (st.app === "thread") d(M.screw, 0, L === "back" ? [.13, .14, .16] : uvL ? [.26, .24, .38] : [.58, .62, .68]);
+    else if (st.app === "pouch") d(M.pillow, 1, [1, 1, 1], 1, lit);
     else if (st.app === "edges") for (let i = 0; i < 9; i++) d(M.flat, 1, [1, 1, 1], 1, i === 8 ? lit : .3, [0, 0, -4 + i * .5]);
-    else d(st.app === "print" ? M.block : M.thin, 0, { print: [.62, .5, .36], laser: [.5, .54, .6], scratch: [.46, .5, .56], small: [.12, .14, .18], uv: [.36, .39, .45] }[st.app]);
-    if (st.app === "codes") d(M.canTop, 1, [1, 1, 1], 1, lit); else if (st.app !== "edges") d(M.flat, 1, [1, 1, 1], 1, lit);
+    else d(st.app === "print" || st.app === "hidden" ? M.block : M.thin, 0, { print: [.62, .5, .36], laser: [.5, .54, .6], scratch: [.46, .5, .56], small: [.12, .14, .18], uv: [.36, .39, .45], rubber: [.07, .075, .085], pcb: [.08, .3, .2], hidden: [.62, .6, .56] }[st.app]);
+    if (st.app === "codes") d(M.canTop, 1, [1, 1, 1], 1, lit); else if (!["edges", "thread", "pouch"].includes(st.app)) d(M.flat, 1, [1, 1, 1], 1, lit);
     const E = (me, k = 1) => d(me, 2, lc.map((c) => .1 + c * k * on), 1, on, z);
     if (L === "ring" || uvL) { d(M.ringB, 0, uvL ? [.34, .32, .46] : alu, 1, on, z); E(M.ringF); if (uvL) d(M.filter, 0, [.95, .62, .12]); }
     if (L === "low") { d(M.barB, 0, alu, 1, on, z); E(M.barF); }
@@ -279,6 +316,9 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
   }
   // curved label on the can: a strip that follows the surface, textured from above
   M.canTop = mesh((() => { const o = []; for (let i = 0; i < 48; i++) { const a = -1.5 + i / 48 * 3, b = -1.5 + (i + 1) / 48 * 3, P = (t, y) => [24.1 * Math.sin(t), y, -24 + 24.1 * Math.cos(t)]; quad(o, P(a, -26.4), P(b, -26.4), P(b, 26.4), P(a, 26.4)); } return o; })());
+
+  M.screw = mesh(xf(lathe((() => { const o = [[0, -26.99]]; for (let y = -26.99; y <= 13.5; y += .75) o.push([screwR(y), y]); o.push([8.6, 13.6], [8.6, 17], [13, 17.01], [13, 25], [12, 26], [0, 26]); return o; })(), 56), ([x, y, z], w) => [x, z, -y - (w ? 13 : 0)]));
+  M.pillow = mesh((() => { const o = [], n = 28, P = (i, j) => { const u = i / n * 2 - 1, v = j / n * 2 - 1; return [u * 32, v * 32, 7 * Math.max(0, 1 - (u / .82) ** 2) * Math.max(0, 1 - (v / .86) ** 2) - 6]; }; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) quad(o, P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)); return o; })());
 
   let W = 0, H = 0, C = 0;
   function size() { const d = Math.min(devicePixelRatio || 1, 1.75), a = sceneC.getBoundingClientRect(), b = camC.getBoundingClientRect(); W = Math.max(2, Math.round(a.width * d)); H = Math.max(2, Math.round(a.height * d)); C = Math.max(2, Math.round(b.width * d)); sceneC.width = W; sceneC.height = H; camC.width = camC.height = C; glc.width = Math.max(W, C); glc.height = Math.max(H, C); dirty = true; }
