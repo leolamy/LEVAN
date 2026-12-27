@@ -42,7 +42,7 @@ export const apps: App[] = [
   {
     id: "pouch", name: "Date on a foil pouch", h: "Print on wrinkled foil", start: "ring",
     p: "Each wrinkle reflects light in a different direction, so a small light leaves random bright spots over the text. A dome lights all the wrinkles from everywhere, and the foil becomes one even background.",
-    tip: "Flatten the pouch a little when you can. Deep folds stay darker, even under a dome.",
+    tip: "Mount the dome close, and keep the text away from the center: the camera opening can leave a dark spot.",
     alt: ["Date code on a wrinkled foil pouch under a ring light, broken up by bright and dark patches", "The same date code under a dome light, dark on an even bright foil"],
     r: {
       back: ["n", "Foil blocks the light. You only see the outline."],
@@ -102,7 +102,7 @@ export const apps: App[] = [
   {
     id: "laser", name: "Laser mark on metal", h: "Laser marking on flat metal", start: "ring",
     p: "Flat polished metal is a mirror. A coaxial light sends light down the camera axis, so the metal reflects it straight back and turns bright. The rough laser mark scatters the light and stays dark.",
-    tip: "Keep the part level. A small tilt sends the reflection away from the lens.",
+    tip: "Keep the part level. If the metal is not perfectly flat, compare with a dome.",
     alt: ["Laser-marked code on polished metal under a ring light, with a dark center and bright reflections at the corners", "The same code under a coaxial light, dark on an even bright background"],
     r: {
       back: ["n", "Metal blocks the light. The mark is on the wrong side."],
@@ -117,7 +117,7 @@ export const apps: App[] = [
   {
     id: "pcb", name: "Circuit board pads", h: "Pads on a circuit board", start: "ring",
     p: "Bare metal pads are small flat mirrors. A coaxial light makes them all bright at the same time, while the board around them stays dark, so position and missing pads are easy to check.",
-    tip: "Solder joints are curved, not flat. For those, compare with a dome.",
+    tip: "Red light makes copper stand out from a green board. Solder joints are curved: compare with a dome.",
     alt: ["Circuit board under a ring light, with some pads bright and others dark", "The same board under a coaxial light, with all the pads bright on a dark board"],
     r: {
       back: ["n", "The board blocks the light. The pads are hidden."],
@@ -147,7 +147,7 @@ export const apps: App[] = [
   {
     id: "rubber", name: "Raised text on rubber", h: "Raised text on black rubber", start: "ring",
     p: "Black on black gives the camera nothing to read: text and background have the same color. Light from a low angle catches the sides of the raised letters and leaves the flat rubber dark.",
-    tip: "Black rubber absorbs a lot of light. Plan for a strong light or a strobe on a fast line.",
+    tip: "Rough or curved rubber, like a tire? Combine several pictures, each lit from a different side.",
     alt: ["Raised letters on black rubber under a ring light, almost invisible", "The same letters under low-angle bar lights, with bright outlines on black"],
     r: {
       back: ["n", "Rubber blocks the light. The text is hidden."],
@@ -166,7 +166,7 @@ export const apps: App[] = [
     alt: ["A small contact pin in a dark assembly, dim under a distant ring light", "The same pin under a spot light, bright against a dark background"],
     r: {
       back: ["n", "The pin does not cross the outline, so it stays hidden."],
-      ring: ["n", "Too far away: the light spreads out and the picture is dim."],
+      ring: ["o", "A strong ring with a narrow beam can reach, but it lights the whole scene."],
       dome: ["n", "A dome must sit close to the part. From here, it is too weak."],
       coax: ["n", "Made for short distances. Little light comes back from here."],
       low: ["n", "The bars are too far away to light the pin."],

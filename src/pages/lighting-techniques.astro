@@ -70,7 +70,7 @@ const ld = [
     {apps.map((a) => (
       <article class="ap" id={a.id}>
         <div class="ap-pics">
-          <figure><img src={`/img/lab/${a.id}-1.webp`} alt={a.alt[0]} width="440" height="440" loading="lazy"><figcaption>{light(a.start).name}</figcaption></figure>
+          <figure class={a.r[a.start][0] === "o" ? "mid" : ""}><img src={`/img/lab/${a.id}-1.webp`} alt={a.alt[0]} width="440" height="440" loading="lazy"><figcaption>{light(a.start).name}</figcaption></figure>
           <figure class="good"><img src={`/img/lab/${a.id}-2.webp`} alt={a.alt[1]} width="440" height="440" loading="lazy"><figcaption>{best(a).name}</figcaption></figure>
         </div>
         <div>

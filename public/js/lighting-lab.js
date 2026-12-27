@@ -29,7 +29,7 @@
   let switchT = -9, dirty = true, kick = () => {};
   function set(app, light) {
     const changed = app !== st.app;
-    if (changed) { st.app = app; st.light = light || DATA.apps[app].start; st.shown = st.light; switchT = now() - .3; }
+    if (changed) { st.app = app; if (light) st.light = light; st.shown = st.light; switchT = now() - .3; } // a new part keeps the light in use
     else if (light && light !== st.light) { st.light = light; switchT = now(); }
     texts(); dirty = true; kick();
   }
@@ -113,7 +113,7 @@ void main(){
   if(light==0){ c=m>.5?.025:.93; c=mix(.93,.025,m); }
   else if(light==6){ c=.02; if(app==6) c+=ink*(.8+.25*ns(p*.7))+.05*exp(-3.*(1.-ink)); if(app==11) c+=ink*(.85+.15*g)*(1.-.8*t.r); }
   else {
-    float far=app==5?(light==5?1.:.2):1.;
+    float far=app==5?(light==5?1.:light==1?.38:.2):1.;
     c=(alb*(1.-metal*.6)*diff(light,p,n)+metal*spec(light,p,r,rough)*(1.-(app==0?ink*(light==2?.9:.3):0.)))*far+.012;
     float bg=light==4?.02:.05; c=mix(bg,c,m);
   }
