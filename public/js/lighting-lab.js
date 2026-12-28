@@ -247,9 +247,12 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
   // height of the surface above the table plane, and of its underside
   const topAt = (q) => st.app === "codes" ? -24 + Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" && q[4] !== 1 ? -13 + Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : 0;
   const underAt = (q) => st.app === "codes" ? -24 - Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" ? -13 - Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : -8;
+  // dome and skylight: the lens sits just above the camera opening (69 and 46 mm); elsewhere it stays at 139 mm
+  const camGoal = (L) => ({ dome: -65, sky: -88 }[L] || 0) + (["dome", "sky"].includes(L) && st.app === "small" ? 34 : 0);
+  let camZ = 0, camT = 0;
   const lift = () => st.app === "small" && !["spot", "back"].includes(st.shown) ? 34 : 0;
   function rays() {
-    const out = [], L = st.shown, z = lift(), matte = ["print", "small", "hidden"].includes(st.app), white = [1, .97, .9], lost = [1, .4, .16], uvc = [.5, .25, 1], lens = (p) => [p[0] * .12, p[1] * .12, 139];
+    const out = [], L = st.shown, z = lift(), matte = ["print", "small", "hidden"].includes(st.app), white = [1, .97, .9], lost = [1, .4, .16], uvc = [.5, .25, 1], lens = (p) => [p[0] * .12, p[1] * .12, 139 + camZ];
     PTS[st.app].forEach((q, i) => {
       const s = topAt(q), p = [q[0], q[1], s], kind = q[4] || 0;
       if (L === "back") { if (kind === 1) out.push([[p[0], p[1], -25], p, lens(p), white, white]); else out.push([[p[0], p[1], -25], [p[0], p[1], underAt(q)], null, lost, lost]); return; }
@@ -292,7 +295,7 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     const d = (me, mode, col, alpha = 1, glow = on, off = [0, 0, 0]) => { gl.uniform1f(u.mode, mode); gl.uniform3fv(u.col, col); gl.uniform1f(u.alpha, alpha); gl.uniform1f(u.glow, glow); gl.uniform3fv(u.off, off); go(me); };
     const alu = [.56, .6, .68], dark = [.15, .18, .24], z = [0, 0, lift() * (L === "spot" ? 0 : 1)], beam = (me, a, top) => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); d(me, 5, [top, 0, 0], a * on, on, z); gl.depthMask(true); gl.disable(gl.BLEND); };
     d(M.floor, 4, [0, 0, 0]);
-    d(M.cam, 0, alu); d(M.lens, 0, dark); d(M.glass, 2, [.1, .16, .3]);
+    const cz = [0, 0, camZ]; d(M.cam, 0, alu, 1, on, cz); d(M.lens, 0, dark, 1, on, cz); d(M.glass, 2, [.1, .16, .3], 1, on, cz);
     // part
     const lit = .95;
     if (st.app === "codes") { d(M.can, 0, [.5, .54, .6]); }
@@ -336,6 +339,7 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     if (calm) { st.shown = st.light; st.pow = 1; }
     else if (st.shown !== st.light) { st.pow = Math.max(0, 1 - e / .16); if (st.pow <= 0) { st.shown = st.light; switchT = t; } dirty = true; }
     else { const k = Math.min(1, Math.max(0, (t - switchT) / .5)); if (st.pow !== k || k < 1) dirty = true; st.pow = k * k * (3 - 2 * k); if (k >= 1) st.pow = 1; }
+    const goal = camGoal(st.light); camZ = calm ? goal : camZ + (goal - camZ) * (1 - Math.exp(-Math.min(.1, t - camT) * 9)); camT = t;
     if (!view.touched && !calm) view.yaw = -.62 + Math.sin(t * .25) * .22;
     if (dirty || t - lastCam > .12) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); camPass(C, C, 0, calm ? 0 : t); c2.drawImage(glc, 0, glc.height - C, C, C, 0, 0, C, C); lastCam = t;
