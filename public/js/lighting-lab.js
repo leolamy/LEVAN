@@ -7,7 +7,7 @@
   if (!lab) return;
   const DATA = JSON.parse(document.getElementById("labData").textContent);
   const $ = (s) => lab.querySelector(s), $$ = (s) => [...lab.querySelectorAll(s)];
-  const LI = ["back", "ring", "dome", "coax", "low", "spot", "uv", "sky"], AI = ["codes", "edges", "print", "laser", "scratch", "small", "uv", "thread", "pouch", "rubber", "pcb", "hidden"];
+  const LI = ["back", "ring", "dome", "coax", "low", "spot", "uv", "sky"], AI = ["codes", "edges", "print", "laser", "scratch", "hole", "uv", "thread", "pouch", "rubber", "pcb", "hidden"];
   const st = { app: "codes", light: "ring", shown: "ring", pow: 1 };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reveal = document.getElementById("labBest");
@@ -82,7 +82,7 @@ float spec(int L, vec2 p, vec3 r, float b){
   if(L==2){ vec3 c=vec3(p,-6.); float B=dot(c,r),C=dot(c,c)-62.*62.; vec3 q=c+r*(-B+sqrt(max(B*B-C,0.))); float o=smoothstep(8.5-b*8.,10.5+b*30.,length(q.xy)+step(q.z,0.)*50.); return smoothstep(-.12-b,.05+b,r.z)*mix(1.,o,app==0?.1:app==1?.4:app==8?.2:1.-b*1.4)*.98; }
   if(L==3){ float a=acos(clamp(r.z,-1.,1.)); return (1.-smoothstep(.09,.16+b*1.3,a))*1.0/(1.+b*1.2); }
   if(L==4){ float el=atan(r.z,length(r.xy)); float az=atan(r.y,r.x); float w=.07+b*1.1; return exp(-pow((el-.3)/(.17+w),2.))*(.62+.38*cos(az*4.))*2.0/(1.+b*1.6); }
-  if(L==5){ vec3 s=normalize(vec3(.52,-.3,.8)); float c=acos(clamp(dot(r,s),-1.,1.)); return exp(-pow(c/(.07+b*.9),2.))*4.*k; }
+  if(L==5){ vec3 s=app==5?vec3(.158,-.052,.986):normalize(vec3(.52,-.3,.8)); float c=acos(clamp(dot(r,s),-1.,1.)); return exp(-pow(c/(.07+b*.9),2.))*4.*k; }
   if(L==7){ vec2 q=p+r.xy/e*38.; float w=2.+b*60.,s=max(abs(q.x),abs(q.y)); float o=smoothstep(9.-b*8.,11.+b*30.,length(q)); return (1.-smoothstep(88.-w,88.+w,s))*step(0.,r.z)*mix(1.,o,app==0?.1:app==1?.4:app==8?.2:1.-b*1.4)*.98; }
   return 0.; }
 float diff(int L, vec2 p, vec3 n){
@@ -91,7 +91,16 @@ float diff(int L, vec2 p, vec3 n){
   if(L==7) return .92*(.5+.5*n.z);
   if(L==3) return .5*n.z*n.z;
   if(L==4){ float s=0.; for(int i=0;i<4;i++){float a=float(i)*1.5708; vec3 l=vec3(66.*cos(a)-p.x,66.*sin(a)-p.y,16.); s+=max(dot(n,normalize(l)),0.)*2100./dot(l,l);} return s*.62; }
+  if(L==5&&app==5) return 1.1*max(dot(n,vec3(.158,-.052,.986)),0.)*(1.-smoothstep(14.,21.,length(p)));
   if(L==5) return max(dot(n,normalize(vec3(.52,-.3,.8))),0.)*1.45*exp(-dot(p,p)/700.);
+  return 0.; }
+// light that gets down the hole (radius 12, depth 40) to a point q at depth d
+float into(vec2 q, vec2 k, float d){ return 1.-smoothstep(11.4,12.6,length(q+k*d)); }
+float deep(int L, vec2 q, float d){
+  if(L==1){ float s=0.; for(int i=0;i<24;i++){float a=float(i)*.2618; s+=into(q,(vec2(31.*cos(a),31.*sin(a))-q)/(95.+d),d);} return s/24.*9025./((95.+d)*(95.+d)); }
+  if(L==2||L==7){ float s=0.,o=L==2?14./(69.+d):14./(38.+d); for(int i=0;i<12;i++){float a=float(i)*.5236; vec2 u=vec2(cos(a),sin(a)); for(int j=0;j<6;j++){float k=o+.06*(float(j)+.5); s+=into(q,u*k,d)*k*.06;}} return s*.1667; }
+  if(L==3) return .62*(1.-smoothstep(8.,12.,length(q)));
+  if(L==5) return 1.05*(1.-smoothstep(10.2,13.8,length(q+vec2(.16,-.053)*d)))+.3*d/40.;
   return 0.; }
 void main(){
   vec2 p=(v-.5)*${FIELD}.; vec4 t=texture2D(T,v); float ink=t.b, m=smoothstep(.4,.6,t.a);
@@ -102,7 +111,7 @@ void main(){
   if(app==2){ alb=mix(.8+.06*g,.05,ink); rough=.8; metal=.03; }
   if(app==3){ nn+=vec2(0.,(br-.5)*.02); alb=mix(.05,.24,ink); rough=mix(.03,.6,ink); metal=mix(.86,.1,ink); }
   if(app==4){ nn+=vec2(0.,(br-.5)*.05); alb=.07; rough=light==4?.17:.07; metal=.85; }
-  if(app==5){ alb=mix(.09+.04*g,.62,ink); rough=mix(.5,.2,ink); metal=mix(.05,.55,ink); }
+  if(app==5){ nn+=vec2(0.,(br-.5)*.05); alb=mix(.46+.05*g,.05,ink); rough=.55; metal=.12; }
   if(app==6){ alb=.42+.05*g-.02*ink; rough=mix(.5,.09,ink); metal=mix(.05,.16,ink); }
   if(app==7){ nn.y+=(br-.5)*.03; alb=.12; rough=.12; metal=.8; }
   if(app==8){ alb=mix(.2,.03,ink); rough=mix(.1,.5,ink); metal=mix(.82,.04,ink); }
@@ -115,11 +124,17 @@ void main(){
   if(light==0){ c=m>.5?.025:.93; c=mix(.93,.025,m); }
   else if(light==6){ c=.02; if(app==6) c+=ink*(.8+.25*ns(p*.7))+.05*exp(-3.*(1.-ink)); if(app==11) c+=ink*(.85+.15*g)*(1.-.8*t.r); }
   else {
-    float far=app==5?(light==5?1.:light==1?.38:.2):1.;
-    c=(alb*(1.-metal*.6)*diff(light,p,n)+metal*spec(light,p,r,rough)*(1.-(app==0?ink*(light==2||light==7?.9:.3):0.)))*far+.012;
+    c=(alb*(1.-metal*.6)*diff(light,p,n)+metal*spec(light,p,r,rough)*(1.-(app==0?ink*(light==2||light==7?.9:.3):0.)))+.012;
     float bg=light==4?.02:.05; c=mix(bg,c,m);
   }
   if(light==4&&m>.5){ if(app==3) c=c*2.6-.02; if(app==4) c=c*2.1-.05; if(app==9) c=c*3.4-.03; }
+  float hz=length(p), well=0.;
+  if(app==5&&hz<12.2){ // look down the hole: bore wall, then the screw at the bottom
+    float d=139.*(12./max(hz,.1)-1.); vec2 q=p*(139.+min(d,40.))/139.; float a=0.;
+    if(d<40.){ a=(.3+.1*ns(vec2(d*3.,2.)))*(light==5?.55:.5)*deep(light,q*.97,d)*(1.-.4*d/40.)+(light==4||light==6?0.:.2*exp(-d/5.)); alb=.12; }
+    else { float r2=length(q); vec2 h2=abs(q); float hex=max(h2.x*.866+h2.y*.5,h2.y), head=1.-smoothstep(9.3,9.6,r2), sock=1.-smoothstep(4.2,4.45,hex);
+      alb=mix(.05,mix(.62+.06*ns(q*vec2(2.,9.))-.16*smoothstep(8.3,9.3,r2),.04,sock),head); a=alb*deep(light,q,40.); }
+    well=1.-smoothstep(11.8,12.2,hz); if(light!=0) c=mix(c,a+.012,well); metal=0.; }
   c*=pow_;
   float N=mix(.08,alb*(1.-metal*.3)*(.55+.45*n.z)+metal*.34,m)*.8; c=mix(c,N,neutral);
   c=1.-exp(-c*1.55); c=c/.80; c+=(h(v*611.+fract(time))-.5)*.022*(1.-neutral);
@@ -141,7 +156,7 @@ void main(){
     print: { ink: (x) => { x.font = font(800, 58); x.fillText("LOT 2047", 256, 122); x.font = font(600, 32); x.fillText("USE BY 11 / 2027", 256, 180); matrix(x, 84, 232, 176, 14, 77); x.fillRect(300, 236, 130, 14); x.fillRect(300, 268, 96, 14); x.fillRect(300, 300, 118, 14); x.fillRect(300, 332, 74, 14); x.lineWidth = 6; x.strokeRect(300, 366, 130, 40); }, mask: plate },
     laser: { ink: (x) => { matrix(x, 116, 92, 280, 16, 4242); x.font = font(700, 40); x.fillText("SN 0418-77", 256, 424); }, mask: plate },
     scratch: { height: (x) => { x.font = font(800, 104); x.fillText("LV 47", 256, 170); const r = rnd(9); for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) if (r() > .35) { x.beginPath(); x.arc(118 + i * 25, 262 + j * 25, 7.5, 0, 7); x.fill(); } x.lineWidth = 2.6; for (const [a, b, c, d] of [[70, 430, 300, 372], [330, 230, 452, 450], [90, 92, 170, 60], [250, 452, 440, 396]]) { x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2 + 14, (b + d) / 2 + 10, c, d); x.stroke(); } }, mask: plate, depth: 15 },
-    small: { ink: (x) => { x.beginPath(); x.arc(256, 256, 17, 0, 7); x.fill(); }, height: (x) => { x.lineWidth = 7; x.beginPath(); x.arc(256, 256, 44, 0, 7); x.stroke(); rr(x, 84, 84, 90, 60, 8); rr(x, 338, 360, 96, 66, 8); rr(x, 90, 350, 60, 84, 8); rr(x, 356, 88, 70, 70, 34); }, mask: plate, depth: 9 },
+    hole: { ink: (x) => { for (const [a, b] of [[104, 104], [408, 104], [104, 408], [408, 408]]) { x.beginPath(); x.arc(a, b, 19, 0, 7); x.fill(); } }, height: (x) => { x.lineWidth = 5; x.beginPath(); x.arc(256, 256, 104, 0, 7); x.stroke(); for (const [a, b] of [[104, 104], [408, 104], [104, 408], [408, 408]]) { x.beginPath(); x.arc(a, b, 25, 0, 7); x.stroke(); } }, mask: plate, depth: 6 },
     uv: { ink: (x) => { x.lineWidth = 27; x.beginPath(); x.moveTo(286, 116); x.lineTo(372, 116); x.quadraticCurveTo(396, 116, 396, 140); x.lineTo(396, 372); x.quadraticCurveTo(396, 396, 372, 396); x.lineTo(140, 396); x.quadraticCurveTo(116, 396, 116, 372); x.lineTo(116, 140); x.quadraticCurveTo(116, 116, 140, 116); x.lineTo(214, 116); x.stroke(); }, bead: 1, mask: plate, depth: 15 },
     thread: { fn: (x, y) => { const R = screwR(y), s = (screwR(y + .06) - screwR(y - .06)) / .12; if (Math.abs(x) >= R) return [0, 0, 0]; const c = x / R, n = Math.hypot(1, s); return [c / n, -s / n, 1]; } },
     pouch: { ink: (x) => { x.font = font(800, 50); x.fillText("EXP 06 / 2027", 256, 206); x.fillText("LOT 7K31", 256, 274); x.fillRect(104, 322, 304, 12); x.fillRect(104, 348, 210, 12); }, mask: (x) => { x.beginPath(); x.moveTo(50, 40); for (let i = 0; i < 24; i++) x.lineTo(50 + (i + .5) * 412 / 24, i % 2 ? 48 : 34); x.lineTo(462, 40); x.lineTo(462, 472); for (let i = 24; i > 0; i--) x.lineTo(50 + (i - .5) * 412 / 24, i % 2 ? 464 : 478); x.lineTo(50, 472); x.fill(); }, relief: 1 },
@@ -199,12 +214,13 @@ void main(){
   const domeP = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * 1.35; domeP.push([64 * Math.cos(a), 6 + 64 * Math.sin(a)]); }
   const bar = (o) => { for (let i = 0; i < 4; i++) o.v.push(...xf(o.s, (p, w) => { let q = rotY(-.3)(p); if (w) q = add(q, [68, 0, 17]); return rotZ(i * Math.PI / 2)(q); })); return o.v; };
   const sdir = norm([.52, -.3, .8]);
-  const toSpot = (p, w) => { const z = sdir, x = norm(cross([0, 0, 1], z)), y = cross(z, x); const q = [0, 1, 2].map((i) => x[i] * p[0] + y[i] * p[1] + z[i] * p[2]); return w ? add(q, sdir, 168) : q; };
+  const steep = norm([.158, -.052, .986]); // the spot stands right beside the lens to look down a hole
+  const toSpot = (p, w, z = sdir) => { const x = norm(cross([0, 0, 1], z)), y = cross(z, x); const q = [0, 1, 2].map((i) => x[i] * p[0] + y[i] * p[1] + z[i] * p[2]); return w ? add(q, z, 168) : q; }, toHole = (p, w) => toSpot(p, w, steep);
   Object.assign(M, {
     cam: mesh([...box(-17, -17, 168, 17, 17, 214), ...box(-6, -6, 214, 6, 6, 220)]),
     lens: mesh(lathe([[0, 140], [12.5, 140], [12.5, 152], [14.5, 152], [14.5, 164], [11, 164], [11, 168]])),
     glass: mesh(lathe([[0, 139.6], [9.5, 139.6]])), filter: mesh(lathe([[0, 136], [14, 136], [14, 139.4], [0, 139.4]])),
-    ringB: mesh(lathe([[21, 96], [21, 107], [42, 107], [42, 96]])), ringF: mesh(lathe([[21, 95.6], [42, 95.6]])), ringBeam: mesh(lathe([[42, 95], [40, 0]])),
+    ringB: mesh(lathe([[21, 96], [21, 107], [42, 107], [42, 96]])), ringF: mesh(lathe([[21, 95.6], [42, 95.6]])), ringBeam: mesh(lathe([[42, 95], [40, 0], [39, -60]])),
     domeS: mesh(lathe(domeP, 64)), domeR: mesh(lathe([[64, 2], [67, 2], [67, 8], [64, 8]])),
     skyB: mesh([...box(-88, -88, 38, 88, 88, 46, "xXyY"), ...lathe([[14, 46], [14, 38]], 40)]), skyF: mesh(holed(88, 14, 38, -1)),
     barB: mesh(bar({ v: [], s: box(0, -34, -6, 12, 34, 6) })), barF: mesh(bar({ v: [], s: box(-.4, -31, -4.2, 0, 31, 4.2, "x") })),
@@ -212,6 +228,8 @@ void main(){
     coaxS: mesh((() => { const o = []; quad(o, [-29, -29, 114], [29, -29, 62], [29, 29, 62], [-29, 29, 114]); return o; })()), coaxBeam: mesh(box(-29, -29, 0, 29, 29, 62, "xXyY")),
     backB: mesh(box(-54, -54, -34, 54, 54, -26)), backF: mesh(box(-50, -50, -26, 50, 50, -25.7, "Z")),
     spotB: mesh(xf(lathe([[0, 0], [10, 0], [12, 4], [12, 46], [0, 46]], 40), toSpot)), spotF: mesh(xf(lathe([[0, -.4], [9, -.4]], 40), toSpot)), spotBeam: mesh(xf(lathe([[9, 0], [17, -168]], 48), toSpot)),
+    spotB2: mesh(xf(lathe([[0, 0], [9, 0], [11, 4], [11, 46], [0, 46]], 40), toHole)), spotF2: mesh(xf(lathe([[0, -.4], [8, -.4]], 40), toHole)), spotBeam2: mesh(xf(lathe([[8, 0], [10.6, -168], [10.6, -207]], 48), toHole)),
+    bore: mesh(lathe([[12, -.1], [12, -40]], 48)), head: mesh(lathe([[0, -39.5], [9.4, -39.5], [9.4, -42]], 40)), tall: mesh(box(-27.4, -27.4, -43, 27.4, 27.4, -.05, "xXyY")),
     floor: mesh(box(-260, -260, -40.2, 260, 260, -40, "Z")),
     flat: mesh(box(-32, -32, 0, 32, 32, .01, "Z")),
     block: mesh(box(-27.4, -27.4, -22, 27.4, 27.4, -.05, "xXyYz")), thin: mesh(box(-27.4, -27.4, -7, 27.4, 27.4, -.05, "xXyYz")),
@@ -240,7 +258,7 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
   const PTS = {
     codes: [[-16, 0, -.67, 0], [-3.6, 6, -.15, 0], [3.6, -6, .15, 0], [16, 0, .67, 0]], edges: [[-22, 20, 0, 0], [13, 13, 0, 0, 1], [-13, 13, 0, 0, 1], [20, -20, 0, 0]],
     print: [[-12, 10, 0, 0], [12, 10, 0, 0], [-10, -10, 0, 0], [12, -12, 0, 0]], laser: [[-10, 8, 0, 0], [10, 8, 0, 0], [0, -14, 0, 0], [6, -2, 0, 0, 2]],
-    scratch: [[-14, 0, 0, 0], [14, -4, 0, 0], [-8, 11, -.6, 0], [10, 11, .6, 0]], small: [[0, 0, 0, 0, 2], [-16, 12, 0, 0], [16, -12, 0, 0]], uv: [[-17.5, 4, 0, 0, 3], [17.5, -4, 0, 0, 3], [0, -17.5, 0, 0, 3], [0, 4, 0, 0]],
+    scratch: [[-14, 0, 0, 0], [14, -4, 0, 0], [-8, 11, -.6, 0], [10, 11, .6, 0]], hole: [[0, 0, 0, 0, 4], [-4, 2, 0, 0, 4], [4, -2, 0, 0, 4], [-19, 6, 0, 0], [19, -8, 0, 0]], uv: [[-17.5, 4, 0, 0, 3], [17.5, -4, 0, 0, 3], [0, -17.5, 0, 0, 3], [0, 4, 0, 0]],
     thread: [[-22, 4, 0, 0, 1], [22, -6, 0, 0, 1], [-5, -8, -.6, .3], [4, 3, .5, -.3], [0, 21, 0, 0]], pouch: [[-15, 13, -.32, .1], [-5, -10, .12, -.25], [7, 12, .3, .2], [17, -8, -.14, .05]],
     rubber: [[-16, 0, 0, 0], [15, -12, 0, 0], [-9, 12, -.58, 0], [11, 12, .58, 0]], pcb: [[-14, 7, 0, 0], [14, 0, 0, 0], [-9, -7, 0, 0], [4, 16, 0, 0]], hidden: [[-2, 2, 0, 0, 3], [12, -10, 0, 0, 3], [6, 4, 0, 0, 3], [-18, -12, 0, 0]],
   };
@@ -248,15 +266,23 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
   const topAt = (q) => st.app === "codes" ? -24 + Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" && q[4] !== 1 ? -13 + Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : 0;
   const underAt = (q) => st.app === "codes" ? -24 - Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" ? -13 - Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : -8;
   // dome and skylight: the lens (radius 12.5) sits in the camera opening (radius 14); a little closer for the rings too
-  const camGoal = (L) => ({ dome: -72, sky: -94, ring: -20, uv: -20 }[L] || 0) + (["dome", "sky", "ring", "uv", "coax"].includes(L) && st.app === "small" ? 34 : 0);
+  const camGoal = (L) => ({ dome: -72, sky: -94, ring: -20, uv: -20 }[L] || 0);
   let camZ = 0, camT = 0;
-  const lift = () => st.app === "small" && !["spot", "back"].includes(st.shown) ? 34 : 0;
   function rays() {
-    const out = [], L = st.shown, z = lift(), matte = ["print", "small", "hidden"].includes(st.app), white = [1, .97, .9], lost = [1, .4, .16], uvc = [.5, .25, 1], lens = (p) => [p[0] * .12, p[1] * .12, 139 + camZ];
+    const out = [], L = st.shown, z = 0, matte = ["print", "hole", "hidden"].includes(st.app), white = [1, .97, .9], lost = [1, .4, .16], uvc = [.5, .25, 1], lens = (p) => [p[0] * .12, p[1] * .12, 139 + camZ];
     PTS[st.app].forEach((q, i) => {
       const s = topAt(q), p = [q[0], q[1], s], kind = q[4] || 0;
-      if (L === "back") { if (kind === 1) out.push([[p[0], p[1], -25], p, lens(p), white, white]); else out.push([[p[0], p[1], -25], [p[0], p[1], underAt(q)], null, lost, lost]); return; }
+      if (L === "back") { const y0 = st.app === "hole" ? -45 : -25; if (kind === 1) out.push([[p[0], p[1], -25], p, lens(p), white, white]); else out.push([[p[0], p[1], y0 - (y0 < -30 ? 12 : 0)], [p[0], p[1], y0 < -30 ? -43 : underAt(q)], null, lost, lost]); return; }
       if (kind === 1) return;
+      if (kind === 4) { // down the hole: does the light get past the rim?
+        const b = [q[0], q[1], -39.5], a = i * 2.2 + .5, at = (r, h) => [r * Math.cos(a), r * Math.sin(a), h];
+        const from = { ring: at(31, 95), uv: at(31, 95), dome: at(44, 48), sky: at(56, 38), coax: [q[0], q[1], 88 - q[0] * .9], low: [[67, 0, 17], [0, 67, 17], [-67, 0, 17]][i], spot: add([q[0], q[1], 0], steep, 166) }[L];
+        const k = 39.5 / (from[2] + 39.5), rim = add(b, sub(from, b), k), col = L === "uv" ? uvc : white;
+        if (L === "coax") out.push([[33, q[1], from[2]], from, null, white, white, 1]);
+        if (Math.hypot(rim[0], rim[1]) < 12) out.push([from, b, L === "uv" ? null : lens(b), col, white]);
+        else { const e = norm(sub(rim, from)); out.push([from, rim, L === "uv" ? null : add(rim, [e[0], e[1], -e[2]], 70), col, lost, 1, 1]); }
+        return;
+      }
       let n = norm([q[2], q[3], Math.sqrt(1 - q[2] * q[2] - q[3] * q[3])]), r = [2 * n[0] * n[2], 2 * n[1] * n[2], 2 * n[2] * n[2] - 1], src, ok = false;
       const near = (a) => [Math.cos(a), Math.sin(a)], az = Math.abs(r[0]) + Math.abs(r[1]) > .02 ? Math.atan2(r[1], r[0]) : Math.atan2(q[1], q[0]) + (i % 2 ? 0 : .5);
       if (L === "ring" || L === "uv") { const c = near(az); src = [c[0] * 31, c[1] * 31, 95 + z]; const h = add(p, r, (95 - s) / Math.max(r[2], .05)); const d = Math.hypot(h[0], h[1]); ok = d > 20 && d < 43 && r[2] > .1; if (ok) src = h; }
@@ -264,11 +290,11 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
       if (L === "sky") { const h = add(p, r, (38 + z - s) / Math.max(r[2], .05)), d = Math.hypot(h[0], h[1]); ok = r[2] > .1 && Math.max(Math.abs(h[0]), Math.abs(h[1])) < 86 && d > 9; const c = near(az), k = d <= 9 ? 26 : 80; src = ok ? h : [c[0] * k, c[1] * k, 38 + z]; }
       if (L === "coax") { src = [p[0], p[1], 88 - p[0] * .9 + z]; ok = r[2] > .97; }
       if (L === "low") { const a = Math.round(az / (Math.PI / 2)) * Math.PI / 2, c = near(a), sd = [-c[1], c[0]], t = p[0] * sd[0] + p[1] * sd[1]; src = [c[0] * 67 + sd[0] * t, c[1] * 67 + sd[1] * t, 17 + z]; ok = Math.abs(Math.atan2(r[2], Math.hypot(r[0], r[1])) - .3) < .35; }
-      if (L === "spot") { src = add([0, 0, 0], sdir, 168); ok = dot(r, sdir) > .96; }
+      if (L === "spot") { if (st.app === "hole") return; src = add([0, 0, 0], sdir, 168); ok = dot(r, sdir) > .96; }
       if (L === "uv") { const glow = kind === 3; out.push([src, p, glow ? lens(p) : null, uvc, [.45, .8, 1]]); return; }
       const scat = matte || kind === 2 || (st.app === "uv") ;
       if (L === "coax") { const e = [33, p[1], 88 - p[0] * .9 + z]; out.push([e, src, null, white, white, 1]); }
-      if (ok || scat) out.push([src, p, lens(p), white, white, st.app === "small" && L !== "spot" ? .4 : 1]);
+      if (ok || scat) out.push([src, p, lens(p), white, white]);
       else { const inn = norm(sub(p, src)), b = add(inn, n, -2 * dot(inn, n)); out.push([src, p, add(p, b, 96), white, lost, 1.25, 1]); }
     });
     return out;
@@ -277,7 +303,7 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
   /* ---------- drawing ---------- */
   const view = { yaw: -.62, pitch: .3, drag: false, touched: false };
   function lookAt(asp) {
-    const tz = 70, dist = asp < 1.25 ? 470 : 445, cp = Math.cos(view.pitch), t = [0, 0, tz], eye = [dist * Math.sin(view.yaw) * cp, -dist * Math.cos(view.yaw) * cp, tz + dist * Math.sin(view.pitch)];
+    const tz = st.app === "hole" ? 52 : 70, dist = asp < 1.25 ? 470 : 445, cp = Math.cos(view.pitch), t = [0, 0, tz], eye = [dist * Math.sin(view.yaw) * cp, -dist * Math.cos(view.yaw) * cp, tz + dist * Math.sin(view.pitch)];
     const f = norm(sub(t, eye)), s = norm(cross(f, [0, 0, 1])), u = cross(s, f), F = 1 / Math.tan(.27), n = 20, g = 1600;
     const V = [s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0, -dot(s, eye), -dot(u, eye), dot(f, eye), 1], P = [F / asp, 0, 0, 0, 0, F, 0, 0, 0, 0, (g + n) / (n - g), -1, 0, 0, 2 * g * n / (n - g), 0], m = new Float32Array(16);
     for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let k = 0; for (let i = 0; i < 4; i++) k += P[i * 4 + r] * V[c * 4 + i]; m[c * 4 + r] = k; }
@@ -293,8 +319,8 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     gl.viewport(0, 0, w, h); gl.clearColor(.012, .025, .058, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
     gl.useProgram(meshP.p); gl.uniformMatrix4fv(u.m, false, m); gl.uniform3fv(u.eye, eye); gl.uniform3fv(u.lc, lc); gl.uniform1i(u.T, 0); gl.bindTexture(gl.TEXTURE_2D, skin);
     const d = (me, mode, col, alpha = 1, glow = on, off = [0, 0, 0]) => { gl.uniform1f(u.mode, mode); gl.uniform3fv(u.col, col); gl.uniform1f(u.alpha, alpha); gl.uniform1f(u.glow, glow); gl.uniform3fv(u.off, off); go(me); };
-    const alu = [.56, .6, .68], dark = [.15, .18, .24], z = [0, 0, lift() * (L === "spot" ? 0 : 1)], beam = (me, a, top) => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); d(me, 5, [top, 0, 0], a * on, on, z); gl.depthMask(true); gl.disable(gl.BLEND); };
-    d(M.floor, 4, [0, 0, 0]);
+    const alu = [.56, .6, .68], dark = [.15, .18, .24], z = [0, 0, 0], hole = st.app === "hole", low = [0, 0, hole ? -20 : 0], beam = (me, a, top) => { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); d(me, 5, [top, 0, 0], a * on, on, z); gl.depthMask(true); gl.disable(gl.BLEND); };
+    d(M.floor, 4, [0, 0, 0], 1, on, low);
     const cz = [0, 0, camZ]; d(M.cam, 0, alu, 1, on, cz); d(M.lens, 0, dark, 1, on, cz); d(M.glass, 2, [.1, .16, .3], 1, on, cz);
     // part
     const lit = .95;
@@ -302,21 +328,23 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     else if (st.app === "thread") d(M.screw, 0, L === "back" ? [.13, .14, .16] : uvL ? [.26, .24, .38] : [.58, .62, .68]);
     else if (st.app === "pouch") d(M.pillow, 1, [1, 1, 1], 1, lit);
     else if (st.app === "edges") for (let i = 0; i < 9; i++) d(M.flat, 1, [1, 1, 1], 1, i === 8 ? lit : .3, [0, 0, -4 + i * .5]);
-    else d(st.app === "print" || st.app === "hidden" ? M.block : M.thin, 0, { print: [.62, .5, .36], laser: [.5, .54, .6], scratch: [.46, .5, .56], small: [.12, .14, .18], uv: [.36, .39, .45], rubber: [.07, .075, .085], pcb: [.08, .3, .2], hidden: [.62, .6, .56] }[st.app]);
+    else if (hole) { d(M.head, 0, [.6, .64, .7]); if (L === "back") d(M.tall, 0, [.3, .33, .38]); }
+    else d(st.app === "print" || st.app === "hidden" ? M.block : M.thin, 0, { print: [.62, .5, .36], laser: [.5, .54, .6], scratch: [.46, .5, .56], uv: [.36, .39, .45], rubber: [.07, .075, .085], pcb: [.08, .3, .2], hidden: [.62, .6, .56] }[st.app]);
     if (st.app === "codes") d(M.canTop, 1, [1, 1, 1], 1, lit); else if (!["edges", "thread", "pouch"].includes(st.app)) d(M.flat, 1, [1, 1, 1], 1, lit);
     const E = (me, k = 1) => d(me, 2, lc.map((c) => .1 + c * k * on), 1, on, z);
     if (L === "ring" || uvL) { d(M.ringB, 0, uvL ? [.34, .32, .46] : alu, 1, on, z); E(M.ringF); if (uvL) d(M.filter, 0, [.95, .62, .12], 1, on, [0, 0, camZ]); }
     if (L === "low") { d(M.barB, 0, alu, 1, on, z); E(M.barF); }
     if (L === "sky") d(M.skyB, 0, alu, 1, on, z);
-    if (L === "back") { d(M.backB, 0, alu); E(M.backF); }
-    if (L === "spot") { d(M.spotB, 0, alu); E(M.spotF); }
+    if (L === "back") { d(M.backB, 0, alu, 1, on, low); d(M.backF, 2, lc.map((c) => .1 + c * on), 1, on, low); }
+    if (L === "spot") { d(hole ? M.spotB2 : M.spotB, 0, alu); E(hole ? M.spotF2 : M.spotF); }
     if (L === "coax") { d(M.coaxB, 0, alu, 1, on, z); E(M.coaxF); }
     if (L === "dome") { // cut open: only the far inside wall is solid
       gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); d(M.domeS, 2, [.1 + .74 * on, .1 + .76 * on, .13 + .78 * on], 1, on, z); gl.disable(gl.CULL_FACE); d(M.domeR, 0, alu, 1, on, z);
     }
     // light in the air, rays, glass
-    if (L === "ring" || uvL) beam(M.ringBeam, uvL ? .2 : .17, 95); if (L === "coax") beam(M.coaxBeam, .1, 62);  if (L === "spot") beam(M.spotBeam, .34, 150);
+    if (L === "ring" || uvL) beam(M.ringBeam, uvL ? .2 : .17, 95); if (L === "coax") beam(M.coaxBeam, .1, 62);  if (L === "spot") beam(hole ? M.spotBeam2 : M.spotBeam, .34, 150);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    if (hole && L !== "back") { d(M.tall, 2, [.055, .068, .095]); d(M.bore, 3, [.5, .58, .72], .5); d(M.bore, 2, [.03, .036, .05]); } // see-through block, so the hole is visible
     if (L === "dome") { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); d(M.domeS, 3, [.55, .62, .75], .5, on, z); gl.disable(gl.CULL_FACE); }
     if (L === "sky") d(M.skyF, 2, [.2, .22, .27], .25 + .75 * on, on, z); // see-through, so the part stays visible
     if (L === "coax") { d(M.coaxH, 2, [.05, .07, .11], 1, on, z); d(M.coaxS, 2, [.1, .16, .26], 1, on, z); }
