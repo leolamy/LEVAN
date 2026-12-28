@@ -9,7 +9,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const word = { b: "Best choice", o: "Can work", n: "Poor choice" };
 const light = (id) => lights.find((l) => l.id === id);
 const best = (a) => light(Object.keys(a.r).find((k) => a.r[k][0] === "b"));
-const more = { back: "backlights", ring: "ring lights", dome: "dome lights", coax: "coaxial lights", low: "bar lights", spot: "spot lights", uv: "UV ring lights" };
+const more = { back: "backlights", ring: "ring lights", dome: "dome lights", sky: "skylights", coax: "coaxial lights", low: "bar lights", spot: "spot lights", uv: "UV ring lights" };
 const data = {
   apps: Object.fromEntries(apps.map((a) => [a.id, { start: a.start, r: a.r }])),
   lights: Object.fromEntries(lights.map((l) => [l.id, { href: l.href, more: more[l.id] }])),

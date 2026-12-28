@@ -130,7 +130,7 @@ export const families: Family[] = [
     name: "Backlights and skylights",
     one: "a backlight",
     seoTitle: "Machine Vision Backlights and Skylights",
-    description: "LED backlights for machine vision: sharp silhouettes to measure edges, holes and outlines, plus skylights for flat, diffuse light from above.",
+    description: "LED backlights for machine vision: sharp silhouettes to measure edges, holes and outlines, plus skylights (flat domes) for diffuse light from above.",
     h1: "Machine vision backlights and skylights",
     lead: "Placed behind the part, a backlight turns it into a sharp black silhouette: edges, holes and outlines are measured to the pixel. Skylights use the same flat, even panel above the part, with an opening for the camera.",
     animLabel: "Animated diagram: a LEVAN backlight under a glass section of the conveyor switches on, then the view pulls back to the inspection machine. Metal gaskets pass over the light, each becomes a black silhouette, its holes are measured and the screen shows OK.",
@@ -157,7 +157,7 @@ export const families: Family[] = [
         { ref: "BLNBEW", name: "BLNBAR-EW", kind: "Direct, sealed", conn: "M12, 4 pins", ip: "IP67" },
         { ref: "BLNBIW", name: "BLNBAR-IW", kind: "Programmable, sealed", conn: "M12, 4 pins", ip: "IP67" },
       ] },
-      { title: "Skylights", note: "A flat panel above the part with an opening for the lens: diffuse light where a dome would not fit.", models: [
+      { title: "Skylights (flat domes)", note: "A flat panel above the part with an opening for the lens: diffuse light where a dome would not fit.", models: [
         { ref: "KL40AE", name: "KL40-AE", kind: E, conn: "M12, 4 pins, cord", datasheet: "/datasheets/kl4x-ae.pdf" },
         { ref: "KL41AE", name: "KL41-AE", kind: E, conn: "M12, 4 pins, cord", datasheet: "/datasheets/kl4x-ae.pdf" },
         { ref: "KL40AI", name: "KL40-AI", kind: I, conn: "M12, 4 pins, cord" },
@@ -166,7 +166,7 @@ export const families: Family[] = [
     ],
     faqs: [
       { q: "What is a backlight used for in machine vision?", a: "A backlight sits behind the part, facing the camera. The part blocks the light and appears as a sharp dark silhouette on a bright background, which makes edges, holes and outlines easy to measure. It is also the standard way to inspect clear and translucent parts such as bottles, films and glass." },
-      { q: "What is a skylight?", a: "A skylight is a flat, diffuse LED panel placed above the part, with an opening in the middle for the camera lens. It gives soft, even light on flat and slightly reflective parts, a bit like a flattened dome, and fits where a dome light would be too tall." },
+      { q: "What is a skylight?", a: "A skylight, also called a flat dome light, is a flat, diffuse LED panel placed above the part, with an opening in the middle for the camera lens. It gives soft, even light on flat and slightly reflective parts, and fits where a dome light would be too tall." },
       { q: "How big should the backlight be?", a: "Slightly larger than the field of view, so the edges of the part sit on an even area of the panel. For long parts, a bar backlight is often enough. Send us the field of view and we size it." },
     ],
   },

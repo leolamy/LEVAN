@@ -7,7 +7,7 @@
   if (!lab) return;
   const DATA = JSON.parse(document.getElementById("labData").textContent);
   const $ = (s) => lab.querySelector(s), $$ = (s) => [...lab.querySelectorAll(s)];
-  const LI = ["back", "ring", "dome", "coax", "low", "spot", "uv"], AI = ["codes", "edges", "print", "laser", "scratch", "small", "uv", "thread", "pouch", "rubber", "pcb", "hidden"];
+  const LI = ["back", "ring", "dome", "coax", "low", "spot", "uv", "sky"], AI = ["codes", "edges", "print", "laser", "scratch", "small", "uv", "thread", "pouch", "rubber", "pcb", "hidden"];
   const st = { app: "codes", light: "ring", shown: "ring", pow: 1 };
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const reveal = document.getElementById("labBest");
@@ -83,10 +83,12 @@ float spec(int L, vec2 p, vec3 r, float b){
   if(L==3){ float a=acos(clamp(r.z,-1.,1.)); return (1.-smoothstep(.09,.16+b*1.3,a))*1.0/(1.+b*1.2); }
   if(L==4){ float el=atan(r.z,length(r.xy)); float az=atan(r.y,r.x); float w=.07+b*1.1; return exp(-pow((el-.3)/(.17+w),2.))*(.62+.38*cos(az*4.))*2.0/(1.+b*1.6); }
   if(L==5){ vec3 s=normalize(vec3(.52,-.3,.8)); float c=acos(clamp(dot(r,s),-1.,1.)); return exp(-pow(c/(.07+b*.9),2.))*4.*k; }
+  if(L==7){ vec2 q=p+r.xy/e*38.; float w=2.+b*60.,s=max(abs(q.x),abs(q.y)); float o=smoothstep(9.-b*8.,11.+b*30.,length(q)); return (1.-smoothstep(88.-w,88.+w,s))*step(0.,r.z)*mix(1.,o,app==0?.1:app==1?.4:app==8?.2:1.-b*1.4)*.98; }
   return 0.; }
 float diff(int L, vec2 p, vec3 n){
   if(L==1||L==6){ float s=0.; for(int i=0;i<12;i++){float a=float(i)*.5236; vec3 l=vec3(31.*cos(a)-p.x,31.*sin(a)-p.y,95.); s+=max(dot(n,normalize(l)),0.)*9900./dot(l,l);} return s/12.; }
   if(L==2) return .92*(.62+.38*n.z);
+  if(L==7) return .92*(.5+.5*n.z);
   if(L==3) return .5*n.z*n.z;
   if(L==4){ float s=0.; for(int i=0;i<4;i++){float a=float(i)*1.5708; vec3 l=vec3(66.*cos(a)-p.x,66.*sin(a)-p.y,16.); s+=max(dot(n,normalize(l)),0.)*2100./dot(l,l);} return s*.62; }
   if(L==5) return max(dot(n,normalize(vec3(.52,-.3,.8))),0.)*1.45*exp(-dot(p,p)/700.);
@@ -114,7 +116,7 @@ void main(){
   else if(light==6){ c=.02; if(app==6) c+=ink*(.8+.25*ns(p*.7))+.05*exp(-3.*(1.-ink)); if(app==11) c+=ink*(.85+.15*g)*(1.-.8*t.r); }
   else {
     float far=app==5?(light==5?1.:light==1?.38:.2):1.;
-    c=(alb*(1.-metal*.6)*diff(light,p,n)+metal*spec(light,p,r,rough)*(1.-(app==0?ink*(light==2?.9:.3):0.)))*far+.012;
+    c=(alb*(1.-metal*.6)*diff(light,p,n)+metal*spec(light,p,r,rough)*(1.-(app==0?ink*(light==2||light==7?.9:.3):0.)))*far+.012;
     float bg=light==4?.02:.05; c=mix(bg,c,m);
   }
   if(light==4&&m>.5){ if(app==3) c=c*2.6-.02; if(app==4) c=c*2.1-.05; if(app==9) c=c*3.4-.03; }
@@ -191,6 +193,8 @@ void main(){
   function xf(v, f) { const o = []; for (let i = 0; i < v.length; i += 6) { const p = f([v[i], v[i + 1], v[i + 2]], 1), n = f([v[i + 3], v[i + 4], v[i + 5]], 0); o.push(...p, ...n); } return o; }
   const rotY = (a) => ([x, y, z]) => [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)];
   const rotZ = (a) => ([x, y, z]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), z];
+  // square panel with a round opening, facing up (1) or down (-1)
+  function holed(S, R, z, up) { const o = [], q = (a) => { const c = Math.cos(a), s = Math.sin(a), k = S / Math.max(Math.abs(c), Math.abs(s)); return [[R * c, R * s, z], [k * c, k * s, z]]; }; for (let i = 0; i < 64; i++) { const [a, b] = q(i / 32 * Math.PI), [d, c] = q((i + 1) / 32 * Math.PI); quad(o, a, b, c, d, [0, 0, up]); } return o; }
   const M = {};
   const domeP = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * 1.41; domeP.push([64 * Math.cos(a), 6 + 64 * Math.sin(a)]); }
   const bar = (o) => { for (let i = 0; i < 4; i++) o.v.push(...xf(o.s, (p, w) => { let q = rotY(-.3)(p); if (w) q = add(q, [68, 0, 17]); return rotZ(i * Math.PI / 2)(q); })); return o.v; };
@@ -202,6 +206,7 @@ void main(){
     glass: mesh(lathe([[0, 139.6], [9.5, 139.6]])), filter: mesh(lathe([[0, 136], [14, 136], [14, 139.4], [0, 139.4]])),
     ringB: mesh(lathe([[21, 96], [21, 107], [42, 107], [42, 96]])), ringF: mesh(lathe([[21, 95.6], [42, 95.6]])), ringBeam: mesh(lathe([[42, 95], [40, 0]])),
     domeS: mesh(lathe(domeP, 64)), domeR: mesh(lathe([[64, 2], [67, 2], [67, 8], [64, 8]])),
+    skyB: mesh([...box(-88, -88, 38, 88, 88, 46, "xXyY"), ...lathe([[9, 46], [9, 38]], 40)]), skyF: mesh(holed(88, 9, 38, -1)),
     barB: mesh(bar({ v: [], s: box(0, -34, -6, 12, 34, 6) })), barF: mesh(bar({ v: [], s: box(-.4, -31, -4.2, 0, 31, 4.2, "x") })),
     coaxH: mesh(box(-34, -34, 58, 34, 34, 118, "xXyY")), coaxF: mesh(box(32.6, -29, 62, 33, 29, 114, "x")), coaxB: mesh(box(33.4, -32, 60, 42, 32, 116)),
     coaxS: mesh((() => { const o = []; quad(o, [-29, -29, 114], [29, -29, 62], [29, 29, 62], [-29, 29, 114]); return o; })()), coaxBeam: mesh(box(-29, -29, 0, 29, 29, 62, "xXyY")),
@@ -253,6 +258,7 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
       const near = (a) => [Math.cos(a), Math.sin(a)], az = Math.abs(r[0]) + Math.abs(r[1]) > .02 ? Math.atan2(r[1], r[0]) : Math.atan2(q[1], q[0]) + (i % 2 ? 0 : .5);
       if (L === "ring" || L === "uv") { const c = near(az); src = [c[0] * 31, c[1] * 31, 95 + z]; const h = add(p, r, (95 - s) / Math.max(r[2], .05)); const d = Math.hypot(h[0], h[1]); ok = d > 20 && d < 43 && r[2] > .1; if (ok) src = h; }
       if (L === "dome") { const o = r[2] > .97 && Math.hypot(p[0], p[1]) < 8; const d = o ? norm([.5, .3, .8]) : r, c = [p[0], p[1], p[2] - 6 - z], B = dot(c, d); src = add(p, d, -B + Math.sqrt(Math.max(B * B - dot(c, c) + 4096, 0))); if (r[2] > .985) { const a = i * 1.7 + .6; if (Math.hypot(p[0], p[1]) < 11) src = [62 * Math.cos(.9) * Math.cos(a), 62 * Math.cos(.9) * Math.sin(a), 6 + z + 62 * Math.sin(.9)]; } ok = true; }
+      if (L === "sky") { const h = add(p, r, (38 + z - s) / Math.max(r[2], .05)), d = Math.hypot(h[0], h[1]); ok = r[2] > .1 && Math.max(Math.abs(h[0]), Math.abs(h[1])) < 86 && d > 9; const c = near(az), k = d <= 9 ? 26 : 80; src = ok ? h : [c[0] * k, c[1] * k, 38 + z]; }
       if (L === "coax") { src = [p[0], p[1], 88 - p[0] * .9 + z]; ok = r[2] > .97; }
       if (L === "low") { const a = Math.round(az / (Math.PI / 2)) * Math.PI / 2, c = near(a), sd = [-c[1], c[0]], t = p[0] * sd[0] + p[1] * sd[1]; src = [c[0] * 67 + sd[0] * t, c[1] * 67 + sd[1] * t, 17 + z]; ok = Math.abs(Math.atan2(r[2], Math.hypot(r[0], r[1])) - .3) < .35; }
       if (L === "spot") { src = add([0, 0, 0], sdir, 168); ok = dot(r, sdir) > .96; }
@@ -298,6 +304,7 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     const E = (me, k = 1) => d(me, 2, lc.map((c) => .1 + c * k * on), 1, on, z);
     if (L === "ring" || uvL) { d(M.ringB, 0, uvL ? [.34, .32, .46] : alu, 1, on, z); E(M.ringF); if (uvL) d(M.filter, 0, [.95, .62, .12]); }
     if (L === "low") { d(M.barB, 0, alu, 1, on, z); E(M.barF); }
+    if (L === "sky") d(M.skyB, 0, alu, 1, on, z);
     if (L === "back") { d(M.backB, 0, alu); E(M.backF); }
     if (L === "spot") { d(M.spotB, 0, alu); E(M.spotF); }
     if (L === "coax") { d(M.coaxB, 0, alu, 1, on, z); E(M.coaxF); }
@@ -305,9 +312,10 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
       gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT); d(M.domeS, 2, [.1 + .74 * on, .1 + .76 * on, .13 + .78 * on], 1, on, z); gl.disable(gl.CULL_FACE); d(M.domeR, 0, alu, 1, on, z);
     }
     // light in the air, rays, glass
-    if (L === "ring" || uvL) beam(M.ringBeam, uvL ? .2 : .17, 95); if (L === "coax") beam(M.coaxBeam, .1, 62); if (L === "spot") beam(M.spotBeam, .34, 150);
+    if (L === "ring" || uvL) beam(M.ringBeam, uvL ? .2 : .17, 95); if (L === "coax") beam(M.coaxBeam, .1, 62);  if (L === "spot") beam(M.spotBeam, .34, 150);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
     if (L === "dome") { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); d(M.domeS, 3, [.55, .62, .75], .5, on, z); gl.disable(gl.CULL_FACE); }
+    if (L === "sky") d(M.skyF, 2, [.2, .22, .27], .25 + .75 * on, on, z); // see-through, so the part stays visible
     if (L === "coax") { d(M.coaxH, 2, [.05, .07, .11], 1, on, z); d(M.coaxS, 2, [.1, .16, .26], 1, on, z); }
     gl.useProgram(rayP.p); const r = rayP.u; gl.uniformMatrix4fv(r.m, false, m); gl.uniform1f(r.asp, asp); gl.uniform1f(r.t, calm ? .2 : t * 1.1); gl.uniform1f(r.w, h > 700 ? .0062 : .0078); use(ribbon);
     const seg = (a, b, c, k, L0, fade) => { gl.uniform3fv(r.A, a); gl.uniform3fv(r.B, b); gl.uniform3fv(r.col, c.map((q) => q * k * on)); gl.uniform1f(r.L, len(sub(b, a))); gl.uniform1f(r.L0, L0); gl.uniform1f(r.fade, fade); gl.drawArrays(gl.TRIANGLES, 0, 6); };
