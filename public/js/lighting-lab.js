@@ -196,7 +196,7 @@ void main(){
   // square panel with a round opening, facing up (1) or down (-1)
   function holed(S, R, z, up) { const o = [], q = (a) => { const c = Math.cos(a), s = Math.sin(a), k = S / Math.max(Math.abs(c), Math.abs(s)); return [[R * c, R * s, z], [k * c, k * s, z]]; }; for (let i = 0; i < 64; i++) { const [a, b] = q(i / 32 * Math.PI), [d, c] = q((i + 1) / 32 * Math.PI); quad(o, a, b, c, d, [0, 0, up]); } return o; }
   const M = {};
-  const domeP = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * 1.41; domeP.push([64 * Math.cos(a), 6 + 64 * Math.sin(a)]); }
+  const domeP = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * 1.35; domeP.push([64 * Math.cos(a), 6 + 64 * Math.sin(a)]); }
   const bar = (o) => { for (let i = 0; i < 4; i++) o.v.push(...xf(o.s, (p, w) => { let q = rotY(-.3)(p); if (w) q = add(q, [68, 0, 17]); return rotZ(i * Math.PI / 2)(q); })); return o.v; };
   const sdir = norm([.52, -.3, .8]);
   const toSpot = (p, w) => { const z = sdir, x = norm(cross([0, 0, 1], z)), y = cross(z, x); const q = [0, 1, 2].map((i) => x[i] * p[0] + y[i] * p[1] + z[i] * p[2]); return w ? add(q, sdir, 168) : q; };
@@ -206,7 +206,7 @@ void main(){
     glass: mesh(lathe([[0, 139.6], [9.5, 139.6]])), filter: mesh(lathe([[0, 136], [14, 136], [14, 139.4], [0, 139.4]])),
     ringB: mesh(lathe([[21, 96], [21, 107], [42, 107], [42, 96]])), ringF: mesh(lathe([[21, 95.6], [42, 95.6]])), ringBeam: mesh(lathe([[42, 95], [40, 0]])),
     domeS: mesh(lathe(domeP, 64)), domeR: mesh(lathe([[64, 2], [67, 2], [67, 8], [64, 8]])),
-    skyB: mesh([...box(-88, -88, 38, 88, 88, 46, "xXyY"), ...lathe([[9, 46], [9, 38]], 40)]), skyF: mesh(holed(88, 9, 38, -1)),
+    skyB: mesh([...box(-88, -88, 38, 88, 88, 46, "xXyY"), ...lathe([[14, 46], [14, 38]], 40)]), skyF: mesh(holed(88, 14, 38, -1)),
     barB: mesh(bar({ v: [], s: box(0, -34, -6, 12, 34, 6) })), barF: mesh(bar({ v: [], s: box(-.4, -31, -4.2, 0, 31, 4.2, "x") })),
     coaxH: mesh(box(-34, -34, 58, 34, 34, 118, "xXyY")), coaxF: mesh(box(32.6, -29, 62, 33, 29, 114, "x")), coaxB: mesh(box(33.4, -32, 60, 42, 32, 116)),
     coaxS: mesh((() => { const o = []; quad(o, [-29, -29, 114], [29, -29, 62], [29, 29, 62], [-29, 29, 114]); return o; })()), coaxBeam: mesh(box(-29, -29, 0, 29, 29, 62, "xXyY")),
@@ -247,8 +247,8 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
   // height of the surface above the table plane, and of its underside
   const topAt = (q) => st.app === "codes" ? -24 + Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" && q[4] !== 1 ? -13 + Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : 0;
   const underAt = (q) => st.app === "codes" ? -24 - Math.sqrt(576 - q[0] * q[0]) : st.app === "thread" ? -13 - Math.sqrt(Math.max(0, (q[1] > 17 ? 169 : 64) - q[0] * q[0])) : -8;
-  // dome and skylight: the lens sits just above the camera opening (69 and 46 mm); elsewhere it stays at 139 mm
-  const camGoal = (L) => ({ dome: -65, sky: -88 }[L] || 0) + (["dome", "sky"].includes(L) && st.app === "small" ? 34 : 0);
+  // dome and skylight: the lens (radius 12.5) sits in the camera opening (radius 14); a little closer for the rings too
+  const camGoal = (L) => ({ dome: -72, sky: -94, ring: -20, uv: -20 }[L] || 0) + (["dome", "sky", "ring", "uv", "coax"].includes(L) && st.app === "small" ? 34 : 0);
   let camZ = 0, camT = 0;
   const lift = () => st.app === "small" && !["spot", "back"].includes(st.shown) ? 34 : 0;
   function rays() {
@@ -305,7 +305,7 @@ void main(){ vec3 n=normalize(Q),e=normalize(eye-P); float f=abs(dot(n,e));
     else d(st.app === "print" || st.app === "hidden" ? M.block : M.thin, 0, { print: [.62, .5, .36], laser: [.5, .54, .6], scratch: [.46, .5, .56], small: [.12, .14, .18], uv: [.36, .39, .45], rubber: [.07, .075, .085], pcb: [.08, .3, .2], hidden: [.62, .6, .56] }[st.app]);
     if (st.app === "codes") d(M.canTop, 1, [1, 1, 1], 1, lit); else if (!["edges", "thread", "pouch"].includes(st.app)) d(M.flat, 1, [1, 1, 1], 1, lit);
     const E = (me, k = 1) => d(me, 2, lc.map((c) => .1 + c * k * on), 1, on, z);
-    if (L === "ring" || uvL) { d(M.ringB, 0, uvL ? [.34, .32, .46] : alu, 1, on, z); E(M.ringF); if (uvL) d(M.filter, 0, [.95, .62, .12]); }
+    if (L === "ring" || uvL) { d(M.ringB, 0, uvL ? [.34, .32, .46] : alu, 1, on, z); E(M.ringF); if (uvL) d(M.filter, 0, [.95, .62, .12], 1, on, [0, 0, camZ]); }
     if (L === "low") { d(M.barB, 0, alu, 1, on, z); E(M.barF); }
     if (L === "sky") d(M.skyB, 0, alu, 1, on, z);
     if (L === "back") { d(M.backB, 0, alu); E(M.backF); }
