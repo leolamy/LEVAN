@@ -14,5 +14,8 @@
     "QUOTE_TO": "contact@levancorp.com",
     "QUOTE_FROM": "LEVAN website <contact@levancorp.com>"
   },
+  // Hands each form request to the private app (repository levan-workspace). It can only add a request there.
+  // Deploying fails if the Worker levan-workspace, or its Website entrypoint, no longer exists.
+  "services": [{ "binding": "APP", "service": "levan-workspace", "entrypoint": "Website" }],
   "observability": { "enabled": true }
 }

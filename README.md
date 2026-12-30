@@ -34,6 +34,9 @@ npx wrangler dev                 # http://localhost:8787
 
 A real `RESEND_API_KEY` in `.dev.vars` sends real email.
 
+Each request is also handed to the private app (Worker `levan-workspace`) through the `APP` service binding in
+`wrangler.jsonc`. If the app does not answer, the email still goes out, and the other way round.
+
 ## Where things are
 
 The 2026 redesign (design by LUSANT Prod.) replaced the previous pages. The previous site is kept

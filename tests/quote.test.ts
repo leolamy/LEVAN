@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, mock, test, type Mock } from "node:test";
 import { onRequestPost } from "../functions/api/quote.ts";
+import { HONEYPOT } from "../src/data/quote.ts";
 
 const env = { RESEND_API_KEY: "re_test", QUOTE_TO: "to@example.com", QUOTE_FROM: "from@example.com" };
 const valid = {
@@ -118,4 +119,26 @@ test("without JavaScript the answer is an HTML page", async () => {
   const res = await post(valid, { accept: "text/html" });
   assert.match(res.headers.get("content-type")!, /text\/html/);
   assert.match(await res.text(), /Request sent/);
+});
+
+test("the workspace gets a copy, and either path alone is enough", async () => {
+  const kept: any[] = [];
+  const APP = { ask: async (asked: unknown) => { kept.push(asked); return true; } };
+  assert.equal((await post(valid, {}, { ...env, APP } as any)).status, 200);
+  assert.equal(send.mock.callCount(), 1);
+  assert.deepEqual(kept[0], { name: "Ada Lovelace", email: "ada@example.com", company: "Analytical Engines", phone: "", details: [["Product family", "Bar lights"]], message: "Need two bar lights." });
+  const broken = { ask: async () => { throw new Error("down"); } };
+  assert.equal((await post(valid, {}, { ...env, APP: broken } as any)).status, 200);
+  send.mock.mockImplementation(async () => new Response("no", { status: 500 }));
+  assert.equal((await post(valid, {}, { ...env, APP } as any)).status, 200);
+  assert.equal((await post(valid, {}, { ...env, APP: broken } as any)).status, 502);
+  assert.equal((await post(valid, {}, { ...env, APP: { ask: async () => false } } as any)).status, 502);
+});
+
+test("bots and invalid requests never reach the workspace", async () => {
+  let calls = 0;
+  const APP = { ask: async () => { calls++; return true; } };
+  await post({ ...valid, email: "nope" }, {}, { ...env, APP } as any);
+  await post({ ...valid, [HONEYPOT]: "x" }, {}, { ...env, APP } as any);
+  assert.equal(calls, 0);
 });
